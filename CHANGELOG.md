@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.3] - 2026-11-05
+
+### Added
+- Ready-made CSS under the "CSS rules" field: Christmas, Halloween and Easter themes (a light animation on the sides of every page and a mascot next to the logos, no text). A button replaces the content of the CSS rules with the theme; nothing is applied until the settings are saved.
+
+### Changed
+- Continuous integration: explicit read-only permissions for the GitHub token.
+- Configuration page script: simpler parsing of the accepted formats, previews built without `innerHTML`.
+
 ## [1.1.2] - 2026-10-30
 
 ### Changed

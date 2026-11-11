@@ -3,7 +3,7 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: pimpmyglpi 1.1.2\n"
+"Project-Id-Version: pimpmyglpi 1.1.3\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-10-29 00:00+0000\n"
 "Last-Translator: LORENTZ Johan\n"
@@ -150,6 +150,24 @@ msgstr "fichier reçu partiellement"
 msgid "server error"
 msgstr "erreur du serveur"
 
+msgid "Christmas"
+msgstr "Noël"
+
+msgid "Snow on the sides of every page and Santa Claus next to the logos."
+msgstr "De la neige sur les côtés de chaque page et le Père Noël à côté des logos."
+
+msgid "Halloween"
+msgstr "Halloween"
+
+msgid "Bats and embers on the sides of every page, a pumpkin in a witch hat next to the logos."
+msgstr "Des chauves-souris et des braises sur les côtés de chaque page, une citrouille au chapeau de sorcière à côté des logos."
+
+msgid "Easter"
+msgstr "Pâques"
+
+msgid "Pastel eggs on the sides of every page and a bunny next to the logos."
+msgstr "Des œufs pastel sur les côtés de chaque page et un lapin à côté des logos."
+
 msgid "The file could not be read."
 msgstr "Le fichier n'a pas pu être lu."
 
@@ -185,6 +203,10 @@ msgstr "Annuler"
 
 msgid "Use a custom color"
 msgstr "Utiliser une couleur personnalisée"
+
+#, php-format
+msgid "The CSS rules now contain the \"%s\" theme. Save to apply it."
+msgstr "Les règles CSS contiennent maintenant le thème « %s ». Enregistrez pour l'appliquer."
 
 msgid "Identity"
 msgstr "Identité"
@@ -266,6 +288,12 @@ msgstr "Règles CSS"
 
 msgid "Added after all the GLPI styles, on every page including the login page."
 msgstr "Ajoutées après tous les styles de GLPI, sur toutes les pages y compris la page de connexion."
+
+msgid "Ready-made CSS"
+msgstr "CSS prêts à l'emploi"
+
+msgid "Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save."
+msgstr "Remplace le contenu des règles CSS par un thème prêt à l'emploi. Rien n'est appliqué avant l'enregistrement."
 
 #, php-format
 msgid "Maximum upload size of the server: %s"

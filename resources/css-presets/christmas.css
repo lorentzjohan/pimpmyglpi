@@ -1,0 +1,171 @@
+/*!
+ * -------------------------------------------------------------------------
+ * PimpMyGLPI plugin for GLPI
+ * -------------------------------------------------------------------------
+ *
+ * This file is part of PimpMyGLPI.
+ *
+ * PimpMyGLPI is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PimpMyGLPI is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @copyright Copyright (C) 2026 LORENTZ Johan
+ * @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ * @link      https://github.com/lorentzjohan
+ * -------------------------------------------------------------------------
+ */
+
+/* ============================================================
+   Christmas theme for PimpMyGLPI
+   Light animation on the sides of every page + a mascot next to the logos.
+   Pure CSS (vector images embedded), GLPI 11 and 12.
+   ============================================================ */
+
+:root {
+    --xmas-mascot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E %3Cg%3E %3Cpath d='M15 27 C16 15 26 7 39 8 C47 8.5 52 12 55 16 C52.5 15.5 50 16.5 49 19 C49 22 50 25 50 27 Z' fill='%23e03131'/%3E %3Cpath d='M39 8 C47 8.5 52 12 55 16 C52.5 15.5 50 16.5 49 19 C48 14.5 44 10.5 39 8 Z' fill='%23c92a2a'/%3E %3Cg%3E%3Ccircle cx='55.5' cy='17' r='4.6' fill='%23fff' stroke='%23dee2e6' stroke-width='.8'/%3E %3CanimateTransform attributeName='transform' type='rotate' values='0 49 19%3B8 49 19%3B0 49 19%3B-4 49 19%3B0 49 19' dur='3.2s' repeatCount='indefinite'/%3E%3C/g%3E %3C/g%3E %3Ccircle cx='16.5' cy='37' r='3.2' fill='%23f1b8a0'/%3E%3Ccircle cx='47.5' cy='37' r='3.2' fill='%23f1b8a0'/%3E %3Cellipse cx='32' cy='36.5' rx='15' ry='12.5' fill='%23f7cdb6'/%3E %3Cpath d='M15.5 38 C15 46 18.5 54 24 57.5 C26.5 60.5 29 62 32 62 C35 62 37.5 60.5 40 57.5 C45.5 54 49 46 48.5 38 C46.5 44 42 46.5 38 45.5 C35.5 48 28.5 48 26 45.5 C22 46.5 17.5 44 15.5 38 Z' fill='%23fff' stroke='%23dee2e6' stroke-width='1'/%3E %3Cpath d='M19 50 C22 53 25 53.5 27 52.5 M45 50 C42 53 39 53.5 37 52.5 M28 57 C30 58.5 34 58.5 36 57' fill='none' stroke='%23e9ecef' stroke-width='1.1' stroke-linecap='round'/%3E %3Crect x='12.5' y='24' width='39' height='8' rx='4' fill='%23fff' stroke='%23dee2e6' stroke-width='1'/%3E %3Cpath d='M17 27.5 Q19 26 21 27.5 M25 26.8 Q27 25.4 29 26.8 M33 27.4 Q35 26 37 27.4 M41 26.8 Q43 25.4 45 26.8' fill='none' stroke='%23e9ecef' stroke-width='1' stroke-linecap='round'/%3E %3Cpath d='M22.5 33.2 Q25.5 31.4 28.4 33' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E %3Cpath d='M35.6 33 Q38.5 31.4 41.5 33.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E %3Cellipse cx='25.6' cy='37.4' rx='2.5' ry='2.9' fill='%233b2a24'%3E%3Canimate attributeName='ry' values='2.9%3B2.9%3B.35%3B2.9' keyTimes='0%3B.93%3B.965%3B1' dur='4.2s' repeatCount='indefinite'/%3E%3C/ellipse%3E %3Cellipse cx='38.4' cy='37.4' rx='2.5' ry='2.9' fill='%233b2a24'%3E%3Canimate attributeName='ry' values='2.9%3B2.9%3B.35%3B2.9' keyTimes='0%3B.93%3B.965%3B1' dur='4.2s' repeatCount='indefinite'/%3E%3C/ellipse%3E %3Ccircle cx='26.5' cy='36.3' r='.9' fill='%23fff'/%3E%3Ccircle cx='39.3' cy='36.3' r='.9' fill='%23fff'/%3E %3Cellipse cx='20.4' cy='42' rx='3' ry='1.9' fill='%23ff8f9c' opacity='.65'/%3E%3Cellipse cx='43.6' cy='42' rx='3' ry='1.9' fill='%23ff8f9c' opacity='.65'/%3E %3Cpath d='M29.6 48.6 Q32 51.8 34.4 48.6 Z' fill='%23c2414b'/%3E %3Cpath d='M32 45.6 C29.5 43.2 25.5 43 23 45.2 C24.5 48.2 29 48.8 32 46.6 C35 48.8 39.5 48.2 41 45.2 C38.5 43 34.5 43.2 32 45.6 Z' fill='%23fff' stroke='%23dee2e6' stroke-width='.9'/%3E %3Ccircle cx='32' cy='42.4' r='2.7' fill='%23f08c7a'/%3E%3Ccircle cx='31.1' cy='41.6' r='.8' fill='%23fff' opacity='.7'/%3E %3C/svg%3E");
+    --xmas-flake: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='1'/%3E%3Cstop offset='.42' stop-color='%23fff' stop-opacity='0.92'/%3E%3Cstop offset='.7' stop-color='%23fff' stop-opacity='0.30'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='10' r='10' fill='url(%23g)'/%3E%3Ccircle cx='10' cy='10' r='4.4' fill='none' stroke='%2364748b' stroke-opacity='0.30' stroke-width='.7'/%3E%3C/svg%3E");
+    --xmas-flake-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.6'/%3E%3Cstop offset='.42' stop-color='%23fff' stop-opacity='0.55'/%3E%3Cstop offset='.7' stop-color='%23fff' stop-opacity='0.18'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='10' cy='10' r='10' fill='url(%23g)'/%3E%3Ccircle cx='10' cy='10' r='4.4' fill='none' stroke='%2364748b' stroke-opacity='0.18' stroke-width='.7'/%3E%3C/svg%3E");
+}
+
+/* ---------- Animation on the sides of every page (never blocks a click) ---------- */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 2000;
+    background-repeat: repeat-y;
+    will-change: transform;
+}
+
+body::before {
+    left: 0;
+    width: 36vw;
+    top: -1200px;
+    height: calc(100% + 1200px);
+    background-image: var(--xmas-flake), var(--xmas-flake-soft), var(--xmas-flake-soft), var(--xmas-flake), var(--xmas-flake-soft), var(--xmas-flake-soft);
+    background-size: 14px 300px, 9px 600px, 10px 400px, 11px 600px, 8px 400px, 12px 600px;
+    background-position: 4% 40px, 9% 470px, 13% 230px, 24% 120px, 38% 330px, 62% 600px;
+    animation: xmas-left 50s linear infinite;
+    opacity: 0.9;
+}
+
+body::after {
+    right: 0;
+    width: 36vw;
+    top: -1200px;
+    height: calc(100% + 1200px);
+    background-image: var(--xmas-flake-soft), var(--xmas-flake), var(--xmas-flake), var(--xmas-flake), var(--xmas-flake-soft), var(--xmas-flake);
+    background-size: 12px 400px, 10px 600px, 15px 600px, 9px 300px, 11px 600px, 8px 600px;
+    background-position: 95% 160px, 90% 540px, 85% 420px, 73% 80px, 58% 270px, 34% 380px;
+    animation: xmas-right 62s linear infinite;
+    opacity: 0.9;
+}
+
+@keyframes xmas-left {
+    0% { transform: translate3d(0px, 0px, 0); }
+    25% { transform: translate3d(14px, 300px, 0); }
+    50% { transform: translate3d(0px, 600px, 0); }
+    75% { transform: translate3d(-14px, 900px, 0); }
+    100% { transform: translate3d(0px, 1200px, 0); }
+}
+
+@keyframes xmas-right {
+    0% { transform: translate3d(0px, 0px, 0); }
+    25% { transform: translate3d(16px, 300px, 0); }
+    50% { transform: translate3d(0px, 600px, 0); }
+    75% { transform: translate3d(-16px, 900px, 0); }
+    100% { transform: translate3d(0px, 1200px, 0); }
+}
+
+/* ---------- Mascot next to the login page logo ---------- */
+/* The login logo is an image element: the mascot is attached to its container. */
+.page-anonymous .col-md:has(> .glpi-logo) {
+    position: relative;
+}
+
+.page-anonymous .col-md:has(> .glpi-logo)::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: calc(50% + 112px);
+    width: 72px;
+    height: 72px;
+    background: var(--xmas-mascot) center / contain no-repeat;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+    transform-origin: 50% 90%;
+    animation: xmas-mascot 3.2s ease-in-out infinite;
+}
+
+/* ---------- Mascot next to the logo once signed in (vertical and horizontal menus) ---------- */
+.page .navbar-brand .glpi-logo {
+    position: relative;
+    overflow: visible;
+}
+
+.page .navbar-brand .glpi-logo::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 6px);
+    width: 42px;
+    height: 42px;
+    margin-top: -24px;
+    background: var(--xmas-mascot) center / contain no-repeat;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3));
+    transform-origin: 50% 90%;
+    animation: xmas-mascot 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Collapsed menu: no room next to the small logo */
+body.navbar-collapsed .navbar-brand .glpi-logo::after {
+    display: none;
+}
+
+@keyframes xmas-mascot {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50%      { transform: rotate(5deg) translateY(-3px); }
+}
+
+/* ---------- No decoration inside GLPI frames and modals (avoids a double animation) ---------- */
+body.iframed::before,
+body.iframed::after,
+body.in_modal::before,
+body.in_modal::after {
+    display: none;
+}
+
+/* ---------- Small screens: no mascot next to the login logo ---------- */
+@media (max-width: 575.98px) {
+    .page-anonymous .col-md:has(> .glpi-logo)::after { display: none; }
+}
+
+/* ---------- Printing and high contrast mode: no decoration at all ---------- */
+@media print, (forced-colors: active) {
+    body::before,
+    body::after,
+    .page-anonymous .col-md:has(> .glpi-logo)::after,
+    .page .navbar-brand .glpi-logo::after {
+        display: none;
+    }
+}
+
+/* ---------- Accessibility: still images when animations are turned off ---------- */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .page-anonymous .col-md:has(> .glpi-logo)::after,
+    .page .navbar-brand .glpi-logo::after {
+        animation: none;
+    }
+}

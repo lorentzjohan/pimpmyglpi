@@ -66,6 +66,29 @@
         });
     });
 
+    // Ready-made CSS: replaces the content of the "CSS rules" field, without saving.
+    var cssField = root.querySelector('textarea[name="custom_css"]');
+    var presetStatus = root.querySelector('[data-pimpmyglpi-preset-status]');
+
+    root.querySelectorAll('[data-pimpmyglpi-preset]').forEach(function (button) {
+        button.addEventListener('click', function () {
+            var template = document.getElementById('pimpmyglpi-preset-' + button.getAttribute('data-pimpmyglpi-preset'));
+            if (!cssField || !template || !presetStatus) {
+                return;
+            }
+
+            cssField.value = template.content.textContent.trim();
+            // Lets GLPI know that the form has unsaved changes.
+            cssField.dispatchEvent(new Event('input', { bubbles: true }));
+            cssField.dispatchEvent(new Event('change', { bubbles: true }));
+            cssField.scrollTop = 0;
+
+            presetStatus.textContent = (root.getAttribute('data-msg-preset-added') || '')
+                .replace('%s', button.getAttribute('data-pimpmyglpi-preset-label') || '');
+            presetStatus.classList.remove('d-none');
+        });
+    });
+
     root.querySelectorAll('.pimpmyglpi-dropzone').forEach(function (zone) {
         var input = zone.querySelector('input[type="file"]');
         var preview = zone.querySelector('.pimpmyglpi-drop-preview');

@@ -1,0 +1,173 @@
+/*!
+ * -------------------------------------------------------------------------
+ * PimpMyGLPI plugin for GLPI
+ * -------------------------------------------------------------------------
+ *
+ * This file is part of PimpMyGLPI.
+ *
+ * PimpMyGLPI is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PimpMyGLPI is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @copyright Copyright (C) 2026 LORENTZ Johan
+ * @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ * @link      https://github.com/lorentzjohan
+ * -------------------------------------------------------------------------
+ */
+
+/* ============================================================
+   Easter theme for PimpMyGLPI
+   Light animation on the sides of every page + a mascot next to the logos.
+   Pure CSS (vector images embedded), GLPI 11 and 12.
+   ============================================================ */
+
+:root {
+    --easter-mascot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E %3Cg stroke='%23d4d4d8' stroke-width='1.2'%3E %3Cg%3E%3Cellipse cx='24' cy='16' rx='5.5' ry='13' fill='%23fff' transform='rotate(-10 24 16)'/%3E %3Cellipse cx='24' cy='17' rx='2.6' ry='9' fill='%23fbcfe8' stroke='none' transform='rotate(-10 24 17)'/%3E %3CanimateTransform attributeName='transform' type='rotate' values='0 26 28%3B-9 26 28%3B0 26 28%3B0 26 28' keyTimes='0%3B.15%3B.3%3B1' dur='3.5s' repeatCount='indefinite'/%3E%3C/g%3E %3Cellipse cx='40' cy='16' rx='5.5' ry='13' fill='%23fff' transform='rotate(10 40 16)'/%3E %3Cellipse cx='40' cy='17' rx='2.6' ry='9' fill='%23fbcfe8' stroke='none' transform='rotate(10 40 17)'/%3E %3Ccircle cx='32' cy='40' r='16' fill='%23fff'/%3E %3C/g%3E %3Ccircle cx='26' cy='37' r='2.6' fill='%2327272a'/%3E%3Ccircle cx='38' cy='37' r='2.6' fill='%2327272a'/%3E %3Ccircle cx='26.9' cy='36' r='.9' fill='%23fff'/%3E%3Ccircle cx='38.9' cy='36' r='.9' fill='%23fff'/%3E %3Ccircle cx='22' cy='43' r='2.4' fill='%23f9a8d4' opacity='.7'/%3E%3Ccircle cx='42' cy='43' r='2.4' fill='%23f9a8d4' opacity='.7'/%3E %3Cpath d='M30 42 Q32 40.8 34 42 Q32 44.6 30 42 Z' fill='%23f472b6'/%3E %3Cpath d='M32 44 L32 45.5 M32 45.5 Q30.5 47.5 29 46.2 M32 45.5 Q33.5 47.5 35 46.2' fill='none' stroke='%2371717a' stroke-width='1' stroke-linecap='round'/%3E %3Cg transform='rotate(18 50 52)'%3E %3Cellipse cx='50' cy='52' rx='7.5' ry='9.5' fill='%23a5d8ff' stroke='%237dd3fc' stroke-width='.8'/%3E %3Cpath d='M42.6 50 L45 47.5 L47.5 50 L50 47.5 L52.5 50 L55 47.5 L57.4 50' fill='none' stroke='%23f472b6' stroke-width='1.6' stroke-linejoin='round'/%3E %3Cpath d='M42.8 55 Q50 57.5 57.2 55' fill='none' stroke='%23fde047' stroke-width='1.8'/%3E %3C/g%3E %3C/svg%3E");
+    --easter-egg-pink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='rotate(-18 10 10)'%3E%3Cpath d='M10 2.5 C14 2.5 16 8 16 11.5 C16 15 13.4 17.5 10 17.5 C6.6 17.5 4 15 4 11.5 C4 8 6 2.5 10 2.5 Z' fill='%23f9a8d4'/%3E%3Cpath d='M4.5 10.5 L6.5 9 L8.5 10.5 L10 9 L11.5 10.5 L13.5 9 L15.5 10.5' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cellipse cx='7.6' cy='7' rx='1.2' ry='2' fill='%23fff' opacity='.55' transform='rotate(-20 7.6 7)'/%3E%3C/g%3E%3C/svg%3E");
+    --easter-egg-lilac: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='rotate(14 10 10)'%3E%3Cpath d='M10 2.5 C14 2.5 16 8 16 11.5 C16 15 13.4 17.5 10 17.5 C6.6 17.5 4 15 4 11.5 C4 8 6 2.5 10 2.5 Z' fill='%23c4b5fd'/%3E%3Cpath d='M4.5 10.5 L6.5 9 L8.5 10.5 L10 9 L11.5 10.5 L13.5 9 L15.5 10.5' fill='none' stroke='%23fde68a' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cellipse cx='7.6' cy='7' rx='1.2' ry='2' fill='%23fff' opacity='.55' transform='rotate(-20 7.6 7)'/%3E%3C/g%3E%3C/svg%3E");
+    --easter-egg-mint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='rotate(22 10 10)'%3E%3Cpath d='M10 2.5 C14 2.5 16 8 16 11.5 C16 15 13.4 17.5 10 17.5 C6.6 17.5 4 15 4 11.5 C4 8 6 2.5 10 2.5 Z' fill='%2386efac'/%3E%3Cpath d='M4.5 10.5 L6.5 9 L8.5 10.5 L10 9 L11.5 10.5 L13.5 9 L15.5 10.5' fill='none' stroke='%23fff' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cellipse cx='7.6' cy='7' rx='1.2' ry='2' fill='%23fff' opacity='.55' transform='rotate(-20 7.6 7)'/%3E%3C/g%3E%3C/svg%3E");
+    --easter-egg-yellow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg transform='rotate(-10 10 10)'%3E%3Cpath d='M10 2.5 C14 2.5 16 8 16 11.5 C16 15 13.4 17.5 10 17.5 C6.6 17.5 4 15 4 11.5 C4 8 6 2.5 10 2.5 Z' fill='%23fde68a'/%3E%3Cpath d='M4.5 10.5 L6.5 9 L8.5 10.5 L10 9 L11.5 10.5 L13.5 9 L15.5 10.5' fill='none' stroke='%23f9a8d4' stroke-width='1.1' stroke-linejoin='round'/%3E%3Cellipse cx='7.6' cy='7' rx='1.2' ry='2' fill='%23fff' opacity='.55' transform='rotate(-20 7.6 7)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* ---------- Animation on the sides of every page (never blocks a click) ---------- */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: 2000;
+    background-repeat: repeat-y;
+    will-change: transform;
+}
+
+body::before {
+    left: 0;
+    width: 34vw;
+    top: -2400px;
+    height: calc(100% + 2400px);
+    background-image: var(--easter-egg-pink), var(--easter-egg-yellow), var(--easter-egg-mint);
+    background-size: 22px 800px, 18px 800px, 20px 1200px;
+    background-position: 5% 150px, 18% 520px, 36% 860px;
+    animation: easter-left 140s linear infinite;
+    opacity: 0.75;
+}
+
+body::after {
+    right: 0;
+    width: 34vw;
+    top: -2400px;
+    height: calc(100% + 2400px);
+    background-image: var(--easter-egg-lilac), var(--easter-egg-mint), var(--easter-egg-pink);
+    background-size: 22px 800px, 17px 800px, 19px 2400px;
+    background-position: 94% 420px, 80% 90px, 60% 1500px;
+    animation: easter-right 170s linear infinite;
+    opacity: 0.75;
+}
+
+@keyframes easter-left {
+    0% { transform: translate3d(0px, 0px, 0); }
+    25% { transform: translate3d(18px, 600px, 0); }
+    50% { transform: translate3d(0px, 1200px, 0); }
+    75% { transform: translate3d(-18px, 1800px, 0); }
+    100% { transform: translate3d(0px, 2400px, 0); }
+}
+
+@keyframes easter-right {
+    0% { transform: translate3d(0px, 0px, 0); }
+    25% { transform: translate3d(22px, 600px, 0); }
+    50% { transform: translate3d(0px, 1200px, 0); }
+    75% { transform: translate3d(-22px, 1800px, 0); }
+    100% { transform: translate3d(0px, 2400px, 0); }
+}
+
+/* ---------- Mascot next to the login page logo ---------- */
+/* The login logo is an image element: the mascot is attached to its container. */
+.page-anonymous .col-md:has(> .glpi-logo) {
+    position: relative;
+}
+
+.page-anonymous .col-md:has(> .glpi-logo)::after {
+    content: "";
+    position: absolute;
+    top: 18px;
+    left: calc(50% + 112px);
+    width: 72px;
+    height: 72px;
+    background: var(--easter-mascot) center / contain no-repeat;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .25));
+    transform-origin: 50% 90%;
+    animation: easter-mascot 3.2s ease-in-out infinite;
+}
+
+/* ---------- Mascot next to the logo once signed in (vertical and horizontal menus) ---------- */
+.page .navbar-brand .glpi-logo {
+    position: relative;
+    overflow: visible;
+}
+
+.page .navbar-brand .glpi-logo::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 6px);
+    width: 42px;
+    height: 42px;
+    margin-top: -24px;
+    background: var(--easter-mascot) center / contain no-repeat;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3));
+    transform-origin: 50% 90%;
+    animation: easter-mascot 3.2s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Collapsed menu: no room next to the small logo */
+body.navbar-collapsed .navbar-brand .glpi-logo::after {
+    display: none;
+}
+
+@keyframes easter-mascot {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50%      { transform: rotate(5deg) translateY(-3px); }
+}
+
+/* ---------- No decoration inside GLPI frames and modals (avoids a double animation) ---------- */
+body.iframed::before,
+body.iframed::after,
+body.in_modal::before,
+body.in_modal::after {
+    display: none;
+}
+
+/* ---------- Small screens: no mascot next to the login logo ---------- */
+@media (max-width: 575.98px) {
+    .page-anonymous .col-md:has(> .glpi-logo)::after { display: none; }
+}
+
+/* ---------- Printing and high contrast mode: no decoration at all ---------- */
+@media print, (forced-colors: active) {
+    body::before,
+    body::after,
+    .page-anonymous .col-md:has(> .glpi-logo)::after,
+    .page .navbar-brand .glpi-logo::after {
+        display: none;
+    }
+}
+
+/* ---------- Accessibility: still images when animations are turned off ---------- */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after,
+    .page-anonymous .col-md:has(> .glpi-logo)::after,
+    .page .navbar-brand .glpi-logo::after {
+        animation: none;
+    }
+}

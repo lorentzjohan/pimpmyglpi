@@ -18,7 +18,7 @@ Give GLPI your own look: application name, favicon, logos (also per palette), co
 
 <p align="center"><img src="docs/screenshots/login-page.png" alt="GLPI login page customized with PimpMyGLPI: background image, logo and frosted glass login box" width="900"></p>
 
-- Version: 1.1.2
+- Version: 1.1.3
 - Author: [lorentzjohan (LORENTZ Johan)](https://github.com/lorentzjohan)
 - License: GPL-3.0-or-later
 - Compatibility: GLPI 11.x and 12.x (tested on 11.0.12 and 12.0.1), PHP 8.2 to 8.5 (8.3 minimum with GLPI 12)
@@ -35,6 +35,7 @@ Give GLPI your own look: application name, favicon, logos (also per palette), co
 | Login page | Background image, background color, frosted glass login box |
 | Palette | Force a palette for every user and for the login page |
 | Custom CSS | Added after all the GLPI styles, on every page |
+| Ready-made CSS | Christmas, Halloween and Easter themes, put in the custom CSS in one click |
 | Upload | Drag and drop with an immediate preview and checks, or classic file selection |
 | Tools | Apply the example images in one click, restore the GLPI appearance in one click |
 
@@ -104,6 +105,18 @@ The recommended sizes are the ones of the GLPI logos. Larger images (2× or 3×)
 
 Images larger than 4096 px per side (10000 px for the background) are refused. The server upload limit (`upload_max_filesize`) also applies.
 
+### Ready-made CSS
+
+Under the **CSS rules** field, the **Ready-made CSS** buttons replace the content of the custom CSS with a complete theme:
+
+| Theme | Light animation on the sides of every page | Next to the logos |
+|-------|-------------------------|-------------------|
+| Christmas | Glowing snowflakes swaying as they fall | Santa Claus |
+| Halloween | A few bats and embers rising | A pumpkin in a witch hat |
+| Easter | A few pastel eggs | A bunny with a painted egg |
+
+The themes have no text and use no external file: the images are drawn in the CSS itself. They do not block any click, stay out of printed pages, and stop moving when the operating system asks for reduced motion. The decorations stay on the sides of the screen, leaving the middle free for work. A button only fills the field (its previous content is replaced): click **Save** to apply the theme, and empty the field to remove it.
+
 ### Example images
 
 The plugin ships example images in the GLPI formats, in `public/examples/`, with their SVG sources in `public/examples/sources/`:
@@ -150,13 +163,15 @@ src/Runtime.php                      Applies the customization on every request
 src/GlpiCompat.php                   GLPI 11 / 12 differences (CSRF, re-authentication)
 src/Filesystem.php                   File operations (atomic writes, private permissions)
 src/Scalar.php                       Typed reading of settings and runtime data
+src/CssPresets.php                   Ready-made CSS of the configuration page
 src/Controller/ConfigController.php  Configuration page
 src/Controller/AssetController.php   Serves the stylesheet and the images
 templates/config.html.twig           Configuration page view
 public/js/favicon.js                 Keeps the custom favicon only
-public/js/config.js                  Drag and drop and confirmations on the configuration page
+public/js/config.js                  Drag and drop, confirmations and ready-made CSS on the configuration page
 public/css/config.css                Configuration page styles
 public/examples/                     Example images and their SVG sources
+resources/css-presets/               Ready-made CSS themes
 locales/                             Translations (en_GB, fr_FR) and pimpmyglpi.pot template
 tests/Units/                         Unit tests (PHPUnit)
 tests/Integration/                   Integration tests inside GLPI, on its test database (PHPUnit)

@@ -3,7 +3,7 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: pimpmyglpi 1.1.2\n"
+"Project-Id-Version: pimpmyglpi 1.1.3\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: 2026-10-29 00:00+0000\n"
 "Last-Translator: LORENTZ Johan\n"
@@ -150,6 +150,24 @@ msgstr "file partially received"
 msgid "server error"
 msgstr "server error"
 
+msgid "Christmas"
+msgstr "Christmas"
+
+msgid "Snow on the sides of every page and Santa Claus next to the logos."
+msgstr "Snow on the sides of every page and Santa Claus next to the logos."
+
+msgid "Halloween"
+msgstr "Halloween"
+
+msgid "Bats and embers on the sides of every page, a pumpkin in a witch hat next to the logos."
+msgstr "Bats and embers on the sides of every page, a pumpkin in a witch hat next to the logos."
+
+msgid "Easter"
+msgstr "Easter"
+
+msgid "Pastel eggs on the sides of every page and a bunny next to the logos."
+msgstr "Pastel eggs on the sides of every page and a bunny next to the logos."
+
 msgid "The file could not be read."
 msgstr "The file could not be read."
 
@@ -185,6 +203,10 @@ msgstr "Cancel"
 
 msgid "Use a custom color"
 msgstr "Use a custom color"
+
+#, php-format
+msgid "The CSS rules now contain the \"%s\" theme. Save to apply it."
+msgstr "The CSS rules now contain the \"%s\" theme. Save to apply it."
 
 msgid "Identity"
 msgstr "Identity"
@@ -266,6 +288,12 @@ msgstr "CSS rules"
 
 msgid "Added after all the GLPI styles, on every page including the login page."
 msgstr "Added after all the GLPI styles, on every page including the login page."
+
+msgid "Ready-made CSS"
+msgstr "Ready-made CSS"
+
+msgid "Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save."
+msgstr "Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save."
 
 #, php-format
 msgid "Maximum upload size of the server: %s"

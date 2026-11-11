@@ -33,6 +33,7 @@ use Glpi\Controller\AbstractController;
 use Glpi\Http\Firewall;
 use Glpi\Security\Attribute\SecurityStrategy;
 use Glpi\UI\ThemeManager;
+use GlpiPlugin\Pimpmyglpi\CssPresets;
 use GlpiPlugin\Pimpmyglpi\GlpiCompat;
 use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
@@ -150,6 +151,7 @@ final class ConfigController extends AbstractController
             'logo_formats'   => strtoupper(implode(', ', ImageSlots::getDefinition(ImageSlots::LOGO_MENU)['types'])),
             'logo_max_size'  => ImageSlots::getDefinition(ImageSlots::LOGO_MENU)['max_size'],
             'examples_url'   => $examples_url,
+            'css_presets'    => CssPresets::getAll(),
             'base_path'      => $request->getBasePath(),
             'examples'       => [
                 'logo-PimpMyGLPI-250-white.png', 'logo-PimpMyGLPI-250-black.png', 'logo-PimpMyGLPI-250-grey.png',

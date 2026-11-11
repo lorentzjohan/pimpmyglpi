@@ -99,7 +99,8 @@
 <link rel="stylesheet" href="{{ base_path }}/plugins/pimpmyglpi/css/config.css?v={{ plugin_version|url_encode }}" />
 <div class="container-xl" data-pimpmyglpi-config
      data-msg-type="{{ __('Unsupported file type. Accepted formats: %s.', 'pimpmyglpi') }}"
-     data-msg-size="{{ __('The file is too large: %s at most.', 'pimpmyglpi') }}">
+     data-msg-size="{{ __('The file is too large: %s at most.', 'pimpmyglpi') }}"
+     data-msg-preset-added="{{ __('The CSS rules now contain the "%s" theme. Save to apply it.', 'pimpmyglpi') }}">
     <form name="pimpmyglpi_config" action="{{ form_url }}" method="post" enctype="multipart/form-data" data-track-changes="true">
         {{ _self.csrf(csrf_token) }}
 
@@ -248,6 +249,29 @@
                         helper: __('Added after all the GLPI styles, on every page including the login page.', 'pimpmyglpi'),
                         input_addclass: 'font-monospace',
                     })) }}
+
+                    {% if css_presets is not empty %}
+                        <div class="form-field row col-12 glpi-full-width mb-2">
+                            <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-presets-label">{{ __('Ready-made CSS', 'pimpmyglpi') }}</span>
+                            <div class="col-xxl-7 field-container">
+                                <div class="d-flex flex-wrap gap-2" role="group" aria-labelledby="pimpmyglpi-presets-label">
+                                    {% for preset in css_presets %}
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                data-pimpmyglpi-preset="{{ preset.key }}"
+                                                data-pimpmyglpi-preset-label="{{ preset.label }}"
+                                                data-pimpmyglpi-preset-marker="{{ preset.marker }}"
+                                                title="{{ preset.description }}">
+                                            <i class="ti {{ preset.icon }}" aria-hidden="true"></i>
+                                            <span>{{ preset.label }}</span>
+                                        </button>
+                                        <template id="pimpmyglpi-preset-{{ preset.key }}">{{ preset.css }}</template>
+                                    {% endfor %}
+                                </div>
+                                <div class="form-text">{{ __('Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save.', 'pimpmyglpi') }}</div>
+                                <div class="small mt-1 text-success d-none" data-pimpmyglpi-preset-status role="status" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
             <div class="card-footer d-flex align-items-center">
