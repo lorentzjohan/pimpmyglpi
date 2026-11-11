@@ -74,12 +74,9 @@ find /var/lib/glpi/_plugins/pimpmyglpi -type d -exec chmod 0750 {} +
 
 ## Configuration
 
-<details>
 <summary><strong>Screenshot of the configuration page</strong></summary>
 
 <p align="center"><img src="docs/screenshots/configuration.png" alt="PimpMyGLPI configuration page" width="800"></p>
-
-</details>
 
 Open **Setup > Plugins > PimpMyGLPI > Configure** (URL: `/plugins/pimpmyglpi/config`). The page requires the update right on the general setup. On GLPI 12, it also requires a recent re-authentication, like the other setup pages.
 
