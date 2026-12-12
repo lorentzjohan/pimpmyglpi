@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.1.4]
+## [1.1.4] - 2026-12-12
 
 ### Added
 - VS Code development tasks: compile and validate gettext catalogs, run local GLPI CI checks in disposable Docker containers, and dispatch the existing GitHub Actions workflow.
