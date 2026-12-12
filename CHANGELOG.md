@@ -1,8 +1,9 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.4]
 
 ### Added
+- VS Code development tasks: compile and validate gettext catalogs, run local GLPI CI checks in disposable Docker containers, and dispatch the existing GitHub Actions workflow.
 - Plugin logo (`logo.png`), shown in **Setup > Plugins** and referenced by the `<logo>` entry of the XML manifest for the GLPI plugins catalog.
 
 ### Fixed

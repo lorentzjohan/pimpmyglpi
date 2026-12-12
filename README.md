@@ -18,7 +18,7 @@ Give GLPI your own look: application name, favicon, logos (also per palette), co
 
 <p align="center"><img src="docs/screenshots/login-page.png" alt="GLPI login page customized with PimpMyGLPI: background image, logo and frosted glass login box" width="900"></p>
 
-- Version: 1.1.3
+- Version: 1.1.4
 - Author: [lorentzjohan (LORENTZ Johan)](https://github.com/lorentzjohan)
 - License: GPL-3.0-or-later
 - Compatibility: GLPI 11.x and 12.x (tested on 11.0.12 and 12.0.1), PHP 8.2 to 8.5 (8.3 minimum with GLPI 12)
