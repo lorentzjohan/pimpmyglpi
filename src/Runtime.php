@@ -29,6 +29,7 @@
 namespace GlpiPlugin\Pimpmyglpi;
 
 use DBmysql;
+use Glpi\Kernel\Kernel;
 use Glpi\Plugin\Hooks;
 use Glpi\UI\Theme;
 use Glpi\UI\ThemeManager;
@@ -197,6 +198,21 @@ final class Runtime
     }
 
     /**
+     * Whether the current request displays the configuration page of the plugin.
+     */
+    private static function isConfigPage(): bool
+    {
+        /** @var Kernel|null $kernel */
+        global $kernel;
+
+        if (!($kernel instanceof Kernel)) {
+            return false;
+        }
+
+        return rtrim($kernel->getMainRequest()->getPathInfo(), '/') === '/plugins/pimpmyglpi/config';
+    }
+
+    /**
      * @param array<string, mixed> $runtime
      */
     private static function registerAssets(array $runtime): void
@@ -211,7 +227,8 @@ final class Runtime
             $PLUGIN_HOOKS[Hooks::ADD_CSS_ANONYMOUS_PAGE]['pimpmyglpi'] = [$stylesheet];
         }
 
-        $tags = [];
+        $tags    = [];
+        $scripts = [];
         $favicon = self::getImage(ImageSlots::FAVICON);
         if ($favicon !== null) {
             $tags[] = [
@@ -224,8 +241,18 @@ final class Runtime
                 ],
             ];
             // The GLPI favicon is declared after plugins' tags: a small script removes it.
-            $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['pimpmyglpi']                = ['js/favicon.js'];
+            $scripts[] = 'js/favicon.js';
             $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT_ANONYMOUS_PAGE]['pimpmyglpi'] = ['js/favicon.js'];
+        }
+
+        // Scripts go through the GLPI hook, never through a <script> tag of a template: GLPI adds
+        // the Content Security Policy nonce to them.
+        if (self::isConfigPage()) {
+            $scripts[] = 'js/config.js';
+        }
+
+        if ($scripts !== []) {
+            $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['pimpmyglpi'] = $scripts;
         }
 
         $theme_color = $runtime['theme_color'] ?? '';

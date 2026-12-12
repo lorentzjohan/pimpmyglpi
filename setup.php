@@ -80,12 +80,15 @@ function plugin_init_pimpmyglpi(): void
 function plugin_version_pimpmyglpi(): array
 {
     return [
-        'name'         => 'PimpMyGLPI',
-        'version'      => PLUGIN_PIMPMYGLPI_VERSION,
-        'author'       => 'LORENTZ Johan',
-        'license'      => 'GPL-3.0-or-later',
-        'homepage'     => 'https://github.com/lorentzjohan/pimpmyglpi',
-        'requirements' => [
+        'name'          => 'PimpMyGLPI',
+        'version'       => PLUGIN_PIMPMYGLPI_VERSION,
+        'author'        => 'LORENTZ Johan',
+        'license'       => 'GPL-3.0-or-later',
+        'homepage'      => 'https://github.com/lorentzjohan/pimpmyglpi',
+        // No inline script and no script tag in the templates: the GLPI Content Security
+        // Policy can stay enabled with this plugin.
+        'csp_compliant' => true,
+        'requirements'  => [
             'glpi' => [
                 'min' => PLUGIN_PIMPMYGLPI_MIN_GLPI_VERSION,
                 'max' => PLUGIN_PIMPMYGLPI_MAX_GLPI_VERSION,

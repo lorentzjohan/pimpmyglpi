@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- Continuous integration: the configuration page script is no longer loaded by a `<script>` tag of the template (new GLPI TwigCS rule requiring the Content Security Policy nonce). It is now registered through the GLPI plugin hook, which adds the nonce itself.
+
+### Changed
+- The plugin declares itself compatible with the GLPI Content Security Policy (`csp_compliant`), so that GLPI keeps its CSP enabled when the plugin is active.
+
 ## [1.1.3] - 2026-11-05
 
 ### Added
