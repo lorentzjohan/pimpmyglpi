@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Plugin logo (`logo.png`), shown in **Setup > Plugins** and referenced by the `<logo>` entry of the XML manifest for the GLPI plugins catalog.
+
 ### Fixed
 - Continuous integration: the configuration page script is no longer loaded by a `<script>` tag of the template (new GLPI TwigCS rule requiring the Content Security Policy nonce). It is now registered through the GLPI plugin hook, which adds the nonce itself.
 

@@ -152,6 +152,7 @@ The configuration page shows them, lets you download them, and applies them in o
 ```
 setup.php                            Declaration, prerequisites, init
 hook.php                             Install / uninstall
+logo.png                             Logo shown in Setup > Plugins and in the GLPI plugins catalog
 src/Settings.php                     Settings (glpi_configs table) and validation
 src/ImageSlots.php                   Replaceable images and their constraints
 src/ImageStore.php                   Upload checks (type, size, safe SVG) and storage
