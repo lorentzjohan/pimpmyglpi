@@ -108,8 +108,7 @@ final class ProfileController extends AbstractConfigController
     {
         $this->checkAccess();
 
-        /** @var array<string, mixed> $input */
-        $input = $request->request->all();
+        $input = $this->input($request);
         $name  = Profile::normalizeName($this->string($input, 'name'));
         if ($name === '') {
             $this->reportErrors([__('The profile name is required.', 'pimpmyglpi')]);
@@ -120,7 +119,7 @@ final class ProfileController extends AbstractConfigController
         $source = $this->string($input, 'copy_from');
         try {
             $from = $source === 'empty' ? null : ProfileRepository::find((int) $source) ?? ProfileRepository::getDefault();
-            $id   = $from === null ? ProfileRepository::create($name, []) : $this->copy($from, $name);
+            $id   = $from instanceof Profile ? $this->copy($from, $name) : ProfileRepository::create($name, []);
             $this->compile();
             Session::addMessageAfterRedirect(sprintf(__s('Profile "%s" created.', 'pimpmyglpi'), htmlescape($name)));
 
@@ -237,8 +236,7 @@ final class ProfileController extends AbstractConfigController
 
         $profile  = $this->getProfile($id);
         $url      = $this->getBaseUrl($request) . '/profiles/' . $profile->id;
-        /** @var array<string, mixed> $input */
-        $input    = $request->request->all();
+        $input    = $this->input($request);
         $palettes = $this->getPalettes();
         $errors   = [];
 
@@ -317,7 +315,7 @@ final class ProfileController extends AbstractConfigController
     private function getProfile(int $id): Profile
     {
         $profile = ProfileRepository::find($id);
-        if ($profile === null) {
+        if (!$profile instanceof Profile) {
             throw new NotFoundHttpException();
         }
 
@@ -339,13 +337,13 @@ final class ProfileController extends AbstractConfigController
     /**
      * @param array<int, Profile> $profiles
      *
-     * @return array<string, string>
+     * @return array<int|string, string> Profile ID (or "empty") => label
      */
     private function getCopyOptions(array $profiles): array
     {
         $options = [];
         foreach ($profiles as $profile) {
-            $options[(string) $profile->id] = sprintf(__('Copy of "%s"', 'pimpmyglpi'), $profile->name);
+            $options[$profile->id] = sprintf(__('Copy of "%s"', 'pimpmyglpi'), $profile->name);
         }
 
         $options['empty'] = __('Empty (GLPI appearance)', 'pimpmyglpi');

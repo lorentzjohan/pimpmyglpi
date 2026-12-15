@@ -33,6 +33,7 @@ use Entity;
 use Glpi\Http\Firewall;
 use Glpi\Security\Attribute\SecurityStrategy;
 use GlpiPlugin\Pimpmyglpi\EntityTab;
+use GlpiPlugin\Pimpmyglpi\Profile;
 use GlpiPlugin\Pimpmyglpi\ProfileRepository;
 use GlpiPlugin\Pimpmyglpi\Runtime;
 use GlpiPlugin\Pimpmyglpi\ThemeCompiler;
@@ -62,7 +63,7 @@ final class EntityController extends AbstractConfigController
 
         $value   = $request->request->getString('profile', EntityTab::INHERIT);
         $profile = $value === EntityTab::INHERIT ? null : ProfileRepository::find((int) $value);
-        if ($value !== EntityTab::INHERIT && $profile === null) {
+        if ($value !== EntityTab::INHERIT && !$profile instanceof Profile) {
             $this->reportErrors([__('Unknown profile.', 'pimpmyglpi')]);
 
             return new RedirectResponse(EntityTab::getTabUrl($entity));

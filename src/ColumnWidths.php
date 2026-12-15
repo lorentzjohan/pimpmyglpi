@@ -141,13 +141,13 @@ final class ColumnWidths
 
     private static function read(int $users_id, string $itemtype): string
     {
-        $iterator = self::db()->request([
+        $rows = ProfileRepository::rows([
             'SELECT' => ['widths'],
             'FROM'   => self::TABLE,
             'WHERE'  => ['users_id' => $users_id, 'itemtype' => $itemtype],
             'LIMIT'  => 1,
         ]);
-        foreach ($iterator as $row) {
+        foreach ($rows as $row) {
             return Scalar::toString($row['widths'] ?? '');
         }
 

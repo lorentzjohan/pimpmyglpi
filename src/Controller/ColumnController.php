@@ -83,7 +83,8 @@ final class ColumnController extends AbstractController
 
         $users_id = Session::getLoginUserID();
         $users_id = is_numeric($users_id) ? (int) $users_id : 0;
-        $data     = $this->decode($request);
+
+        $data = $this->decode($request);
 
         if (array_key_exists('mode', $data)) {
             ColumnWidths::setResizeMode($users_id, $data['mode'] === true);

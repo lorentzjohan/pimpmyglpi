@@ -62,12 +62,12 @@ function plugin_init_pimpmyglpi(): void
 
     // Visual identity profile of an entity: section of its "UI customization" tab, and
     // profiles compiled again when the entity tree changes.
-    $PLUGIN_HOOKS[Hooks::POST_SHOW_TAB]['pimpmyglpi'] = [EntityTab::class, 'afterTab'];
-    $PLUGIN_HOOKS[Hooks::ITEM_ADD]['pimpmyglpi']      = [Entity::class => [EntityTab::class, 'onEntityAdd']];
-    $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['pimpmyglpi']   = [Entity::class => [EntityTab::class, 'onEntityUpdate']];
+    $PLUGIN_HOOKS[Hooks::POST_SHOW_TAB]['pimpmyglpi'] = EntityTab::afterTab(...);
+    $PLUGIN_HOOKS[Hooks::ITEM_ADD]['pimpmyglpi']      = [Entity::class => EntityTab::onEntityAdd(...)];
+    $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['pimpmyglpi']   = [Entity::class => EntityTab::onEntityUpdate(...)];
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['pimpmyglpi']    = [
-        Entity::class => [EntityTab::class, 'onEntityPurge'],
-        User::class   => [ColumnWidths::class, 'onUserPurge'],
+        Entity::class => EntityTab::onEntityPurge(...),
+        User::class   => ColumnWidths::onUserPurge(...),
     ];
 
     Runtime::boot();

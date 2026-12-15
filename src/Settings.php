@@ -188,7 +188,7 @@ final readonly class Settings
             return null;
         }
 
-        return self::clamp(Scalar::toInt($value), ...self::RANGES[$name]);
+        return $this->clamp(Scalar::toInt($value), ...self::RANGES[$name]);
     }
 
     public function isEnabled(string $name): bool
@@ -341,7 +341,7 @@ final readonly class Settings
         return in_array($value, self::CHOICES[$setting] ?? [], true);
     }
 
-    private static function clamp(int $value, int $min, int $max): int
+    private function clamp(int $value, int $min, int $max): int
     {
         return max($min, min($max, $value));
     }

@@ -134,8 +134,7 @@ final class ConfigController extends AbstractConfigController
     {
         $this->checkAccess();
 
-        /** @var array<string, mixed> $input */
-        $input    = $request->request->all();
+        $input    = $this->input($request);
         $settings = Settings::load();
         $palettes = $this->getPalettes();
         $errors   = [];

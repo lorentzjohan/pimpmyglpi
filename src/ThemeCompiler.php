@@ -28,9 +28,9 @@
 
 namespace GlpiPlugin\Pimpmyglpi;
 
+use function Safe\filesize;
 use function Safe\glob;
 use function Safe\json_encode;
-use function Safe\filesize;
 use function Safe\preg_replace;
 use function Safe\preg_replace_callback;
 
@@ -781,15 +781,15 @@ final class ThemeCompiler
         return preg_replace_callback(
             '#url\("' . preg_quote(self::BASE_PATH_PLACEHOLDER, '#') . '/plugins/pimpmyglpi/asset/([a-z0-9-]+)/([a-z0-9_.-]+)\?h=[a-f0-9]+"\)#',
             static function (array $matches) use (&$budget): string {
-                $scope = $matches[1];
-                $slot  = $matches[2];
+                $scope = Scalar::toString($matches[1] ?? '');
+                $slot  = Scalar::toString($matches[2] ?? '');
                 $image = ImageSlots::isValidScope($scope) && ImageSlots::isValidSlot($slot, $scope) ? Runtime::getImage($scope, $slot) : null;
                 $file  = $image === null ? '' : ImageStore::getPath($scope, $slot, $image['ext']);
                 if ($image === null || !is_file($file) || filesize($file) > $budget) {
                     return 'none';
                 }
 
-                $budget -= (int) filesize($file);
+                $budget -= filesize($file);
 
                 return sprintf('url("data:%s;base64,%s")', $image['mime'], base64_encode(Filesystem::read($file)));
             },

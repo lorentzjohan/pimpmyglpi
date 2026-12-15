@@ -31,6 +31,7 @@ namespace GlpiPlugin\Pimpmyglpi;
 use Config;
 use DBConnection;
 use DBmysql;
+use JsonException;
 
 use function Safe\json_encode;
 
@@ -180,7 +181,12 @@ final class Install
      */
     private static function decodeLegacyImages(string $json): array
     {
-        $data = json_decode($json, true);
+        try {
+            $data = json_decode($json, true, 4, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            return [];
+        }
+
         $images = [];
         foreach (is_array($data) ? $data : [] as $slot => $image) {
             if (is_string($slot)) {

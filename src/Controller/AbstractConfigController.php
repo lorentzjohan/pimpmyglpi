@@ -143,7 +143,7 @@ abstract class AbstractConfigController extends AbstractController
      */
     protected function collectUploads(Request $request, string $scope, array $images, array $labels, array $palettes, array &$errors): array
     {
-        $input     = $request->request->all();
+        $input     = $this->input($request);
         $to_delete = [];
         foreach ((array) ($input['delete'] ?? []) as $slot) {
             if (is_string($slot) && isset($images[$slot])) {
@@ -256,7 +256,7 @@ abstract class AbstractConfigController extends AbstractController
             'accept'   => ImageSlots::getAcceptAttribute($slot),
             'max_size' => $definition['max_size'],
             'image'    => $this->describeImage($scope, $slot, $images),
-            'default'  => static::DEFAULT_IMAGES[$slot] ?? null,
+            'default'  => self::DEFAULT_IMAGES[$slot] ?? null,
         ];
     }
 
@@ -334,6 +334,21 @@ abstract class AbstractConfigController extends AbstractController
             UPLOAD_ERR_PARTIAL                        => __('file partially received', 'pimpmyglpi'),
             default                                   => __('server error', 'pimpmyglpi'),
         };
+    }
+
+    /**
+     * Fields of the submitted form.
+     *
+     * @return array<string, mixed>
+     */
+    protected function input(Request $request): array
+    {
+        $input = [];
+        foreach ($request->request->all() as $key => $value) {
+            $input[(string) $key] = $value;
+        }
+
+        return $input;
     }
 
     /**

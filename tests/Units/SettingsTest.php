@@ -28,6 +28,7 @@
 
 namespace GlpiPlugin\Pimpmyglpi\Tests\Units;
 
+use Glpi\Form\Form;
 use GlpiPlugin\Pimpmyglpi\ColumnWidths;
 use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
@@ -269,7 +270,7 @@ final class SettingsTest extends TestCase
     {
         $this->assertSame(['1' => 40, '5' => 2000, '7' => 123], ColumnWidths::normalize(['1' => 3, '5' => 99999, '7' => '123.4', 'x' => 50, '9' => 'wide']));
         $this->assertTrue(ColumnWidths::isValidItemtype('Computer'));
-        $this->assertTrue(ColumnWidths::isValidItemtype('Glpi\\Form\\Form'));
+        $this->assertTrue(ColumnWidths::isValidItemtype(Form::class));
         $this->assertFalse(ColumnWidths::isValidItemtype('../Computer'));
         $this->assertFalse(ColumnWidths::isValidItemtype(''));
     }

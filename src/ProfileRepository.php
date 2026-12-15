@@ -58,11 +58,10 @@ final class ProfileRepository
     public static function all(): array
     {
         $profiles = [];
-        $iterator = self::db()->request([
+        foreach (self::rows([
             'FROM'  => self::PROFILES_TABLE,
             'ORDER' => ['is_default DESC', 'name ASC', 'id ASC'],
-        ]);
-        foreach ($iterator as $row) {
+        ]) as $row) {
             $profile                = self::fromRow($row);
             $profiles[$profile->id] = $profile;
         }
@@ -72,8 +71,7 @@ final class ProfileRepository
 
     public static function find(int $id): ?Profile
     {
-        $iterator = self::db()->request(['FROM' => self::PROFILES_TABLE, 'WHERE' => ['id' => $id], 'LIMIT' => 1]);
-        foreach ($iterator as $row) {
+        foreach (self::rows(['FROM' => self::PROFILES_TABLE, 'WHERE' => ['id' => $id], 'LIMIT' => 1]) as $row) {
             return self::fromRow($row);
         }
 
@@ -86,19 +84,18 @@ final class ProfileRepository
      */
     public static function getDefault(): Profile
     {
-        $iterator = self::db()->request([
+        foreach (self::rows([
             'FROM'  => self::PROFILES_TABLE,
             'WHERE' => ['is_default' => 1],
             'ORDER' => 'id ASC',
             'LIMIT' => 1,
-        ]);
-        foreach ($iterator as $row) {
+        ]) as $row) {
             return self::fromRow($row);
         }
 
         $id      = self::create(__('Default', 'pimpmyglpi'), [], true);
         $profile = self::find($id);
-        if ($profile === null) {
+        if (!$profile instanceof Profile) {
             throw new RuntimeException('Unable to create the default profile.');
         }
 
@@ -120,7 +117,7 @@ final class ProfileRepository
             'date_mod'      => $now,
         ]);
 
-        return (int) $db->insertId();
+        return Scalar::toInt($db->insertId());
     }
 
     public static function save(Profile $profile): void
@@ -159,7 +156,7 @@ final class ProfileRepository
     public static function getAssignments(): array
     {
         $assignments = [];
-        foreach (self::db()->request(['FROM' => self::ENTITIES_TABLE]) as $row) {
+        foreach (self::rows(['FROM' => self::ENTITIES_TABLE]) as $row) {
             $assignments[Scalar::toInt($row['entities_id'] ?? 0)] = Scalar::toInt($row[self::PROFILE_FK] ?? 0);
         }
 
@@ -199,7 +196,7 @@ final class ProfileRepository
     public static function resolveEntities(array $profiles, int $default_id): array
     {
         $parents = [];
-        foreach (self::db()->request(['SELECT' => ['id', 'entities_id'], 'FROM' => 'glpi_entities']) as $row) {
+        foreach (self::rows(['SELECT' => ['id', 'entities_id'], 'FROM' => 'glpi_entities']) as $row) {
             $id           = Scalar::toInt($row['id'] ?? 0);
             $parents[$id] = $id === 0 ? null : Scalar::toInt($row['entities_id'] ?? 0);
         }
@@ -263,7 +260,7 @@ final class ProfileRepository
     public static function getEntityNames(): array
     {
         $names    = [];
-        $iterator = self::db()->request([
+        $rows = self::rows([
             'SELECT'    => [self::ENTITIES_TABLE . '.' . self::PROFILE_FK, 'glpi_entities.completename', 'glpi_entities.name'],
             'FROM'      => self::ENTITIES_TABLE,
             'INNER JOIN' => [
@@ -273,7 +270,7 @@ final class ProfileRepository
             ],
             'ORDER'     => 'glpi_entities.completename',
         ]);
-        foreach ($iterator as $row) {
+        foreach ($rows as $row) {
             $name = Scalar::toString($row['completename'] ?? '');
             $names[Scalar::toInt($row[self::PROFILE_FK] ?? 0)][] = $name !== '' ? $name : Scalar::toString($row['name'] ?? '');
         }
@@ -308,6 +305,32 @@ final class ProfileRepository
             Scalar::toInt($row['is_default'] ?? 0) === 1,
             Profile::decodeValues(Scalar::toString($row['settings'] ?? '')),
         );
+    }
+
+    /**
+     * Rows of a query, typed for the static analysis.
+     *
+     * @param array<string, mixed> $criteria
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function rows(array $criteria): array
+    {
+        $rows = [];
+        foreach (self::db()->request($criteria) as $row) {
+            if (!is_array($row)) {
+                continue;
+            }
+
+            $typed = [];
+            foreach ($row as $key => $value) {
+                $typed[(string) $key] = $value;
+            }
+
+            $rows[] = $typed;
+        }
+
+        return $rows;
     }
 
     private static function db(): DBmysql

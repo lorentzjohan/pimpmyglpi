@@ -124,7 +124,7 @@ final class Runtime
         $runtime  = self::get();
         $entities = $runtime['entities'] ?? [];
         $profile  = is_array($entities) ? ($entities[(string) $entities_id] ?? $entities[$entities_id] ?? null) : null;
-        if ($profile !== null && is_array($runtime['profiles'] ?? null) && isset($runtime['profiles'][(string) $profile])) {
+        if ($profile !== null && is_array($runtime['profiles'] ?? null) && isset($runtime['profiles'][Scalar::toString($profile)])) {
             return Scalar::toInt($profile);
         }
 
