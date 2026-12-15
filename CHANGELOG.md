@@ -22,6 +22,7 @@
 
 ### Fixed
 - Uploads: a file that is not an image is refused without a PHP notice from the image library (short or truncated files).
+- Stylesheets and images of the plugin are served without the PHP session. They no longer wait for the session lock held by a slow request of the same user, which made them fail with Redis sessions ("Failed to acquire session lock", error 500, on the Marketplace for instance). Browsers can now also keep them in their cache.
 
 ### Update
 - From 1.1.x: nothing changes on screen. The previous settings become the "Default" profile, the login page settings become global settings, and the images are moved on the first page after the update.

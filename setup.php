@@ -26,6 +26,7 @@
  * -------------------------------------------------------------------------
  */
 
+use Glpi\Http\SessionManager;
 use Glpi\Plugin\Hooks;
 use GlpiPlugin\Pimpmyglpi\ColumnWidths;
 use GlpiPlugin\Pimpmyglpi\EntityTab;
@@ -45,6 +46,18 @@ define('PLUGIN_PIMPMYGLPI_MAX_GLPI_VERSION', '13.0.0');
 // Minimal PHP version, inclusive (same as GLPI 11; GLPI 12 itself requires PHP 8.3)
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
 define('PLUGIN_PIMPMYGLPI_MIN_PHP_VERSION', '8.2.0');
+
+/**
+ * Boot of the plugin, before the PHP session starts.
+ *
+ * The stylesheets and images of the plugin do not depend on the session: served without it,
+ * they never wait for the session lock (Redis or files) held by a slow request of the same
+ * user, and never make such a request fail.
+ */
+function plugin_pimpmyglpi_boot(): void
+{
+    SessionManager::registerPluginStatelessPath('pimpmyglpi', '#^/(?:stylesheet|asset)(?:/|$)#');
+}
 
 /**
  * Init hooks of the plugin.
