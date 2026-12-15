@@ -362,11 +362,16 @@ final class ImageStore
             return $font;
         }
 
-        try {
-            $raster = getimagesize($path);
-        } catch (Throwable) {
-            // Not a raster image
-            $raster = null;
+        // The image library only reads files that start like an image: it emits notices on
+        // anything else (short or truncated files).
+        $raster = null;
+        if (self::hasRasterSignature($head)) {
+            try {
+                $raster = getimagesize($path);
+            } catch (Throwable) {
+                // Not a valid raster image
+                $raster = null;
+            }
         }
 
         if (is_array($raster)) {
@@ -391,6 +396,17 @@ final class ImageStore
         }
 
         return null;
+    }
+
+    /**
+     * Whether the first bytes are the ones of a PNG, JPEG, WebP or ICO file.
+     */
+    private static function hasRasterSignature(string $head): bool
+    {
+        return str_starts_with($head, "\x89PNG\r\n\x1A\n")
+            || str_starts_with($head, "\xFF\xD8\xFF")
+            || (str_starts_with($head, 'RIFF') && substr($head, 8, 4) === 'WEBP')
+            || str_starts_with($head, "\x00\x00\x01\x00");
     }
 
     private static function looksLikeSvg(string $path): bool

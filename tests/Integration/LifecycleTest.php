@@ -104,8 +104,8 @@ final class LifecycleTest extends IntegrationTestCase
 
     public function testDeletedEntityForgetsItsProfile(): void
     {
+        $id     = $this->createEntity('PimpMyGLPI temporary');
         $entity = new Entity();
-        $id     = (int) $entity->add(['name' => 'PimpMyGLPI temporary', 'entities_id' => 0]);
         ProfileRepository::assign($id, ProfileRepository::getDefault()->id);
         $this->assertNotNull(ProfileRepository::getAssignment($id));
 

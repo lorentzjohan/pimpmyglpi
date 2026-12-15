@@ -28,6 +28,7 @@
 
 namespace GlpiPlugin\Pimpmyglpi\Tests\Integration;
 
+use Entity;
 use Glpi\Tests\DbTestCase;
 use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
@@ -96,6 +97,24 @@ abstract class IntegrationTestCase extends DbTestCase
         ProfileRepository::save($profile);
 
         return $profile;
+    }
+
+    /**
+     * Creates an entity as GLPI does from its pages: GLPI adds the new entity to the active
+     * entities of the session, which the test session must have.
+     */
+    protected function createEntity(string $name, int $parent = 0): int
+    {
+        $_SESSION['glpiactive_entity']         ??= 0;
+        $_SESSION['glpiactiveentities']        ??= [0 => 0];
+        $_SESSION['glpiactiveentities_string'] ??= "'0'";
+
+        $entity = new Entity();
+        $id     = $entity->add(['name' => $name . ' ' . bin2hex(random_bytes(4)), 'entities_id' => $parent]);
+        $this->assertIsInt($id);
+        $this->assertGreaterThan(0, $id);
+
+        return $id;
     }
 
     protected static function permissions(string $path): int

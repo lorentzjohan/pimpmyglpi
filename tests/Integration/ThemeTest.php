@@ -28,7 +28,6 @@
 
 namespace GlpiPlugin\Pimpmyglpi\Tests\Integration;
 
-use Entity;
 use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\Profile;
 use GlpiPlugin\Pimpmyglpi\ProfileRepository;
@@ -87,10 +86,8 @@ final class ThemeTest extends IntegrationTestCase
         $default = ProfileRepository::getDefault();
         $other   = ProfileRepository::create('Customer A', [Profile::PRIMARY_COLOR => '#0d9488', Profile::APP_NAME => 'Customer A']);
 
-        $entity = new Entity();
-        $parent = (int) $entity->add(['name' => 'PimpMyGLPI parent', 'entities_id' => 0]);
-        $child  = (int) $entity->add(['name' => 'PimpMyGLPI child', 'entities_id' => $parent]);
-        $this->assertGreaterThan(0, $child);
+        $parent = $this->createEntity('PimpMyGLPI parent');
+        $child  = $this->createEntity('PimpMyGLPI child', $parent);
         // The tree itself, whatever the rights of the test session on the new entities.
         global $DB;
         $DB->update('glpi_entities', ['entities_id' => $parent], ['id' => $child]);
