@@ -198,7 +198,7 @@
     function updateTableWidth(table) {
         var total = 0;
         table.querySelectorAll('thead > tr > th').forEach(function (th) {
-            total += parseFloat(th.style.width) || th.getBoundingClientRect().width;
+            total += Number.parseFloat(th.style.width) || th.getBoundingClientRect().width;
         });
         table.style.width = Math.max(Math.round(total), 0) + 'px';
     }
@@ -232,7 +232,7 @@
     function currentWidths(table) {
         var widths = {};
         columns(table).forEach(function (th) {
-            widths[th.getAttribute('data-searchopt-id')] = Math.round(parseFloat(th.style.width) || th.getBoundingClientRect().width);
+            widths[th.getAttribute('data-searchopt-id')] = Math.round(Number.parseFloat(th.style.width) || th.getBoundingClientRect().width);
         });
         return widths;
     }
@@ -298,7 +298,7 @@
                 event.stopPropagation();
                 freeze(table);
                 var startX = event.clientX;
-                var startWidth = parseFloat(th.style.width) || th.getBoundingClientRect().width;
+                var startWidth = Number.parseFloat(th.style.width) || th.getBoundingClientRect().width;
                 var moved = false;
                 table.classList.add('pimpmyglpi-resizing');
                 handle.setPointerCapture(event.pointerId);
@@ -325,7 +325,7 @@
                         window.setTimeout(function () {
                             swallowClick = false;
                         }, 300);
-                        save(itemtype, { widths: currentWidths(table) });
+                        void save(itemtype, { widths: currentWidths(table) });
                     }
                 }
 
@@ -340,7 +340,7 @@
                 freeze(table);
                 th.style.width = fitWidth(table, th) + 'px';
                 updateTableWidth(table);
-                save(itemtype, { widths: currentWidths(table) });
+                void save(itemtype, { widths: currentWidths(table) });
             });
         });
     }
@@ -410,13 +410,13 @@
             toggle.addEventListener('click', function () {
                 state.mode = !state.mode;
                 render();
-                save(itemtype, { mode: state.mode });
+                void save(itemtype, { mode: state.mode });
                 requests = {};
             });
 
             reset.addEventListener('click', function () {
                 unfreeze(table);
-                save(itemtype, { widths: {} });
+                void save(itemtype, { widths: {} });
                 delete requests[itemtype];
             });
 
