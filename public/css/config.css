@@ -143,3 +143,139 @@
     max-height: 48px;
     max-width: 140px;
 }
+
+.pimpmyglpi-preview-small {
+    min-width: 72px;
+    height: 40px;
+    padding: 4px 6px;
+}
+
+.pimpmyglpi-preview-small img {
+    max-height: 30px;
+}
+
+.pimpmyglpi-card-header {
+    display: block;
+    padding-bottom: 0;
+}
+
+.pimpmyglpi-card-header .card-title {
+    margin-bottom: 0.75rem;
+}
+
+.pimpmyglpi-tabs {
+    margin: 0;
+    border-bottom: 0;
+}
+
+.pimpmyglpi-number {
+    max-width: 12rem;
+}
+
+/* Ready-made colors and color swatches */
+
+.pimpmyglpi-swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    background-color: var(--tblr-border-color);
+}
+
+.pimpmyglpi-color-dots {
+    display: inline-flex;
+    margin-inline-end: 4px;
+}
+
+.pimpmyglpi-color-dots .pimpmyglpi-swatch + .pimpmyglpi-swatch {
+    margin-inline-start: -4px;
+}
+
+/* Position of the login box: a small screen with nine places, and two side panels */
+
+.pimpmyglpi-position {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.pimpmyglpi-position-screen,
+.pimpmyglpi-position-panels {
+    padding: 6px;
+    border: 1px solid var(--tblr-border-color);
+    border-radius: 8px;
+    background: var(--tblr-bg-surface-secondary);
+}
+
+.pimpmyglpi-position-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(3, 30px);
+    gap: 4px;
+}
+
+.pimpmyglpi-position-panels {
+    display: flex;
+    gap: 40px;
+    width: 156px;
+    justify-content: space-between;
+}
+
+.pimpmyglpi-position-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    cursor: pointer;
+}
+
+.pimpmyglpi-position-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.pimpmyglpi-position-box,
+.pimpmyglpi-position-panel {
+    display: block;
+    border-radius: 4px;
+    background: var(--tblr-border-color);
+    transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+.pimpmyglpi-position-box {
+    width: 100%;
+    height: 100%;
+}
+
+.pimpmyglpi-position-panel {
+    width: 22px;
+    height: 98px;
+}
+
+.pimpmyglpi-position-cell:hover .pimpmyglpi-position-box,
+.pimpmyglpi-position-cell:hover .pimpmyglpi-position-panel {
+    background: color-mix(in srgb, var(--tblr-primary) 35%, var(--tblr-border-color));
+}
+
+.pimpmyglpi-position-input:checked + .pimpmyglpi-position-box,
+.pimpmyglpi-position-input:checked + .pimpmyglpi-position-panel {
+    background: var(--tblr-primary);
+}
+
+.pimpmyglpi-position-input:focus-visible + .pimpmyglpi-position-box,
+.pimpmyglpi-position-input:focus-visible + .pimpmyglpi-position-panel {
+    box-shadow: 0 0 0 3px rgba(var(--tblr-primary-rgb), 0.35);
+}
+
+.pimpmyglpi-range {
+    max-width: 320px;
+}
+
+.pimpmyglpi-range-value {
+    min-width: 56px;
+}

@@ -1,0 +1,132 @@
+{#
+ # -------------------------------------------------------------------------
+ # PimpMyGLPI plugin for GLPI
+ # -------------------------------------------------------------------------
+ #
+ # This file is part of PimpMyGLPI.
+ #
+ # PimpMyGLPI is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version.
+ #
+ # PimpMyGLPI is distributed in the hope that it will be useful,
+ # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ # GNU General Public License for more details.
+ #
+ # You should have received a copy of the GNU General Public License
+ # along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 LORENTZ Johan
+ # @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ # @link      https://github.com/lorentzjohan
+ # -------------------------------------------------------------------------
+ #}
+
+{% extends 'layout/page_skeleton.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@pimpmyglpi/macros.html.twig' as pmg %}
+
+{% set title = 'PimpMyGLPI' %}
+{% set menu = ['config', 'plugin'] %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ base_path }}/plugins/pimpmyglpi/css/config.css?v={{ plugin_version|url_encode }}" />
+<div class="container-xl" data-pimpmyglpi-config>
+    <div class="card mb-3">
+        <div class="card-header pimpmyglpi-card-header">
+            <h2 class="card-title"><i class="ti ti-sparkles me-2" aria-hidden="true"></i>PimpMyGLPI</h2>
+            {{ pmg.tabs(active_tab, base_url) }}
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                {{ __('A profile groups what users see once logged in: tab title, favicon, logos, colors, font, footer of the pages, helpdesk home page and custom CSS. Each entity chooses its profile in Administration > Entities > UI customization; an entity without a choice uses the profile of its parent entity, and the root entity the "Default" profile.', 'pimpmyglpi') }}
+            </p>
+
+            <div class="table-responsive">
+                <table class="table card-table table-vcenter">
+                    <thead>
+                        <tr>
+                            <th>{{ __('Profile', 'pimpmyglpi') }}</th>
+                            <th>{{ __('Preview', 'pimpmyglpi') }}</th>
+                            <th>{{ __('Entities that chose it', 'pimpmyglpi') }}</th>
+                            <th class="text-end">{{ __('Actions', 'pimpmyglpi') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for profile in profiles %}
+                            <tr>
+                                <td>
+                                    <a href="{{ base_url }}/profiles/{{ profile.id }}" class="fw-bold">{{ profile.name }}</a>
+                                    {% if profile.is_default %}<span class="badge bg-blue-lt ms-1">{{ __('Default', 'pimpmyglpi') }}</span>{% endif %}
+                                    {% if profile.is_root %}<span class="badge bg-green-lt ms-1" title="{{ __('Used by the root entity and by the login page', 'pimpmyglpi') }}">{{ __('Root entity', 'pimpmyglpi') }}</span>{% endif %}
+                                    {% if profile.app_name is not empty %}<div class="small text-muted">{{ profile.app_name }}</div>{% endif %}
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        {% if profile.logo is not null %}
+                                            <div class="pimpmyglpi-preview pimpmyglpi-preview-small {{ profile.logo.tone == 'light' or profile.logo.tone is empty ? 'pimpmyglpi-preview-dark' : '' }}"><img src="{{ profile.logo.url }}" alt="" /></div>
+                                        {% endif %}
+                                        {% for color in profile.colors %}
+                                            <span class="pimpmyglpi-swatch" data-pimpmyglpi-swatch="{{ color }}" title="{{ color }}"></span>
+                                        {% endfor %}
+                                        {% if profile.logo is null and profile.colors is empty %}<span class="text-muted small">{{ __('GLPI appearance', 'pimpmyglpi') }}</span>{% endif %}
+                                    </div>
+                                </td>
+                                <td class="small">
+                                    {% if profile.entities is not empty %}
+                                        {{ profile.entities|join(', ') }}
+                                    {% elseif profile.is_default %}
+                                        <span class="text-muted">{{ __('Every entity without a choice', 'pimpmyglpi') }}</span>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end text-nowrap">
+                                    <a href="{{ base_url }}/profiles/{{ profile.id }}" class="btn btn-sm btn-primary">
+                                        <i class="ti ti-pencil" aria-hidden="true"></i><span>{{ __('Edit', 'pimpmyglpi') }}</span>
+                                    </a>
+                                    <form action="{{ base_url }}/profiles/{{ profile.id }}/duplicate" method="post" class="d-inline">
+                                        {{ pmg.csrf(csrf_token) }}
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            <i class="ti ti-copy" aria-hidden="true"></i><span>{{ __('Duplicate', 'pimpmyglpi') }}</span>
+                                        </button>
+                                    </form>
+                                    {% if not profile.is_default %}
+                                        <form action="{{ base_url }}/profiles/{{ profile.id }}/delete" method="post" class="d-inline"
+                                              data-pimpmyglpi-confirm="{{ __('Delete the profile "%s"? Its entities will use the profile of their parent entity.', 'pimpmyglpi')|format(profile.name) }}">
+                                            {{ pmg.csrf(csrf_token) }}
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="{{ __('Delete', 'pimpmyglpi') }}">
+                                                <i class="ti ti-trash" aria-hidden="true"></i><span class="visually-hidden">{{ __('Delete', 'pimpmyglpi') }}</span>
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <form action="{{ base_url }}/profiles" method="post" class="card mb-3">
+        {{ pmg.csrf(csrf_token) }}
+        <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-plus me-2" aria-hidden="true"></i>{{ __('Add a profile', 'pimpmyglpi') }}</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                {{ fields.textField('name', '', __('Name', 'pimpmyglpi'), {'full_width': true, 'required': true, 'placeholder': __('For example: Customer A', 'pimpmyglpi')}) }}
+                {{ fields.dropdownArrayField('copy_from', default_id, copy_options, __('Start from', 'pimpmyglpi'), {'full_width': true}) }}
+            </div>
+        </div>
+        <div class="card-footer d-flex">
+            <button type="submit" class="btn btn-primary ms-auto">
+                <i class="ti ti-plus" aria-hidden="true"></i><span>{{ __('Add', 'pimpmyglpi') }}</span>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

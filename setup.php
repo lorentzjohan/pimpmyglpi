@@ -27,10 +27,12 @@
  */
 
 use Glpi\Plugin\Hooks;
+use GlpiPlugin\Pimpmyglpi\ColumnWidths;
+use GlpiPlugin\Pimpmyglpi\EntityTab;
 use GlpiPlugin\Pimpmyglpi\Runtime;
 
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
-define('PLUGIN_PIMPMYGLPI_VERSION', '1.1.4');
+define('PLUGIN_PIMPMYGLPI_VERSION', '1.2.0');
 
 // Minimal GLPI version, inclusive: GLPI 11.x
 /** @phpstan-ignore theCodingMachineSafe.function (safe to assume this isn't already defined) */
@@ -57,6 +59,16 @@ function plugin_init_pimpmyglpi(): void
     global $PLUGIN_HOOKS;
 
     $PLUGIN_HOOKS[Hooks::CONFIG_PAGE]['pimpmyglpi'] = 'config';
+
+    // Visual identity profile of an entity: section of its "UI customization" tab, and
+    // profiles compiled again when the entity tree changes.
+    $PLUGIN_HOOKS[Hooks::POST_SHOW_TAB]['pimpmyglpi'] = [EntityTab::class, 'afterTab'];
+    $PLUGIN_HOOKS[Hooks::ITEM_ADD]['pimpmyglpi']      = [Entity::class => [EntityTab::class, 'onEntityAdd']];
+    $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['pimpmyglpi']   = [Entity::class => [EntityTab::class, 'onEntityUpdate']];
+    $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['pimpmyglpi']    = [
+        Entity::class => [EntityTab::class, 'onEntityPurge'],
+        User::class   => [ColumnWidths::class, 'onUserPurge'],
+    ];
 
     Runtime::boot();
 }

@@ -1,6 +1,6 @@
 {
     "name": "lorentzjohan/pimpmyglpi",
-    "description": "GLPI plugin: give GLPI your own look (name, favicon, logos, colors, login page, custom CSS).",
+    "description": "GLPI plugin: give GLPI your own look, per entity if you like (name, favicon, logos, colors, font, login page, helpdesk home page, custom CSS, resizable list columns).",
     "type": "glpi-plugin",
     "license": "GPL-3.0-or-later",
     "authors": [

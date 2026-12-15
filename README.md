@@ -14,28 +14,33 @@
 
 # PimpMyGLPI — GLPI 11 / 12 plugin
 
-Give GLPI your own look: application name, favicon, logos (also per palette), colors, login page and custom CSS.
+Give GLPI your own look, per entity if you like: application name, favicon, logos (also per palette), colors, font, login page, helpdesk home page, footer, custom CSS and resizable list columns.
 
 <p align="center"><img src="docs/screenshots/login-page.png" alt="GLPI login page customized with PimpMyGLPI: background image, logo and frosted glass login box" width="900"></p>
 
-- Version: 1.1.4
+- Version: 1.2.0
 - Author: [lorentzjohan (LORENTZ Johan)](https://github.com/lorentzjohan)
 - License: GPL-3.0-or-later
-- Compatibility: GLPI 11.x and 12.x (tested on 11.0.12 and 12.0.1), PHP 8.2 to 8.5 (8.3 minimum with GLPI 12)
+- Compatibility: GLPI 11.x and 12.x (tested on 11.0.14 and 12.0.3), PHP 8.2 to 8.5 (8.3 minimum with GLPI 12), News plugin
 - Languages: English, French (follows the language of the GLPI user)
 
 ## Features
 
 | Area | Settings |
 |------|----------|
-| Identity | Application name (browser tab title, two-factor authentication app label, notification footer), favicon |
-| Logos | Main menu, collapsed menu and login page, each with a variant for dark and for light backgrounds, picked automatically |
-| Logos by palette | Replace the logos for a single palette (they take priority over the global logos) |
-| Colors and style | Main color, main menu background (text and default logo adapt to stay readable), for light palettes only or for all palettes; square or rounded corners; font |
-| Login page | Background image, background color, frosted glass login box |
+| Visual identity profiles | Everything users see once logged in, grouped in profiles. Each entity chooses its profile, or inherits the one of its parent entity; the root entity uses the "Default" profile |
+| Identity | Application name (browser tab title, two-factor authentication app label), favicon |
+| Logos | Main menu and collapsed menu, each with a variant for dark and for light backgrounds, picked automatically |
+| Logos by palette | Replace the logos for a single palette (they take priority over the other logos) |
+| Colors | Main color, secondary color, links, main menu background and text, header bar; for light palettes only or for all palettes; 12 ready-made color sets |
+| Style | Square or rounded corners; font: operating system, Arial, Georgia, or your own font file loaded from your server |
+| Footer | A text at the bottom of every page once logged in |
+| Helpdesk home page | Hide the illustrations, background image and color of the banner, title color, text and colors of the search bar |
+| Custom CSS | Added after all the GLPI styles; ready-made Christmas, Halloween and Easter themes |
+| Login page | Logo (light and dark background variants, size, per palette), background image (fit) and color, login box in nine positions or a full-height side panel, three widths, color, opacity and frosted glass, title and text colors, title, message and footer text |
+| Access screens | The same look on the password forgotten, session expired, login error and maintenance pages; fits without scrolling on medium screens and phones |
 | Palette | Force a palette for every user and for the login page |
-| Custom CSS | Added after all the GLPI styles, on every page |
-| Ready-made CSS | Christmas, Halloween and Easter themes, put in the custom CSS in one click |
+| List columns | Resize the columns of every GLPI list (drag the border, double-click to fit the content); saved for each user and each list |
 | Upload | Drag and drop with an immediate preview and checks, or classic file selection |
 | Tools | Apply the example images in one click, restore the GLPI appearance in one click |
 
@@ -43,7 +48,9 @@ Give GLPI your own look: application name, favicon, logos (also per palette), co
 
 - **No GLPI file is modified.** Logos are replaced through the CSS variables GLPI already uses (`--glpi-logo`, `--glpi-logo-reduced`, `--glpi-logo-dark-login`, `--glpi-logo-light-login`), the same in GLPI 11 and 12. A GLPI update never undoes the customization.
 - **Images stay outside the web root**, in the GLPI data directory (`GLPI_PLUGIN_DOC_DIR/pimpmyglpi/images/`), and are served by the plugin with long, versioned caching.
-- **No database query on page load.** When the settings are saved (and on the first page after an install or an update), they are compiled into two small files, `theme.css` and `runtime.json`, in `GLPI_PLUGIN_DOC_DIR/pimpmyglpi/`. Every page only reads `runtime.json`.
+- **No database query on page load.** When the settings are saved (and on the first page after an install, an update or a change in the entity tree), they are compiled into small files in `GLPI_PLUGIN_DOC_DIR/pimpmyglpi/`: one stylesheet per profile (`theme-<id>.css`) and `runtime.json`, which holds the profile of every entity. Every page only reads `runtime.json`; the list pages make one small request to read the column widths of the user, and only when the feature is on.
+- **E-mails are never changed.** The plugin only works on the pages of GLPI: your notification templates, and the "Automatically generated by GLPI" footer, stay as they are (unless you turn on the option that puts the application name in this footer).
+- **Compatible with the News plugin.** Its alerts keep their place on the login page (under the form when the box is narrow or in a side panel) and on the helpdesk home page.
 
 ## Installation
 
@@ -65,6 +72,8 @@ The plugin never writes in its own folder nor in the GLPI code. Settings are sto
 2. In **Setup > Plugins**, click **Update**: the settings and the images are kept.
 3. Clear the cache: `sudo -u www-data php bin/console cache:clear`.
 
+From 1.1.x to 1.2.0, nothing changes on screen: the previous settings become the "Default" profile, used by every entity, and the login page settings become global settings. The images are moved to their new place on the first page after the update. One behavior changes on purpose: the application name no longer replaces "GLPI" in the footer of the notification e-mails, unless you turn on **Application name in the notifications**.
+
 From 1.1.0 or older, apply the private permissions to the files already stored (adapt the path to your `GLPI_PLUGIN_DOC_DIR`):
 
 ```bash
@@ -78,7 +87,33 @@ find /var/lib/glpi/_plugins/pimpmyglpi -type d -exec chmod 0750 {} +
 
 <p align="center"><img src="docs/screenshots/configuration.png" alt="PimpMyGLPI configuration page" width="800"></p>
 
-Open **Setup > Plugins > PimpMyGLPI > Configure** (URL: `/plugins/pimpmyglpi/config`). The page requires the update right on the general setup. On GLPI 12, it also requires a recent re-authentication, like the other setup pages.
+Open **Setup > Plugins > PimpMyGLPI > Configure** (URL: `/plugins/pimpmyglpi/config`). The pages require the update right on the general setup. On GLPI 12, they also require a recent re-authentication, like the other setup pages. They have two tabs:
+
+- **Login page and features**: what is the same for everyone. The login page and the other access screens are shown before any entity is known. This tab also holds the forced palette, the resizable list columns, the application name in the notifications and the tools.
+- **Visual identity profiles**: the list of the profiles. **Add** creates a profile from another one (or from the GLPI appearance); a profile can be duplicated and deleted, except the "Default" one.
+
+### Profiles and entities
+
+In **Administration > Entities**, the **UI customization** tab of each entity ends with a **Visual identity (PimpMyGLPI)** section: choose the profile of the entity, or let it inherit the profile of its parent entity (the section shows which profile is in use). The root entity uses the "Default" profile unless you choose another one; its profile is also the one of the login page (favicon, tab title, colors, font).
+
+Logged-in users see the profile of their active entity: switching entity switches the look. Deleting a profile sends its entities back to the inheritance.
+
+### Login page
+
+| Setting | Values |
+|---------|--------|
+| Logo | Light and dark background variants, size in pixels (empty: GLPI size), a logo for a single palette |
+| Background | Image (cover, whole image, original size, tiled, stretched) and color |
+| Login box | Nine positions, or a side panel on the full height of the page (left or right); GLPI, small, medium or large width; color, opacity and frosted glass; title and text colors |
+| Texts | Title of the box (replaces "Login to your account"), a short message under it, a footer text shown above the GLPI copyright notice |
+
+<p align="center"><img src="docs/screenshots/login-panel.png" alt="GLPI login page with the login box in a side panel, a custom title, message and footer, and an alert of the News plugin under the form" width="800"></p>
+
+The same look applies to the password forgotten, session expired, login error and maintenance pages. On medium screens and phones, spacing is reduced so that the login form fits without scrolling.
+
+### Resizable list columns
+
+When the feature is on (default), every GLPI list has a button in its bar. It turns the adjustment on for the user: drag the border of a column to resize it, double-click it to fit the content. The reset button next to it restores the GLPI widths of the list. Widths are saved for each user and each list, and kept between sessions; sorting the list, changing page or filters keeps them.
 
 ### Images
 
@@ -93,11 +128,13 @@ The recommended sizes are the ones of the GLPI logos. Larger images (2× or 3×)
 | Collapsed menu logo | Dark menu, light menu | 53 × 53 px, square | PNG, WebP, SVG, JPG | 2 MB |
 | Login page logo | Light background (dark logo), dark background (light logo) | 250 × 138 px | PNG, WebP, SVG, JPG | 2 MB |
 | Login page background | — | 1920 × 1080 px | JPG, PNG, WebP | 8 MB |
+| Helpdesk home page background | — | 1920 × 500 px | JPG, PNG, WebP | 8 MB |
+| Font file | — | — | WOFF2, WOFF, TTF, OTF | 2 MB |
 
 ### Which variant is used
 
 - **Menus:** every GLPI palette has a dark main menu, so the "dark menu" logos are used. When the main menu color set in the plugin is light, the "light menu" logos are used instead (GLPI's dark logos if none is set, and the page warns you).
-- **Login page:** with a background image, its brightness (measured at upload) picks the logo; with a background color, its brightness does. With GLPI's own background, light palettes use the "light background" logo and dark palettes the "dark background" one.
+- **Login page:** with a background image, its brightness (measured at upload) picks the logo; with a background color, its brightness does. With GLPI's own background, light palettes use the "light background" logo and dark palettes the "dark background" one. In a side panel, the logo is on the panel: the panel color decides.
 - A missing variant falls back to the other one. Logos set for a single palette always take priority.
 
 Images larger than 4096 px per side (10000 px for the background) are refused. The server upload limit (`upload_max_filesize`) also applies.
@@ -135,46 +172,62 @@ The configuration page shows them, lets you download them, and applies them in o
 - Uploads are checked by their content, never by their name: real file type, size and dimensions. Everything is validated before anything is written.
 - SVG files containing scripts, event handlers, external links, `javascript:` URLs, DTD or entities are refused. Images are also served with `X-Content-Type-Options: nosniff` and a sandboxing `Content-Security-Policy`, so an image opened on its own can never run code.
 - Only the images registered by the plugin can be served: file names are built from a fixed list of slots, never from the request.
-- The custom CSS is served as a stylesheet, never inlined in HTML.
+- The custom CSS is served as a stylesheet, never inlined in HTML. Texts shown by the page script (login title and message, footers, search bar text) are written by GLPI in escaped `<meta>` tags and inserted as text, never as HTML.
+- Font files are checked by their content (WOFF2, WOFF, TrueType, OpenType signatures).
+- Column widths: only the logged-in user can read and save their own widths; the values are bounded and checked on the server.
+- The choice of a profile in an entity requires the general setup update right and access to the entity, like the GLPI "UI customization" tab.
 - The plugin does not hide the GLPI copyright notice.
 
 ## Good to know
 
 - The application name also changes the label of new two-factor authentication enrollments. Existing enrollments in authenticator apps keep their label.
+- The application name is applied to the pages only: requests that may generate notifications (forms, AJAX calls, automatic actions, console) keep "GLPI", so the e-mails are not changed. **Application name in the notifications** uses the name of the "Default" profile in the e-mail footer instead.
+- The title of the helpdesk home page and its illustrations stay chosen in GLPI (**Administration > Entities > Helpdesk home**); the profile changes the banner around them.
 - When a palette is forced, the palette chosen in personal preferences is kept in the database but ignored.
 
 ## Uninstallation
 
-**Setup > Plugins > Uninstall** deletes the settings, the images and the compiled files. Reinstalling without uninstalling first keeps everything.
+**Setup > Plugins > Uninstall** deletes the settings, the profiles, the column widths, the images and the compiled files. Reinstalling without uninstalling first keeps everything.
 
 ## Structure
 
 ```
-setup.php                            Declaration, prerequisites, init
-hook.php                             Install / uninstall
-logo.png                             Logo shown in Setup > Plugins and in the GLPI plugins catalog
-src/Settings.php                     Settings (glpi_configs table) and validation
-src/ImageSlots.php                   Replaceable images and their constraints
-src/ImageStore.php                   Upload checks (type, size, safe SVG) and storage
-src/ThemeCompiler.php                Compiles theme.css and runtime.json
-src/Runtime.php                      Applies the customization on every request
-src/GlpiCompat.php                   GLPI 11 / 12 differences (CSRF, re-authentication)
-src/Filesystem.php                   File operations (atomic writes, private permissions)
-src/Scalar.php                       Typed reading of settings and runtime data
-src/CssPresets.php                   Ready-made CSS of the configuration page
-src/Controller/ConfigController.php  Configuration page
-src/Controller/AssetController.php   Serves the stylesheet and the images
-templates/config.html.twig           Configuration page view
-public/js/favicon.js                 Keeps the custom favicon only
-public/js/config.js                  Drag and drop, confirmations and ready-made CSS on the configuration page
-public/css/config.css                Configuration page styles
-public/examples/                     Example images and their SVG sources
-resources/css-presets/               Ready-made CSS themes
-locales/                             Translations (en_GB, fr_FR) and pimpmyglpi.pot template
-tests/Units/                         Unit tests (PHPUnit)
-tests/Integration/                   Integration tests inside GLPI, on its test database (PHPUnit)
-.github/workflows/                   Continuous integration on GLPI 11 and 12
-docs/screenshots/                    Screenshots of this README
+setup.php                              Declaration, prerequisites, init and hooks
+hook.php                               Install / uninstall
+logo.png                               Logo shown in Setup > Plugins and in the GLPI plugins catalog
+src/Settings.php                       Global settings (login page, features) in the glpi_configs table, and validation
+src/Profile.php                        A visual identity profile and its settings
+src/ProfileRepository.php              Profiles, profile chosen by each entity, inheritance along the entity tree
+src/Install.php                        Tables, update from 1.1 (previous settings become the "Default" profile)
+src/ColorPresets.php                   Ready-made color sets
+src/ColumnWidths.php                   Column widths of the lists, for each user
+src/EntityTab.php                      Section of the entity "UI customization" tab, entity hooks
+src/ImageSlots.php                     Replaceable images (and font) by scope, and their constraints
+src/ImageStore.php                     Upload checks (type, size, safe SVG, fonts) and storage
+src/ThemeCompiler.php                  Compiles the stylesheet of each profile and runtime.json
+src/Runtime.php                        Applies the customization on every request
+src/GlpiCompat.php                     GLPI 11 / 12 differences (CSRF, re-authentication)
+src/Filesystem.php                     File operations (atomic writes, private permissions)
+src/Scalar.php                         Typed reading of settings and runtime data
+src/CssPresets.php                     Ready-made CSS of the configuration page
+src/Controller/ConfigController.php    Login page and features, tools
+src/Controller/ProfileController.php   Profiles: list, add, duplicate, edit, delete
+src/Controller/EntityController.php    Saves the profile chosen by an entity
+src/Controller/ColumnController.php    Reads and saves the column widths of the user
+src/Controller/AssetController.php     Serves the stylesheets, the images and the fonts
+templates/                             Configuration pages, entity section and shared macros
+public/js/favicon.js                   Keeps the custom favicon only
+public/js/ui.js                        Login texts, footer, helpdesk search text, resizable columns
+public/js/config.js                    Drag and drop, ready-made colors and CSS on the configuration pages
+public/css/config.css                  Configuration pages styles
+public/css/ui.css                      Footer and resizable columns styles
+public/examples/                       Example images and their SVG sources
+resources/css-presets/                 Ready-made CSS themes
+locales/                               Translations (en_GB, fr_FR) and pimpmyglpi.pot template
+tests/Units/                           Unit tests (PHPUnit)
+tests/Integration/                     Integration tests inside GLPI, on its test database (PHPUnit)
+.github/workflows/                     Continuous integration on GLPI 11 and 12
+docs/screenshots/                      Screenshots of this README
 ```
 
 ## Support the project

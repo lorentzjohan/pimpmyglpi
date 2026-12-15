@@ -1,0 +1,202 @@
+{#
+ # -------------------------------------------------------------------------
+ # PimpMyGLPI plugin for GLPI
+ # -------------------------------------------------------------------------
+ #
+ # This file is part of PimpMyGLPI.
+ #
+ # PimpMyGLPI is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version.
+ #
+ # PimpMyGLPI is distributed in the hope that it will be useful,
+ # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ # GNU General Public License for more details.
+ #
+ # You should have received a copy of the GNU General Public License
+ # along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 LORENTZ Johan
+ # @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ # @link      https://github.com/lorentzjohan
+ # -------------------------------------------------------------------------
+ #}
+
+{% extends 'layout/page_skeleton.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@pimpmyglpi/macros.html.twig' as pmg %}
+
+{% set title = 'PimpMyGLPI' %}
+{% set menu = ['config', 'plugin'] %}
+{% set field_options = {'full_width': true} %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ base_path }}/plugins/pimpmyglpi/css/config.css?v={{ plugin_version|url_encode }}" />
+<div class="container-xl" data-pimpmyglpi-config
+     data-msg-type="{{ __('Unsupported file type. Accepted formats: %s.', 'pimpmyglpi') }}"
+     data-msg-size="{{ __('The file is too large: %s at most.', 'pimpmyglpi') }}">
+    <form name="pimpmyglpi_config" action="{{ form_url }}" method="post" enctype="multipart/form-data" data-track-changes="true">
+        {{ pmg.csrf(csrf_token) }}
+
+        <div class="card mb-3">
+            <div class="card-header pimpmyglpi-card-header">
+                <h2 class="card-title"><i class="ti ti-sparkles me-2" aria-hidden="true"></i>PimpMyGLPI</h2>
+                {{ pmg.tabs(active_tab, base_url) }}
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info small" role="status">
+                    <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
+                    {{ __('This page applies to everyone: the login page and the other access screens (password forgotten, session expired, login error, maintenance) are shown before any entity is known. The rest of the appearance is set in the visual identity profiles, chosen by each entity.', 'pimpmyglpi') }}
+                </div>
+                <div class="row">
+                    {{ fields.smallTitle(__('Login page images', 'pimpmyglpi'), 'ti ti-photo') }}
+                    {{ pmg.imageGroups(image_groups, base_path, {'login': {'type': 'info', 'text': login_info}}) }}
+
+                    {{ pmg.numberSetting('login_logo_width', settings.login_logo_width, __('Logo width (px)', 'pimpmyglpi'), 40, 600, '200',
+                        __('Empty: GLPI size (200 × 110 px). With only one dimension, the other one keeps the proportions of the logo.', 'pimpmyglpi')) }}
+                    {{ pmg.numberSetting('login_logo_height', settings.login_logo_height, __('Logo height (px)', 'pimpmyglpi'), 20, 400, '110') }}
+
+                    {{ fields.smallTitle(__('Login page background', 'pimpmyglpi'), 'ti ti-background') }}
+                    {{ pmg.colorSetting('login_background_color', settings.login_background_color, '#1e1b4b', __('Background color', 'pimpmyglpi'), __('Used without a background image, around it, or while it loads.', 'pimpmyglpi')) }}
+                    {{ fields.dropdownArrayField('login_background_fit', settings.login_background_fit, choices.login_background_fit, __('Background image fit', 'pimpmyglpi'), field_options) }}
+
+                    {{ fields.smallTitle(__('Login box', 'pimpmyglpi'), 'ti ti-layout-board') }}
+                    <div class="form-field row col-12 glpi-full-width mb-3">
+                        <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-position-label">{{ __('Position on the screen', 'pimpmyglpi') }}</span>
+                        <div class="col-xxl-7 field-container">
+                            <div class="pimpmyglpi-position" role="radiogroup" aria-labelledby="pimpmyglpi-position-label">
+                                <div class="pimpmyglpi-position-screen">
+                                    <div class="pimpmyglpi-position-grid">
+                                        {% for key in ['top-left', 'top-center', 'top-right', 'middle-left', 'center', 'middle-right', 'bottom-left', 'bottom-center', 'bottom-right'] %}
+                                            <label class="pimpmyglpi-position-cell" title="{{ positions[key] }}">
+                                                <input type="radio" class="pimpmyglpi-position-input" name="login_position" value="{{ key }}" {{ settings.login_position == key ? 'checked' : '' }} />
+                                                <span class="pimpmyglpi-position-box" aria-hidden="true"></span>
+                                                <span class="visually-hidden">{{ positions[key] }}</span>
+                                            </label>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                                <div class="pimpmyglpi-position-panels">
+                                    {% for key in ['panel-left', 'panel-right'] %}
+                                        <label class="pimpmyglpi-position-cell pimpmyglpi-position-{{ key }}" title="{{ positions[key] }}">
+                                            <input type="radio" class="pimpmyglpi-position-input" name="login_position" value="{{ key }}" {{ settings.login_position == key ? 'checked' : '' }} />
+                                            <span class="pimpmyglpi-position-panel" aria-hidden="true"></span>
+                                            <span class="visually-hidden">{{ positions[key] }}</span>
+                                        </label>
+                                    {% endfor %}
+                                </div>
+                                <label class="form-check mb-0 align-self-center">
+                                    <input type="radio" class="form-check-input" name="login_position" value="default" {{ settings.login_position == 'default' ? 'checked' : '' }} />
+                                    <span class="form-check-label">{{ __('GLPI default', 'pimpmyglpi') }}</span>
+                                </label>
+                            </div>
+                            <div class="form-text" data-pimpmyglpi-position-name>
+                                {{ positions[settings.login_position] ?? __('GLPI default', 'pimpmyglpi') }}
+                            </div>
+                            <div class="form-text">{{ __('Nine positions on the page, or a side panel on the full height of the page.', 'pimpmyglpi') }}</div>
+                        </div>
+                    </div>
+                    {{ fields.dropdownArrayField('login_box_width', settings.login_box_width, choices.login_box_width, __('Width of the box', 'pimpmyglpi'), field_options|merge({
+                        helper: __('In a narrow box, what other plugins show next to the form (alerts of the News plugin for example) goes under it.', 'pimpmyglpi'),
+                    })) }}
+                    {{ pmg.colorSetting('login_box_color', settings.login_box_color, '#ffffff', __('Box background', 'pimpmyglpi'), __('Off: color of the palette.', 'pimpmyglpi')) }}
+                    {% for slider in [
+                        {'name': 'login_box_opacity', 'label': __('Background opacity', 'pimpmyglpi'), 'min': 0, 'max': 100, 'unit': '%'},
+                        {'name': 'login_box_blur', 'label': __('Frosted glass', 'pimpmyglpi'), 'min': 0, 'max': 30, 'unit': 'px'},
+                    ] %}
+                        <div class="form-field row align-items-center col-12 glpi-full-width mb-2">
+                            <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ slider.name }}_input">{{ slider.label }}</label>
+                            <div class="col-xxl-7 field-container d-flex align-items-center gap-3">
+                                <input type="range" class="form-range pimpmyglpi-range" id="{{ slider.name }}_input" name="{{ slider.name }}"
+                                       min="{{ slider.min }}" max="{{ slider.max }}" step="1" value="{{ settings[slider.name] }}"
+                                       data-pimpmyglpi-unit="{{ slider.unit }}" />
+                                <output class="badge bg-secondary-lt pimpmyglpi-range-value" for="{{ slider.name }}_input">{{ settings[slider.name] }} {{ slider.unit }}</output>
+                            </div>
+                        </div>
+                    {% endfor %}
+                    <div class="form-field row col-12 glpi-full-width mb-2">
+                        <span class="col-form-label col-xxl-5"></span>
+                        <div class="col-xxl-7 field-container">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" data-pimpmyglpi-glass>
+                                <i class="ti ti-blur" aria-hidden="true"></i>
+                                <span>{{ __('Frosted glass look', 'pimpmyglpi') }}</span>
+                            </button>
+                            <span class="form-text ms-2">{{ __('Translucent box (80 %) with a 14 px blur, best on a background image.', 'pimpmyglpi') }}</span>
+                        </div>
+                    </div>
+                    {{ pmg.colorSetting('login_title_color', settings.login_title_color, '#1e293b', __('Title color', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('login_text_color', settings.login_text_color, '#334155', __('Texts and labels color', 'pimpmyglpi')) }}
+
+                    {{ fields.smallTitle(__('Texts of the login page', 'pimpmyglpi'), 'ti ti-typography') }}
+                    {{ fields.textField('login_title', settings.login_title, __('Title of the box', 'pimpmyglpi'), field_options|merge({
+                        placeholder: __('Login to your account'),
+                        helper: __('Replaces "Login to your account". Leave empty to keep it.', 'pimpmyglpi'),
+                    })) }}
+                    {{ fields.textField('login_message', settings.login_message, __('Message', 'pimpmyglpi'), field_options|merge({
+                        helper: __('Short text under the title, for example "Restricted to the staff".', 'pimpmyglpi'),
+                    })) }}
+                    {{ fields.dropdownArrayField('login_footer_mode', settings.login_footer_mode, choices.login_footer_mode, __('Footer', 'pimpmyglpi'), field_options) }}
+                    {{ fields.textField('login_footer_text', settings.login_footer_text, __('Footer text', 'pimpmyglpi'), field_options|merge({
+                        helper: __('For example the phone number of the IT support. Shown above the GLPI copyright notice, which stays.', 'pimpmyglpi'),
+                    })) }}
+
+                    {{ fields.smallTitle(__('Login page logo by palette', 'pimpmyglpi'), 'ti ti-palette') }}
+                    {{ pmg.paletteLogos(palette_options, palette_logos, logo_labels, palette_images, logo_accept, logo_formats, logo_max_size,
+                        __('Replace the login page logo for one palette only. It takes priority over the logos above.', 'pimpmyglpi')) }}
+
+                    {{ fields.smallTitle(__('Palette', 'pimpmyglpi'), 'ti ti-color-swatch') }}
+                    {% set forced_options = {'': __('No, users choose their palette', 'pimpmyglpi')}|merge(palette_options) %}
+                    {{ fields.dropdownArrayField('forced_palette', settings.forced_palette, forced_options, __('Force a palette for everyone', 'pimpmyglpi'), field_options|merge({
+                        helper: __('Applies to every user and to the login page. The palette chosen in personal preferences is ignored.', 'pimpmyglpi'),
+                    })) }}
+
+                    {{ fields.smallTitle(__('Features', 'pimpmyglpi'), 'ti ti-adjustments') }}
+                    {{ fields.sliderField('column_resize', settings.column_resize, __('Resizable list columns', 'pimpmyglpi'), field_options|merge({
+                        helper: __('A button in the bar of every list turns the adjustment on: drag the border of a column, double-click it to fit the content. The widths are saved for each user.', 'pimpmyglpi'),
+                    })) }}
+                    {{ fields.sliderField('notification_app_name', settings.notification_app_name, __('Application name in the notifications', 'pimpmyglpi'), field_options|merge({
+                        helper: __('Off (recommended): e-mails are never changed by the plugin, they keep "Automatically generated by GLPI". On: the application name of the "Default" profile replaces "GLPI" in this footer.', 'pimpmyglpi'),
+                    })) }}
+                </div>
+            </div>
+            {{ pmg.saveFooter(upload_limit) }}
+        </div>
+    </form>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h3 class="card-title"><i class="ti ti-photo me-2" aria-hidden="true"></i>{{ __('Example images', 'pimpmyglpi') }}</h3>
+        </div>
+        <div class="card-body">
+            <p>{{ __('Ready-made images in the GLPI formats, to try the plugin or to use as templates (SVG sources included in the plugin).', 'pimpmyglpi') }}</p>
+            <div class="d-flex flex-wrap gap-3 pimpmyglpi-examples mb-3">
+                {% for file in examples %}
+                    <a href="{{ examples_url ~ file }}" download class="text-center small text-decoration-none">
+                        <div class="pimpmyglpi-preview {{ 'white' in file ? 'pimpmyglpi-preview-dark' : '' }}"><img src="{{ examples_url ~ file }}" alt="" /></div>
+                        <span class="d-block mt-1">{{ file }}</span>
+                    </a>
+                {% endfor %}
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <form action="{{ form_url }}/examples" method="post">
+                    {{ pmg.csrf(csrf_token) }}
+                    <button type="submit" class="btn btn-outline-primary">
+                        <i class="ti ti-wand" aria-hidden="true"></i>
+                        <span>{{ __('Apply the example images', 'pimpmyglpi') }}</span>
+                    </button>
+                </form>
+                <form action="{{ form_url }}/reset" method="post" data-pimpmyglpi-confirm="{{ __('Remove every customization (profiles included) and restore the GLPI appearance?', 'pimpmyglpi') }}">
+                    {{ pmg.csrf(csrf_token) }}
+                    <button type="submit" class="btn btn-outline-danger">
+                        <i class="ti ti-restore" aria-hidden="true"></i>
+                        <span>{{ __('Restore the GLPI appearance', 'pimpmyglpi') }}</span>
+                    </button>
+                </form>
+            </div>
+            <div class="form-text mt-2">{{ __('The example images go to the login page and to the "Default" profile.', 'pimpmyglpi') }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

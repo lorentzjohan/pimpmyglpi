@@ -3,9 +3,9 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: pimpmyglpi 1.1.4\n"
+"Project-Id-Version: pimpmyglpi 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-10-29 00:00+0000\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
 "Last-Translator: LORENTZ Johan\n"
 "Language-Team: LORENTZ Johan\n"
 "Language: fr_FR\n"
@@ -14,14 +14,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "The main menu color is light: add the logos for light menus, the logos for dark menus may not be readable."
-msgstr "La couleur du menu principal est claire : ajoutez les logos pour menu clair, les logos pour menu foncé risquent d'être illisibles."
+msgid "Ocean"
+msgstr "Océan"
+
+msgid "Forest"
+msgstr "Forêt"
+
+msgid "Sunset"
+msgstr "Coucher de soleil"
+
+msgid "Graphite"
+msgstr "Graphite"
+
+msgid "Berry"
+msgstr "Framboise"
+
+msgid "Lagoon"
+msgstr "Lagon"
+
+msgid "Amber"
+msgstr "Ambre"
+
+msgid "Indigo"
+msgstr "Indigo"
+
+msgid "Coral"
+msgstr "Corail"
+
+msgid "Royal"
+msgstr "Royal"
+
+msgid "Mint"
+msgstr "Menthe"
+
+msgid "Sky"
+msgstr "Ciel"
+
+msgid "The changes could not be saved: check that GLPI can write in its files directory."
+msgstr "Les modifications n'ont pas pu être enregistrées : vérifiez que GLPI peut écrire dans son dossier files."
+
+msgid "Nothing was saved."
+msgstr "Rien n'a été enregistré."
+
+msgid "dark"
+msgstr "sombre"
+
+msgid "Choose the palette the logos are for."
+msgstr "Choisissez la palette à laquelle s'appliquent les logos."
+
+#, php-format
+msgid "%1$s: the upload failed (%2$s)."
+msgstr "%1$s : l'envoi a échoué (%2$s)."
+
+msgid "file too large for the server"
+msgstr "fichier trop volumineux pour le serveur"
+
+msgid "file partially received"
+msgstr "fichier reçu partiellement"
+
+msgid "server error"
+msgstr "erreur du serveur"
+
+msgid "Column widths: adjustment on"
+msgstr "Largeur des colonnes : ajustement activé"
+
+msgid "Adjust the column widths"
+msgstr "Ajuster la largeur des colonnes"
+
+msgid "Reset the column widths of this list"
+msgstr "Rétablir la largeur des colonnes de cette liste"
+
+msgid "Drag to resize, double-click to fit the content"
+msgstr "Glissez pour redimensionner, double-cliquez pour ajuster au contenu"
 
 msgid "background image"
 msgstr "image de fond"
 
 msgid "background color"
 msgstr "couleur de fond"
+
+msgid "The logo is on the side panel, whose color is dark: the logo for a dark background is used."
+msgstr "Le logo est sur le panneau latéral, dont la couleur est foncée : le logo pour fond foncé est utilisé."
+
+msgid "The logo is on the side panel, whose color is light: the logo for a light background is used."
+msgstr "Le logo est sur le panneau latéral, dont la couleur est claire : le logo pour fond clair est utilisé."
+
+msgid "The logo is on the side panel, which has the color of the palette: light palettes use the logo for a light background, dark palettes the logo for a dark background."
+msgstr "Le logo est sur le panneau latéral, qui prend la couleur de la palette : les palettes claires utilisent le logo pour fond clair, les palettes sombres le logo pour fond foncé."
 
 #, php-format
 msgid "The login page background is dark (%s): the logo for a dark background is used."
@@ -34,28 +113,21 @@ msgstr "Le fond de la page de connexion est clair (%s) : le logo pour fond clair
 msgid "The login page keeps the GLPI background: light palettes use the logo for a light background, dark palettes the logo for a dark background."
 msgstr "La page de connexion garde le fond de GLPI : les palettes claires utilisent le logo pour fond clair, les palettes sombres le logo pour fond foncé."
 
+msgid "Login page logo"
+msgstr "Logo de la page de connexion"
+
 msgid "Unknown palette."
 msgstr "Palette inconnue."
 
 msgid "Invalid value."
 msgstr "Valeur invalide."
 
+#, php-format
+msgid "Invalid number: between %1$d and %2$d."
+msgstr "Nombre invalide : entre %1$d et %2$d."
+
 msgid "Invalid color: use the #RRGGBB format."
 msgstr "Couleur invalide : utilisez le format #RRVVBB."
-
-#, php-format
-msgid "The custom CSS is too long: %d characters at most."
-msgstr "Le CSS personnalisé est trop long : %d caractères au maximum."
-
-msgid "Choose the palette the logos are for."
-msgstr "Choisissez la palette à laquelle s'appliquent les logos."
-
-#, php-format
-msgid "%1$s: the upload failed (%2$s)."
-msgstr "%1$s : l'envoi a échoué (%2$s)."
-
-msgid "Nothing was saved."
-msgstr "Rien n'a été enregistré."
 
 msgid "Settings saved"
 msgstr "Paramètres enregistrés"
@@ -66,8 +138,135 @@ msgstr "Les images d'exemple sont appliquées."
 msgid "GLPI appearance restored."
 msgstr "Apparence de GLPI restaurée."
 
-msgid "The changes could not be saved: check that GLPI can write in its files directory."
-msgstr "Les modifications n'ont pas pu être enregistrées : vérifiez que GLPI peut écrire dans son dossier files."
+msgid "GLPI format: 250 × 138 px, or 750 × 414 px and more for sharp screens."
+msgstr "Format GLPI : 250 × 138 px, ou 750 × 414 px et plus pour les écrans haute définition."
+
+msgid "Light background"
+msgstr "Fond clair"
+
+msgid "Dark logo."
+msgstr "Logo foncé."
+
+msgid "Dark background"
+msgstr "Fond foncé"
+
+msgid "Light logo."
+msgstr "Logo clair."
+
+msgid "Login page background"
+msgstr "Fond de la page de connexion"
+
+msgid "Covers the whole page. 1920 × 1080 px recommended. Its brightness picks the login page logo."
+msgstr "Couvre toute la page. 1920 × 1080 px recommandé. Sa luminosité détermine le logo de la page de connexion."
+
+msgid "Top left"
+msgstr "En haut à gauche"
+
+msgid "Top"
+msgstr "En haut"
+
+msgid "Top right"
+msgstr "En haut à droite"
+
+msgid "Left"
+msgstr "À gauche"
+
+msgid "Center"
+msgstr "Au centre"
+
+msgid "Right"
+msgstr "À droite"
+
+msgid "Bottom left"
+msgstr "En bas à gauche"
+
+msgid "Bottom"
+msgstr "En bas"
+
+msgid "Bottom right"
+msgstr "En bas à droite"
+
+msgid "Side panel on the left"
+msgstr "Panneau latéral à gauche"
+
+msgid "Side panel on the right"
+msgstr "Panneau latéral à droite"
+
+msgid "Cover the screen (cropped)"
+msgstr "Couvrir l'écran (recadrée)"
+
+msgid "Whole image (bands around)"
+msgstr "Image entière (bandes autour)"
+
+msgid "Original size, centered"
+msgstr "Taille d'origine, centrée"
+
+msgid "Tiled"
+msgstr "En mosaïque"
+
+msgid "Stretched"
+msgstr "Étirée"
+
+msgid "GLPI default"
+msgstr "Par défaut de GLPI"
+
+msgid "Small"
+msgstr "Petite"
+
+msgid "Medium"
+msgstr "Moyenne"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Custom text"
+msgstr "Texte personnalisé"
+
+msgid "Unknown profile."
+msgstr "Profil inconnu."
+
+msgid "Visual identity profile saved."
+msgstr "Profil d'identité visuelle enregistré."
+
+msgid "The profile name is required."
+msgstr "Le nom du profil est obligatoire."
+
+#, php-format
+msgid "Profile \"%s\" created."
+msgstr "Profil « %s » créé."
+
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (copie)"
+
+msgid "Profile duplicated."
+msgstr "Profil dupliqué."
+
+msgid "The \"Default\" profile cannot be deleted."
+msgstr "Le profil « Par défaut » ne peut pas être supprimé."
+
+msgid "Profile deleted: its entities use the profile of their parent entity again."
+msgstr "Profil supprimé : ses entités reprennent le profil de leur entité parente."
+
+msgid "The main menu color is light: add the logos for light menus, the logos for dark menus may not be readable."
+msgstr "La couleur du menu principal est claire : ajoutez les logos pour menu clair, les logos pour menu foncé risquent d'être illisibles."
+
+#, php-format
+msgid "The custom CSS is too long: %d characters at most."
+msgstr "Le CSS personnalisé est trop long : %d caractères au maximum."
+
+msgid "Font file"
+msgstr "Fichier de police"
+
+msgid "Add a font file to use your own font."
+msgstr "Ajoutez un fichier de police pour utiliser votre propre police."
+
+#, php-format
+msgid "Copy of \"%s\""
+msgstr "Copie de « %s »"
+
+msgid "Empty (GLPI appearance)"
+msgstr "Vide (apparence de GLPI)"
 
 msgid "Dark menu"
 msgstr "Menu foncé"
@@ -99,32 +298,11 @@ msgstr "Logo du menu replié"
 msgid "Square. GLPI format: 53 × 53 px, or 159 × 159 px and more for sharp screens."
 msgstr "Carré. Format GLPI : 53 × 53 px, ou 159 × 159 px et plus pour les écrans haute définition."
 
-msgid "Login page logo"
-msgstr "Logo de la page de connexion"
+msgid "Helpdesk home page background"
+msgstr "Fond de la page d'accueil du helpdesk"
 
-msgid "GLPI format: 250 × 138 px, or 750 × 414 px and more for sharp screens."
-msgstr "Format GLPI : 250 × 138 px, ou 750 × 414 px et plus pour les écrans haute définition."
-
-msgid "Light background"
-msgstr "Fond clair"
-
-msgid "Dark logo."
-msgstr "Logo foncé."
-
-msgid "Dark background"
-msgstr "Fond foncé"
-
-msgid "Light logo."
-msgstr "Logo clair."
-
-msgid "Login page background"
-msgstr "Fond de la page de connexion"
-
-msgid "Covers the whole page. 1920 × 1080 px recommended. Its brightness picks the login page logo."
-msgstr "Couvre toute la page. 1920 × 1080 px recommandé. Sa luminosité détermine le logo de la page de connexion."
-
-msgid "GLPI default"
-msgstr "Par défaut de GLPI"
+msgid "Behind the title and the search bar. 1920 × 500 px recommended."
+msgstr "Derrière le titre et la barre de recherche. 1920 × 500 px recommandé."
 
 msgid "Square"
 msgstr "Carrés"
@@ -138,17 +316,11 @@ msgstr "Par défaut de GLPI (Inter)"
 msgid "Operating system font"
 msgstr "Police du système d'exploitation"
 
-msgid "Frosted glass"
-msgstr "Verre dépoli"
+msgid "Your own font (file below)"
+msgstr "Votre propre police (fichier ci-dessous)"
 
-msgid "file too large for the server"
-msgstr "fichier trop volumineux pour le serveur"
-
-msgid "file partially received"
-msgstr "fichier reçu partiellement"
-
-msgid "server error"
-msgstr "erreur du serveur"
+msgid "None (GLPI default)"
+msgstr "Aucun (par défaut de GLPI)"
 
 msgid "Christmas"
 msgstr "Noël"
@@ -167,6 +339,14 @@ msgstr "Pâques"
 
 msgid "Pastel eggs on the sides of every page and a bunny next to the logos."
 msgstr "Des œufs pastel sur les côtés de chaque page et un lapin à côté des logos."
+
+#, php-format
+msgid "\"Default\" profile (%s)"
+msgstr "Profil « Par défaut » (%s)"
+
+#, php-format
+msgid "Inherit from the parent entity (currently: %s)"
+msgstr "Hériter de l'entité parente (actuellement : %s)"
 
 msgid "The file could not be read."
 msgstr "Le fichier n'a pas pu être lu."
@@ -192,84 +372,104 @@ msgstr "L'image n'a pas pu être lue."
 msgid "The image is too large: %d px at most per side."
 msgstr "L'image est trop grande : %d px au maximum par côté."
 
-msgid "Remove (back to GLPI default)"
-msgstr "Supprimer (retour à l'image de GLPI)"
+msgid "Default"
+msgstr "Par défaut"
 
-msgid "Drop an image here or click to browse"
-msgstr "Déposez une image ici ou cliquez pour parcourir"
+msgid "This page applies to everyone: the login page and the other access screens (password forgotten, session expired, login error, maintenance) are shown before any entity is known. The rest of the appearance is set in the visual identity profiles, chosen by each entity."
+msgstr "Cette page vaut pour tous : la page de connexion et les autres écrans d'accès (mot de passe oublié, session expirée, erreur de connexion, maintenance) s'affichent avant que l'entité soit connue. Le reste de l'apparence se règle dans les profils d'identité visuelle, choisis par chaque entité."
 
-msgid "Cancel"
-msgstr "Annuler"
+msgid "Login page images"
+msgstr "Images de la page de connexion"
 
-msgid "Use a custom color"
-msgstr "Utiliser une couleur personnalisée"
+msgid "Logo width (px)"
+msgstr "Largeur du logo (px)"
 
-#, php-format
-msgid "The CSS rules now contain the \"%s\" theme. Save to apply it."
-msgstr "Les règles CSS contiennent maintenant le thème « %s ». Enregistrez pour l'appliquer."
+msgid "Empty: GLPI size (200 × 110 px). With only one dimension, the other one keeps the proportions of the logo."
+msgstr "Vide : taille de GLPI (200 × 110 px). Avec une seule dimension, l'autre garde les proportions du logo."
 
-msgid "Identity"
-msgstr "Identité"
-
-msgid "Application name"
-msgstr "Nom de l'application"
-
-msgid "Replaces \"GLPI\" in the browser tab title, the two-factor authentication app label and the notification footer. Leave empty to keep GLPI."
-msgstr "Remplace « GLPI » dans le titre de l'onglet du navigateur, le libellé de l'application de double authentification et le pied des notifications. Laisser vide pour garder GLPI."
-
-msgid "Images"
-msgstr "Images"
-
-msgid "Custom"
-msgstr "Personnalisé"
-
-msgid "Logos by palette"
-msgstr "Logos par palette"
-
-msgid "Replace the logos for one palette only, for example a dark logo for a palette with a light menu. Palette logos take priority over the logos above."
-msgstr "Remplacer les logos d'une seule palette, par exemple un logo foncé pour une palette au menu clair. Les logos d'une palette sont prioritaires sur les logos ci-dessus."
-
-msgid "dark"
-msgstr "sombre"
-
-msgid "Palette"
-msgstr "Palette"
-
-msgid "Colors and style"
-msgstr "Couleurs et style"
-
-msgid "Main color"
-msgstr "Couleur principale"
-
-msgid "Buttons, selected items and highlights."
-msgstr "Boutons, éléments sélectionnés et mises en avant."
-
-msgid "Main menu background"
-msgstr "Fond du menu principal"
-
-msgid "The text color adapts automatically."
-msgstr "La couleur du texte s'adapte automatiquement."
-
-msgid "Apply these colors to dark palettes too"
-msgstr "Appliquer aussi ces couleurs aux palettes sombres"
-
-msgid "Corners"
-msgstr "Coins"
-
-msgid "Font"
-msgstr "Police"
-
-msgid "Login page"
-msgstr "Page de connexion"
+msgid "Logo height (px)"
+msgstr "Hauteur du logo (px)"
 
 msgid "Background color"
 msgstr "Couleur de fond"
 
-msgid "Used without a background image, or while it loads."
-msgstr "Utilisée sans image de fond, ou pendant son chargement."
+msgid "Used without a background image, around it, or while it loads."
+msgstr "Utilisée sans image de fond, autour d'elle ou pendant son chargement."
 
-msgid "Login box style"
-msgstr "Style de la boîte de connexion"
+msgid "Background image fit"
+msgstr "Ajustement de l'image de fond"
+
+msgid "Login box"
+msgstr "Boîte de connexion"
+
+msgid "Position on the screen"
+msgstr "Position à l'écran"
+
+msgid "Nine positions on the page, or a side panel on the full height of the page."
+msgstr "Neuf positions sur la page, ou un panneau latéral sur toute la hauteur de la page."
+
+msgid "Width of the box"
+msgstr "Largeur de la boîte"
+
+msgid "In a narrow box, what other plugins show next to the form (alerts of the News plugin for example) goes under it."
+msgstr "Dans une boîte étroite, ce que d'autres plugins affichent à côté du formulaire (les alertes du plugin News par exemple) passe en dessous."
+
+msgid "Box background"
+msgstr "Fond de la boîte"
+
+msgid "Off: color of the palette."
+msgstr "Désactivé : couleur de la palette."
+
+msgid "Background opacity"
+msgstr "Opacité du fond"
+
+msgid "Frosted glass"
+msgstr "Verre dépoli"
+
+msgid "Frosted glass look"
+msgstr "Effet verre dépoli"
+
+msgid "Translucent box (80 %) with a 14 px blur, best on a background image."
+msgstr "Boîte translucide (80 %) avec un flou de 14 px, idéale sur une image de fond."
+
+msgid "Title color"
+msgstr "Couleur du titre"
+
+msgid "Texts and labels color"
+msgstr "Couleur des textes et libellés"
+
+msgid "Texts of the login page"
+msgstr "Textes de la page de connexion"
+
+msgid "Title of the box"
+msgstr "Titre de la boîte"
+
+msgid "Replaces \"Login to your account\". Leave empty to keep it."
+msgstr "Remplace « Connexion à votre compte ». Laissez vide pour le conserver."
+
+msgid "Message"
+msgstr "Message"
+
+msgid "Short text under the title, for example \"Restricted to the staff\"."
+msgstr "Court texte sous le titre, par exemple « Réservé aux collaborateurs »."
+
+msgid "Footer"
+msgstr "Pied de page"
+
+msgid "Footer text"
+msgstr "Texte du pied de page"
+
+msgid "For example the phone number of the IT support. Shown above the GLPI copyright notice, which stays."
+msgstr "Par exemple le numéro du support informatique. Affiché au-dessus de la mention de copyright de GLPI, qui reste."
+
+msgid "Login page logo by palette"
+msgstr "Logo de connexion par palette"
+
+msgid "Replace the login page logo for one palette only. It takes priority over the logos above."
+msgstr "Remplacer le logo de la page de connexion pour une seule palette. Il est prioritaire sur les logos ci-dessus."
+
+msgid "Palette"
+msgstr "Palette"
 
 msgid "No, users choose their palette"
 msgstr "Non, chaque utilisateur choisit sa palette"
@@ -280,24 +480,20 @@ msgstr "Imposer une palette à tous"
 msgid "Applies to every user and to the login page. The palette chosen in personal preferences is ignored."
 msgstr "S'applique à tous les utilisateurs et à la page de connexion. La palette choisie dans les préférences personnelles est ignorée."
 
-msgid "Custom CSS"
-msgstr "CSS personnalisé"
+msgid "Features"
+msgstr "Fonctionnalités"
 
-msgid "CSS rules"
-msgstr "Règles CSS"
+msgid "Resizable list columns"
+msgstr "Colonnes des listes redimensionnables"
 
-msgid "Added after all the GLPI styles, on every page including the login page."
-msgstr "Ajoutées après tous les styles de GLPI, sur toutes les pages y compris la page de connexion."
+msgid "A button in the bar of every list turns the adjustment on: drag the border of a column, double-click it to fit the content. The widths are saved for each user."
+msgstr "Un bouton dans la barre de chaque liste active l'ajustement : glissez la bordure d'une colonne, double-cliquez dessus pour l'ajuster au contenu. Les largeurs sont enregistrées pour chaque utilisateur."
 
-msgid "Ready-made CSS"
-msgstr "CSS prêts à l'emploi"
+msgid "Application name in the notifications"
+msgstr "Nom de l'application dans les notifications"
 
-msgid "Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save."
-msgstr "Remplace le contenu des règles CSS par un thème prêt à l'emploi. Rien n'est appliqué avant l'enregistrement."
-
-#, php-format
-msgid "Maximum upload size of the server: %s"
-msgstr "Taille d'envoi maximale du serveur : %s"
+msgid "Off (recommended): e-mails are never changed by the plugin, they keep \"Automatically generated by GLPI\". On: the application name of the \"Default\" profile replaces \"GLPI\" in this footer."
+msgstr "Désactivé (recommandé) : le plugin ne modifie jamais les e-mails, ils gardent « Généré automatiquement par GLPI ». Activé : le nom de l'application du profil « Par défaut » remplace « GLPI » dans ce pied de page."
 
 msgid "Example images"
 msgstr "Images d'exemple"
@@ -308,8 +504,251 @@ msgstr "Images prêtes à l'emploi aux formats de GLPI, pour essayer le plugin o
 msgid "Apply the example images"
 msgstr "Appliquer les images d'exemple"
 
-msgid "Remove every customization and restore the GLPI appearance?"
-msgstr "Supprimer toutes les personnalisations et restaurer l'apparence de GLPI ?"
+msgid "Remove every customization (profiles included) and restore the GLPI appearance?"
+msgstr "Supprimer toutes les personnalisations (profils compris) et restaurer l'apparence de GLPI ?"
 
 msgid "Restore the GLPI appearance"
 msgstr "Restaurer l'apparence de GLPI"
+
+msgid "The example images go to the login page and to the \"Default\" profile."
+msgstr "Les images d'exemple vont sur la page de connexion et dans le profil « Par défaut »."
+
+#, php-format
+msgid "The CSS rules now contain the \"%s\" theme. Save to apply it."
+msgstr "Les règles CSS contiennent maintenant le thème « %s ». Enregistrez pour l'appliquer."
+
+#, php-format
+msgid "The colors of the \"%s\" set are in the fields. Save to apply them."
+msgstr "Les couleurs du jeu « %s » sont dans les champs. Enregistrez pour les appliquer."
+
+msgid "All the profiles"
+msgstr "Tous les profils"
+
+#, php-format
+msgid "Chosen by: %s"
+msgstr "Choisi par : %s"
+
+msgid "Used by every entity without a choice."
+msgstr "Utilisé par toutes les entités sans choix."
+
+msgid "No entity uses it yet: choose it in Administration > Entities > UI customization."
+msgstr "Aucune entité ne l'utilise encore : choisissez-le dans Administration > Entités > Personnalisation de l'interface."
+
+msgid "Identity"
+msgstr "Identité"
+
+msgid "Profile name"
+msgstr "Nom du profil"
+
+msgid "Application name"
+msgstr "Nom de l'application"
+
+msgid "Replaces \"GLPI\" in the browser tab title and in the label of the two-factor authentication app. E-mails are not changed. Leave empty to keep GLPI."
+msgstr "Remplace « GLPI » dans le titre de l'onglet du navigateur et dans le libellé de l'application d'authentification à deux facteurs. Les e-mails ne sont pas modifiés. Laissez vide pour garder GLPI."
+
+msgid "Images"
+msgstr "Images"
+
+msgid "Logos by palette"
+msgstr "Logos par palette"
+
+msgid "Replace the logos for one palette only, for example a dark logo for a palette with a light menu. Palette logos take priority over the logos above."
+msgstr "Remplacer les logos d'une seule palette, par exemple un logo foncé pour une palette au menu clair. Les logos d'une palette sont prioritaires sur les logos ci-dessus."
+
+msgid "Colors"
+msgstr "Couleurs"
+
+msgid "Ready-made colors"
+msgstr "Couleurs prêtes à l'emploi"
+
+msgid "Fills the color fields below. Nothing is applied until you save."
+msgstr "Remplit les champs de couleur ci-dessous. Rien n'est appliqué avant l'enregistrement."
+
+msgid "Main color"
+msgstr "Couleur principale"
+
+msgid "Buttons, selected items and highlights."
+msgstr "Boutons, éléments sélectionnés et mises en avant."
+
+msgid "Secondary color"
+msgstr "Couleur secondaire"
+
+msgid "Secondary buttons and badges."
+msgstr "Boutons secondaires et badges."
+
+msgid "Links color"
+msgstr "Couleur des liens"
+
+msgid "Main menu background"
+msgstr "Fond du menu principal"
+
+msgid "The text color adapts automatically."
+msgstr "La couleur du texte s'adapte automatiquement."
+
+msgid "Main menu text"
+msgstr "Texte du menu principal"
+
+msgid "Off: adapts to the menu background."
+msgstr "Désactivé : s'adapte au fond du menu."
+
+msgid "Header bar background"
+msgstr "Fond de la barre d'en-tête"
+
+msgid "Top bar of the pages (vertical menu layout). The text color adapts automatically."
+msgstr "Barre du haut des pages (disposition avec menu vertical). La couleur du texte s'adapte automatiquement."
+
+msgid "Apply these colors to dark palettes too"
+msgstr "Appliquer aussi ces couleurs aux palettes sombres"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Corners"
+msgstr "Coins"
+
+msgid "Font"
+msgstr "Police"
+
+msgid "WOFF2 recommended (WOFF, TTF and OTF accepted). Loaded from your GLPI server: no request to an external font service."
+msgstr "WOFF2 recommandé (WOFF, TTF et OTF acceptés). Chargée depuis votre serveur GLPI : aucune requête vers un service de polices externe."
+
+msgid "Footer of the pages"
+msgstr "Pied des pages"
+
+msgid "Shown at the bottom of every page once logged in, for example \"IT service desk · ext. 2020\"."
+msgstr "Affiché en bas de chaque page une fois connecté, par exemple « Centre de services informatiques · poste 2020 »."
+
+msgid "Helpdesk home page"
+msgstr "Page d'accueil du helpdesk"
+
+msgid "The title of the page and its illustrations are chosen in GLPI (Administration > Entities > Helpdesk home). The settings below change the banner around them."
+msgstr "Le titre de la page et ses illustrations se choisissent dans GLPI (Administration > Entités > Accueil Helpdesk). Les réglages ci-dessous modifient le bandeau autour d'eux."
+
+msgid "Hide the illustrations"
+msgstr "Masquer les illustrations"
+
+msgid "Banner background color"
+msgstr "Couleur de fond du bandeau"
+
+msgid "Text of the search bar"
+msgstr "Texte de la barre de recherche"
+
+msgid "Shown in the empty search bar. Leave empty to keep the GLPI text."
+msgstr "Affiché dans la barre de recherche vide. Laissez vide pour garder le texte de GLPI."
+
+msgid "Search bar background"
+msgstr "Fond de la barre de recherche"
+
+msgid "Search bar text color"
+msgstr "Couleur du texte de la barre de recherche"
+
+msgid "Custom CSS"
+msgstr "CSS personnalisé"
+
+msgid "CSS rules"
+msgstr "Règles CSS"
+
+msgid "Added after all the GLPI styles, on every page of the entities using this profile (and on the login page for the profile of the root entity)."
+msgstr "Ajoutées après tous les styles de GLPI, sur toutes les pages des entités qui utilisent ce profil (et sur la page de connexion pour le profil de l'entité racine)."
+
+msgid "Ready-made CSS"
+msgstr "CSS prêts à l'emploi"
+
+msgid "Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save."
+msgstr "Remplace le contenu des règles CSS par un thème prêt à l'emploi. Rien n'est appliqué avant l'enregistrement."
+
+msgid "A profile groups what users see once logged in: tab title, favicon, logos, colors, font, footer of the pages, helpdesk home page and custom CSS. Each entity chooses its profile in Administration > Entities > UI customization; an entity without a choice uses the profile of its parent entity, and the root entity the \"Default\" profile."
+msgstr "Un profil regroupe ce que voient les utilisateurs une fois connectés : titre de l'onglet, favicon, logos, couleurs, police, pied des pages, page d'accueil du helpdesk et CSS personnalisé. Chaque entité choisit son profil dans Administration > Entités > Personnalisation de l'interface ; une entité sans choix utilise le profil de son entité parente, et l'entité racine le profil « Par défaut »."
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Entities that chose it"
+msgstr "Entités qui l'ont choisi"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Used by the root entity and by the login page"
+msgstr "Utilisé par l'entité racine et par la page de connexion"
+
+msgid "Root entity"
+msgstr "Entité racine"
+
+msgid "GLPI appearance"
+msgstr "Apparence de GLPI"
+
+msgid "Every entity without a choice"
+msgstr "Toutes les entités sans choix"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#, php-format
+msgid "Delete the profile \"%s\"? Its entities will use the profile of their parent entity."
+msgstr "Supprimer le profil « %s » ? Ses entités utiliseront le profil de leur entité parente."
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Add a profile"
+msgstr "Ajouter un profil"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "For example: Customer A"
+msgstr "Par exemple : Client A"
+
+msgid "Start from"
+msgstr "Partir de"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Visual identity (PimpMyGLPI)"
+msgstr "Identité visuelle (PimpMyGLPI)"
+
+msgid "Visual identity profile"
+msgstr "Profil d'identité visuelle"
+
+#, php-format
+msgid "Profile in use: %s. It applies to the users working in this entity, and to the sub-entities that inherit it."
+msgstr "Profil utilisé : %s. Il s'applique aux utilisateurs qui travaillent dans cette entité, et aux sous-entités qui en héritent."
+
+msgid "Manage the profiles"
+msgstr "Gérer les profils"
+
+msgid "Login page and features"
+msgstr "Page de connexion et fonctionnalités"
+
+msgid "Visual identity profiles"
+msgstr "Profils d'identité visuelle"
+
+msgid "Remove (back to GLPI default)"
+msgstr "Supprimer (retour à l'image de GLPI)"
+
+msgid "Drop a font file here or click to browse"
+msgstr "Déposez un fichier de police ici ou cliquez pour parcourir"
+
+msgid "Drop an image here or click to browse"
+msgstr "Déposez une image ici ou cliquez pour parcourir"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Use a custom color"
+msgstr "Utiliser une couleur personnalisée"
+
+msgid "Custom"
+msgstr "Personnalisé"
+
+#, php-format
+msgid "Maximum upload size of the server: %s"
+msgstr "Taille d'envoi maximale du serveur : %s"

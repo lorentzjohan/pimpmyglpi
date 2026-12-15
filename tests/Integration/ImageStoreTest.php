@@ -28,9 +28,11 @@
 
 namespace GlpiPlugin\Pimpmyglpi\Tests\Integration;
 
+use GlpiPlugin\Pimpmyglpi\Filesystem;
 use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
 use GlpiPlugin\Pimpmyglpi\ImageValidationException;
+use GlpiPlugin\Pimpmyglpi\ProfileRepository;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 use function Safe\file_put_contents;
@@ -51,6 +53,7 @@ final class ImageStoreTest extends IntegrationTestCase
         yield 'main menu logo'     => [ImageSlots::LOGO_MENU, 'logo-PimpMyGLPI-250-white.png', 'png', 250, 138];
         yield 'collapsed menu'     => [ImageSlots::LOGO_MENU_REDUCED, 'logo-P-100-white.png', 'png', 53, 53];
         yield 'login background'   => [ImageSlots::LOGIN_BACKGROUND, 'login-background.jpg', 'jpg', 1920, 1080];
+        yield 'helpdesk background' => [ImageSlots::HELPDESK_BACKGROUND, 'login-background.jpg', 'jpg', 1920, 1080];
         yield 'logo for a palette' => [ImageSlots::paletteSlot('darker', ImageSlots::LOGO_LOGIN), 'logo-PimpMyGLPI-250-grey.png', 'png', 250, 138];
     }
 
@@ -77,6 +80,8 @@ final class ImageStoreTest extends IntegrationTestCase
         yield 'SVG with an entity'    => [ImageSlots::LOGO_LOGIN, 'entity.svg', '<?xml version="1.0"?><!DOCTYPE svg [<!ENTITY x SYSTEM "file:///etc/passwd">]><svg xmlns="http://www.w3.org/2000/svg">&x;</svg>'];
         yield 'SVG for a background'  => [ImageSlots::LOGIN_BACKGROUND, 'background.svg', sprintf($svg, '<rect/>')];
         yield 'empty file'            => [ImageSlots::LOGO_MENU, 'empty.png', ''];
+        yield 'image as a font'       => [ImageSlots::FONT, 'font.woff2', 'not a font'];
+        yield 'font as a logo'        => [ImageSlots::LOGO_MENU, 'logo.png', "wOF2\x00\x01\x00\x00font data"];
     }
 
     #[DataProvider('refusedFilesProvider')]
@@ -108,10 +113,24 @@ final class ImageStoreTest extends IntegrationTestCase
         }
     }
 
+    public function testFontsAreRecognizedByTheirContent(): void
+    {
+        foreach (['woff2' => "wOF2\x00\x01\x00\x00", 'woff' => "wOFF\x00\x01\x00\x00", 'ttf' => "\x00\x01\x00\x00\x00\x0c", 'otf' => "OTTO\x00\x0c"] as $ext => $magic) {
+            $path = sys_get_temp_dir() . '/pimpmyglpi-test-' . bin2hex(random_bytes(4)) . '.bin';
+            file_put_contents($path, $magic . str_repeat("\x00", 64));
+            try {
+                $this->assertSame(['ext' => $ext, 'width' => 0, 'height' => 0], ImageStore::validateFile(ImageSlots::FONT, $path));
+            } finally {
+                unlink($path);
+            }
+        }
+    }
+
     public function testStoredImagesArePrivateAndReplaced(): void
     {
+        $scope  = ProfileRepository::getDefault()->getScope();
         $images = $this->storeExampleImages([ImageSlots::FAVICON => 'favicon.ico']);
-        $ico    = ImageStore::getPath(ImageSlots::FAVICON, 'ico');
+        $ico    = ImageStore::getPath($scope, ImageSlots::FAVICON, 'ico');
         $this->assertFileExists($ico);
         $this->assertSame('image/x-icon', $images[ImageSlots::FAVICON]['mime']);
         $this->assertMatchesRegularExpression('/^[a-f0-9]{16}$/', $images[ImageSlots::FAVICON]['hash']);
@@ -121,11 +140,24 @@ final class ImageStoreTest extends IntegrationTestCase
 
         // A slot holds a single file: the SVG replaces the ICO.
         $this->storeExampleImages([ImageSlots::FAVICON => 'favicon.svg']);
-        $this->assertFileExists(ImageStore::getPath(ImageSlots::FAVICON, 'svg'));
+        $this->assertFileExists(ImageStore::getPath($scope, ImageSlots::FAVICON, 'svg'));
         $this->assertFileDoesNotExist($ico);
 
-        ImageStore::delete(ImageSlots::FAVICON);
-        $this->assertFileDoesNotExist(ImageStore::getPath(ImageSlots::FAVICON, 'svg'));
+        ImageStore::delete($scope, ImageSlots::FAVICON);
+        $this->assertFileDoesNotExist(ImageStore::getPath($scope, ImageSlots::FAVICON, 'svg'));
+    }
+
+    public function testFilesOfVersion11AreMovedToTheirScope(): void
+    {
+        $default = ProfileRepository::getDefault();
+        Filesystem::copy(self::EXAMPLES . 'favicon.ico', ImageStore::getDirectory() . '/favicon.ico');
+        Filesystem::copy(self::EXAMPLES . 'login-background.jpg', ImageStore::getDirectory() . '/login_background.jpg');
+
+        ImageStore::migrateLegacyFiles($default->id);
+
+        $this->assertFileExists(ImageStore::getPath($default->getScope(), ImageSlots::FAVICON, 'ico'));
+        $this->assertFileExists(ImageStore::getPath(ImageSlots::SCOPE_GLOBAL, ImageSlots::LOGIN_BACKGROUND, 'jpg'));
+        $this->assertFileDoesNotExist(ImageStore::getDirectory() . '/favicon.ico');
     }
 
     public function testToneOfTheImages(): void

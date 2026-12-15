@@ -29,6 +29,7 @@
 namespace GlpiPlugin\Pimpmyglpi\Tests\Integration;
 
 use GlpiPlugin\Pimpmyglpi\CssPresets;
+use GlpiPlugin\Pimpmyglpi\Profile;
 use GlpiPlugin\Pimpmyglpi\Settings;
 use GlpiPlugin\Pimpmyglpi\ThemeCompiler;
 
@@ -65,11 +66,11 @@ final class CssPresetsTest extends IntegrationTestCase
     public function testPresetIsCompiledOnceSaved(): void
     {
         $preset = CssPresets::getAll()[0];
-        Settings::save([Settings::CUSTOM_CSS => $preset['css']]);
+        $profile = $this->updateDefaultProfile([Profile::CUSTOM_CSS => $preset['css']]);
 
-        ThemeCompiler::compile(Settings::load());
+        ThemeCompiler::compile();
 
-        $this->assertStringContainsString($preset['marker'], file_get_contents(ThemeCompiler::getCssPath()));
+        $this->assertStringContainsString($preset['marker'], file_get_contents(ThemeCompiler::getCssPath($profile->id)));
     }
 
     public function testLicenceHeaderIsRemoved(): void

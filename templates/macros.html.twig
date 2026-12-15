@@ -1,0 +1,236 @@
+{#
+ # -------------------------------------------------------------------------
+ # PimpMyGLPI plugin for GLPI
+ # -------------------------------------------------------------------------
+ #
+ # This file is part of PimpMyGLPI.
+ #
+ # PimpMyGLPI is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version.
+ #
+ # PimpMyGLPI is distributed in the hope that it will be useful,
+ # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ # GNU General Public License for more details.
+ #
+ # You should have received a copy of the GNU General Public License
+ # along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 LORENTZ Johan
+ # @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ # @link      https://github.com/lorentzjohan
+ # -------------------------------------------------------------------------
+ #}
+
+{# Shared parts of the configuration pages of PimpMyGLPI. #}
+
+{% macro csrf(token) %}
+    {% if token is not empty %}
+        {# GLPI 11 only: GLPI 12 checks CSRF with request headers #}
+        <input type="hidden" name="_glpi_csrf_token" value="{{ token }}" />
+    {% endif %}
+{% endmacro %}
+
+{% macro tabs(active, base_url) %}
+    <ul class="nav nav-tabs card-header-tabs pimpmyglpi-tabs" role="list">
+        <li class="nav-item">
+            <a class="nav-link {{ active == 'general' ? 'active' : '' }}" href="{{ base_url }}" {% if active == 'general' %}aria-current="page"{% endif %}>
+                <i class="ti ti-login me-1" aria-hidden="true"></i>{{ __('Login page and features', 'pimpmyglpi') }}
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link {{ active == 'profiles' ? 'active' : '' }}" href="{{ base_url }}/profiles" {% if active == 'profiles' %}aria-current="page"{% endif %}>
+                <i class="ti ti-id-badge-2 me-1" aria-hidden="true"></i>{{ __('Visual identity profiles', 'pimpmyglpi') }}
+            </a>
+        </li>
+    </ul>
+{% endmacro %}
+
+{% macro preview(image, dark, remove_value) %}
+    {% if image is not null %}
+        <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="pimpmyglpi-preview {{ dark ? 'pimpmyglpi-preview-dark' : '' }}">
+                <img src="{{ image.url }}" alt="" />
+            </div>
+            <div class="small text-muted">
+                {{ image.ext }}{% if image.width > 0 %} · {{ image.width }} × {{ image.height }} px{% endif %}
+                <label class="form-check mt-1 mb-0">
+                    <input class="form-check-input" type="checkbox" name="delete[]" value="{{ remove_value }}" />
+                    <span class="form-check-label">{{ __('Remove (back to GLPI default)', 'pimpmyglpi') }}</span>
+                </label>
+            </div>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro dropzone(name, input_id, accept, formats, max_size, background, current_url = null, default_url = null, label = '', is_font = false) %}
+    <div class="pimpmyglpi-dropzone pimpmyglpi-bg-{{ background }}" data-formats="{{ formats }}" data-max-size="{{ max_size }}" {% if is_font %}data-font="1"{% endif %}>
+        <input type="file" class="pimpmyglpi-file" id="{{ input_id }}" name="{{ name }}" accept="{{ accept }}" {% if label is not empty %}aria-label="{{ label }}"{% endif %} />
+        <label class="pimpmyglpi-drop-target" for="{{ input_id }}">
+            <span class="pimpmyglpi-drop-preview">
+                {% if is_font %}
+                    <i class="ti ti-typography fs-1" aria-hidden="true"></i>
+                {% elseif current_url is not empty %}
+                    <img src="{{ current_url }}" alt="" />
+                {% elseif default_url is not empty %}
+                    <img src="{{ default_url }}" alt="" class="pimpmyglpi-default" />
+                {% endif %}
+            </span>
+            <span class="pimpmyglpi-drop-hint">
+                <i class="ti ti-upload" aria-hidden="true"></i>
+                {{ is_font ? __('Drop a font file here or click to browse', 'pimpmyglpi') : __('Drop an image here or click to browse', 'pimpmyglpi') }}
+            </span>
+        </label>
+        <div class="pimpmyglpi-drop-selection d-none">
+            <i class="ti ti-file-check text-success" aria-hidden="true"></i>
+            <span class="pimpmyglpi-drop-name"></span>
+            <button type="button" class="btn btn-sm btn-link p-0 ms-auto pimpmyglpi-drop-clear">{{ __('Cancel', 'pimpmyglpi') }}</button>
+        </div>
+        <div class="pimpmyglpi-drop-error small text-danger d-none" role="alert"></div>
+    </div>
+{% endmacro %}
+
+{% macro colorSetting(name, value, default, label, helper = '') %}
+    <div class="form-field row align-items-center col-12 glpi-full-width mb-2">
+        <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ name }}_input">{{ label }}</label>
+        <div class="col-xxl-7 field-container d-flex align-items-center gap-3">
+            <input type="hidden" name="{{ name }}_enabled" value="0" />
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="{{ name }}_enabled" name="{{ name }}_enabled" value="1" {{ value is not empty ? 'checked' : '' }} />
+                <label class="form-check-label visually-hidden" for="{{ name }}_enabled">{{ __('Use a custom color', 'pimpmyglpi') }} ({{ label }})</label>
+            </div>
+            <input type="color" class="form-control form-control-color" id="{{ name }}_input" name="{{ name }}" value="{{ value is not empty ? value : default }}" data-pimpmyglpi-color="{{ name }}" />
+            {% if helper is not empty %}<span class="form-text m-0">{{ helper }}</span>{% endif %}
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro imageGroups(image_groups, base_path, messages = {}) %}
+    <div class="col-12 mb-3">
+        <div class="row g-3">
+            {% for group in image_groups %}
+                <div class="col-12 col-xl-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                <h4 class="mb-1">{{ group.label }}</h4>
+                                <span class="badge bg-secondary-lt">{{ group.variants[0].formats }}</span>
+                            </div>
+                            <div class="text-muted small mb-2">{{ group.help }}</div>
+                            <div class="row g-2">
+                                {% for variant in group.variants %}
+                                    <div class="{{ group.variants|length > 1 ? 'col-sm-6' : 'col-12' }}">
+                                        {% if variant.label is not empty %}
+                                            <div class="fw-bold small">{{ variant.label }}</div>
+                                            <div class="text-muted small mb-1">{{ variant.note }}</div>
+                                        {% endif %}
+                                        {{ _self.dropzone(
+                                            variant.slot, 'file_' ~ variant.slot, variant.accept, variant.formats, variant.max_size,
+                                            variant.background,
+                                            variant.image is not null ? variant.image.url : null,
+                                            variant.default is not null ? base_path ~ variant.default : null,
+                                            group.label ~ (variant.label is not empty ? ' - ' ~ variant.label : '')
+                                        ) }}
+                                        {{ _self.slotStatus(variant) }}
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            {% if messages[group.key] is defined %}
+                                <div class="alert alert-{{ messages[group.key].type }} small mt-3 mb-0" role="{{ messages[group.key].type == 'info' ? 'status' : 'alert' }}">
+                                    <i class="ti {{ messages[group.key].type == 'info' ? 'ti-info-circle' : 'ti-alert-triangle' }} me-1" aria-hidden="true"></i>{{ messages[group.key].text }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro slotStatus(variant) %}
+    <div class="small mt-1">
+        {% if variant.image is not null %}
+            <span class="badge bg-green-lt">{{ __('Custom', 'pimpmyglpi') }}</span>
+            <span class="text-muted ms-1">{{ variant.image.ext }}{% if variant.image.width > 0 %} · {{ variant.image.width }} × {{ variant.image.height }} px{% endif %}</span>
+            <label class="form-check mt-1 mb-0">
+                <input class="form-check-input" type="checkbox" name="delete[]" value="{{ variant.slot }}" />
+                <span class="form-check-label">{{ __('Remove (back to GLPI default)', 'pimpmyglpi') }}</span>
+            </label>
+        {% elseif variant.default is not null %}
+            <span class="badge bg-secondary-lt">{{ __('GLPI default', 'pimpmyglpi') }}</span>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro paletteLogos(palette_options, palette_logos, logo_labels, palette_images, logo_accept, logo_formats, logo_max_size, intro) %}
+    {% import 'components/form/fields_macros.html.twig' as fields %}
+    <div class="col-12 mb-2 text-muted">{{ intro }}</div>
+    {{ fields.dropdownArrayField('palette_key', '', palette_options, __('Palette', 'pimpmyglpi'), {'full_width': true, 'display_emptychoice': true}) }}
+    <div class="col-12 mb-2">
+        <div class="row g-3">
+            {% for logo in palette_logos %}
+                <div class="col-md-4">
+                    <div class="fw-bold small mb-1">{{ logo_labels[logo] }}</div>
+                    {{ _self.dropzone('palette_' ~ logo, 'file_palette_' ~ logo, logo_accept, logo_formats, logo_max_size, 'checker', null, null, logo_labels[logo]) }}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% if palette_images|length > 0 %}
+        <div class="col-12 mt-2">
+            <div class="table-responsive">
+                <table class="table table-sm card-table align-middle">
+                    <thead>
+                        <tr>
+                            <th>{{ __('Palette', 'pimpmyglpi') }}</th>
+                            {% for logo in palette_logos %}<th>{{ logo_labels[logo] }}</th>{% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in palette_images %}
+                            <tr>
+                                <td class="text-nowrap">{{ row.name }}</td>
+                                {% for logo in palette_logos %}
+                                    <td>
+                                        {% if row.logos[logo] is not null %}
+                                            {{ _self.preview(row.logos[logo], row.logos[logo].tone is not empty ? row.logos[logo].tone == 'light' : logo != 'logo_login', 'palette.' ~ row.key ~ '.' ~ logo) }}
+                                        {% else %}
+                                            <span class="text-muted">—</span>
+                                        {% endif %}
+                                    </td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endif %}
+{% endmacro %}
+
+{% macro numberSetting(name, value, label, min, max, placeholder = '', helper = '') %}
+    {# Not the GLPI number field: it shows the minimum when the value is empty, and empty means "GLPI default" here. #}
+    <div class="form-field row align-items-center col-12 glpi-full-width mb-2">
+        <label class="col-form-label col-xxl-5 text-xxl-end" for="{{ name }}_input">{{ label }}</label>
+        <div class="col-xxl-7 field-container">
+            <input type="number" class="form-control pimpmyglpi-number" id="{{ name }}_input" name="{{ name }}" value="{{ value }}"
+                   min="{{ min }}" max="{{ max }}" step="1" placeholder="{{ placeholder }}" />
+            {% if helper is not empty %}<div class="form-text">{{ helper }}</div>{% endif %}
+        </div>
+    </div>
+{% endmacro %}
+
+{% macro saveFooter(upload_limit) %}
+    <div class="card-footer d-flex align-items-center">
+        {% if upload_limit is not empty %}
+            <span class="text-muted small">{{ __('Maximum upload size of the server: %s', 'pimpmyglpi')|format(upload_limit) }}</span>
+        {% endif %}
+        <button type="submit" name="update" value="1" class="ms-auto btn btn-primary">
+            <i class="ti ti-device-floppy" aria-hidden="true"></i>
+            <span>{{ _x('button', 'Save') }}</span>
+        </button>
+    </div>
+{% endmacro %}

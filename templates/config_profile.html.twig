@@ -1,0 +1,185 @@
+{#
+ # -------------------------------------------------------------------------
+ # PimpMyGLPI plugin for GLPI
+ # -------------------------------------------------------------------------
+ #
+ # This file is part of PimpMyGLPI.
+ #
+ # PimpMyGLPI is free software: you can redistribute it and/or modify
+ # it under the terms of the GNU General Public License as published by
+ # the Free Software Foundation, either version 3 of the License, or
+ # (at your option) any later version.
+ #
+ # PimpMyGLPI is distributed in the hope that it will be useful,
+ # but WITHOUT ANY WARRANTY; without even the implied warranty of
+ # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ # GNU General Public License for more details.
+ #
+ # You should have received a copy of the GNU General Public License
+ # along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ # -------------------------------------------------------------------------
+ # @copyright Copyright (C) 2026 LORENTZ Johan
+ # @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ # @link      https://github.com/lorentzjohan
+ # -------------------------------------------------------------------------
+ #}
+
+{% extends 'layout/page_skeleton.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% import '@pimpmyglpi/macros.html.twig' as pmg %}
+
+{% set title = 'PimpMyGLPI' %}
+{% set menu = ['config', 'plugin'] %}
+{% set field_options = {'full_width': true} %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ base_path }}/plugins/pimpmyglpi/css/config.css?v={{ plugin_version|url_encode }}" />
+<div class="container-xl" data-pimpmyglpi-config
+     data-msg-type="{{ __('Unsupported file type. Accepted formats: %s.', 'pimpmyglpi') }}"
+     data-msg-size="{{ __('The file is too large: %s at most.', 'pimpmyglpi') }}"
+     data-msg-preset-added="{{ __('The CSS rules now contain the "%s" theme. Save to apply it.', 'pimpmyglpi') }}"
+     data-msg-colors-added="{{ __('The colors of the "%s" set are in the fields. Save to apply them.', 'pimpmyglpi') }}">
+    <form name="pimpmyglpi_profile" action="{{ form_url }}" method="post" enctype="multipart/form-data" data-track-changes="true">
+        {{ pmg.csrf(csrf_token) }}
+
+        <div class="card mb-3">
+            <div class="card-header pimpmyglpi-card-header">
+                <h2 class="card-title"><i class="ti ti-sparkles me-2" aria-hidden="true"></i>PimpMyGLPI</h2>
+                {{ pmg.tabs(active_tab, base_url) }}
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <a href="{{ base_url }}/profiles" class="btn btn-sm btn-ghost-secondary">
+                        <i class="ti ti-arrow-left" aria-hidden="true"></i><span>{{ __('All the profiles', 'pimpmyglpi') }}</span>
+                    </a>
+                    <h3 class="m-0">{{ profile.name }}</h3>
+                    {% if profile.is_default %}<span class="badge bg-blue-lt">{{ __('Default', 'pimpmyglpi') }}</span>{% endif %}
+                    <span class="text-muted small ms-auto">
+                        {% if entities is not empty %}
+                            {{ __('Chosen by: %s', 'pimpmyglpi')|format(entities|join(', ')) }}
+                        {% elseif profile.is_default %}
+                            {{ __('Used by every entity without a choice.', 'pimpmyglpi') }}
+                        {% else %}
+                            {{ __('No entity uses it yet: choose it in Administration > Entities > UI customization.', 'pimpmyglpi') }}
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="row">
+                    {{ fields.smallTitle(__('Identity', 'pimpmyglpi'), 'ti ti-id') }}
+                    {{ fields.textField('name', profile.name, __('Profile name', 'pimpmyglpi'), field_options|merge({required: true})) }}
+                    {{ fields.textField('app_name', settings.app_name, __('Application name', 'pimpmyglpi'), field_options|merge({
+                        placeholder: 'GLPI',
+                        helper: __('Replaces "GLPI" in the browser tab title and in the label of the two-factor authentication app. E-mails are not changed. Leave empty to keep GLPI.', 'pimpmyglpi'),
+                    })) }}
+
+                    {{ fields.smallTitle(__('Images', 'pimpmyglpi'), 'ti ti-photo') }}
+                    {% set menu_messages = {} %}
+                    {% if messages.menu is defined %}
+                        {% set menu_messages = {'menu': {'type': 'warning', 'text': messages.menu}, 'menu_reduced': {'type': 'warning', 'text': messages.menu}} %}
+                    {% endif %}
+                    {{ pmg.imageGroups(image_groups, base_path, menu_messages) }}
+
+                    {{ fields.smallTitle(__('Logos by palette', 'pimpmyglpi'), 'ti ti-palette') }}
+                    {{ pmg.paletteLogos(palette_options, palette_logos, logo_labels, palette_images, logo_accept, logo_formats, logo_max_size,
+                        __('Replace the logos for one palette only, for example a dark logo for a palette with a light menu. Palette logos take priority over the logos above.', 'pimpmyglpi')) }}
+
+                    {{ fields.smallTitle(__('Colors', 'pimpmyglpi'), 'ti ti-color-swatch') }}
+                    <div class="form-field row col-12 glpi-full-width mb-3">
+                        <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-colors-label">{{ __('Ready-made colors', 'pimpmyglpi') }}</span>
+                        <div class="col-xxl-7 field-container">
+                            <div class="d-flex flex-wrap gap-2" role="group" aria-labelledby="pimpmyglpi-colors-label">
+                                {% for preset in color_presets %}
+                                    <button type="button" class="btn btn-sm btn-outline-secondary pimpmyglpi-color-preset"
+                                            data-pimpmyglpi-colors="{{ preset.colors|json_encode }}"
+                                            data-pimpmyglpi-colors-label="{{ preset.label }}">
+                                        <span class="pimpmyglpi-color-dots" aria-hidden="true">
+                                            {% for color in preset.colors|filter(c => c is not empty)|slice(0, 3) %}
+                                                <span class="pimpmyglpi-swatch" data-pimpmyglpi-swatch="{{ color }}"></span>
+                                            {% endfor %}
+                                        </span>
+                                        <span>{{ preset.label }}</span>
+                                    </button>
+                                {% endfor %}
+                            </div>
+                            <div class="form-text">{{ __('Fills the color fields below. Nothing is applied until you save.', 'pimpmyglpi') }}</div>
+                            <div class="small mt-1 text-success d-none" data-pimpmyglpi-colors-status role="status" aria-live="polite"></div>
+                        </div>
+                    </div>
+                    {{ pmg.colorSetting('primary_color', settings.primary_color, '#7c3aed', __('Main color', 'pimpmyglpi'), __('Buttons, selected items and highlights.', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('secondary_color', settings.secondary_color, '#64748b', __('Secondary color', 'pimpmyglpi'), __('Secondary buttons and badges.', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('link_color', settings.link_color, '#3a5693', __('Links color', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('menu_color', settings.menu_color, '#2f3f64', __('Main menu background', 'pimpmyglpi'), __('The text color adapts automatically.', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('menu_text_color', settings.menu_text_color, '#f4f6fa', __('Main menu text', 'pimpmyglpi'), __('Off: adapts to the menu background.', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('header_color', settings.header_color, '#ffffff', __('Header bar background', 'pimpmyglpi'), __('Top bar of the pages (vertical menu layout). The text color adapts automatically.', 'pimpmyglpi')) }}
+                    {{ fields.sliderField('colors_on_dark_palettes', settings.colors_on_dark_palettes, __('Apply these colors to dark palettes too', 'pimpmyglpi'), field_options) }}
+
+                    {{ fields.smallTitle(__('Style', 'pimpmyglpi'), 'ti ti-brush') }}
+                    {{ fields.dropdownArrayField('radius', settings.radius, choices.radius, __('Corners', 'pimpmyglpi'), field_options) }}
+                    {{ fields.dropdownArrayField('font', settings.font, choices.font, __('Font', 'pimpmyglpi'), field_options) }}
+                    <div class="form-field row col-12 glpi-full-width mb-2">
+                        <span class="col-form-label col-xxl-5 text-xxl-end">{{ __('Font file', 'pimpmyglpi') }}</span>
+                        <div class="col-xxl-7 field-container">
+                            {{ pmg.dropzone('font_file', 'file_font_file', font_file.accept, font_file.formats, font_file.max_size, 'light', null, null, __('Font file', 'pimpmyglpi'), true) }}
+                            {{ pmg.slotStatus({'slot': 'font_file', 'image': font_file.image, 'default': null}) }}
+                            <div class="form-text">{{ __('WOFF2 recommended (WOFF, TTF and OTF accepted). Loaded from your GLPI server: no request to an external font service.', 'pimpmyglpi') }}</div>
+                        </div>
+                    </div>
+
+                    {{ fields.smallTitle(__('Footer of the pages', 'pimpmyglpi'), 'ti ti-layout-bottombar') }}
+                    {{ fields.dropdownArrayField('footer_mode', settings.footer_mode, choices.footer_mode, __('Footer', 'pimpmyglpi'), field_options) }}
+                    {{ fields.textField('footer_text', settings.footer_text, __('Footer text', 'pimpmyglpi'), field_options|merge({
+                        helper: __('Shown at the bottom of every page once logged in, for example "IT service desk · ext. 2020".', 'pimpmyglpi'),
+                    })) }}
+
+                    {{ fields.smallTitle(__('Helpdesk home page', 'pimpmyglpi'), 'ti ti-home') }}
+                    <div class="col-12 mb-2 text-muted small">
+                        {{ __('The title of the page and its illustrations are chosen in GLPI (Administration > Entities > Helpdesk home). The settings below change the banner around them.', 'pimpmyglpi') }}
+                    </div>
+                    {{ fields.sliderField('helpdesk_hide_illustrations', settings.helpdesk_hide_illustrations, __('Hide the illustrations', 'pimpmyglpi'), field_options) }}
+                    {{ pmg.imageGroups([helpdesk_image], base_path) }}
+                    {{ pmg.colorSetting('helpdesk_background_color', settings.helpdesk_background_color, '#1e3a5f', __('Banner background color', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('helpdesk_title_color', settings.helpdesk_title_color, '#ffffff', __('Title color', 'pimpmyglpi')) }}
+                    {{ fields.textField('helpdesk_search_placeholder', settings.helpdesk_search_placeholder, __('Text of the search bar', 'pimpmyglpi'), field_options|merge({
+                        placeholder: __('Search for knowledge base entries or forms'),
+                        helper: __('Shown in the empty search bar. Leave empty to keep the GLPI text.', 'pimpmyglpi'),
+                    })) }}
+                    {{ pmg.colorSetting('helpdesk_search_background', settings.helpdesk_search_background, '#ffffff', __('Search bar background', 'pimpmyglpi')) }}
+                    {{ pmg.colorSetting('helpdesk_search_text_color', settings.helpdesk_search_text_color, '#1e293b', __('Search bar text color', 'pimpmyglpi')) }}
+
+                    {{ fields.smallTitle(__('Custom CSS', 'pimpmyglpi'), 'ti ti-code') }}
+                    {{ fields.textareaField('custom_css', settings.custom_css, __('CSS rules', 'pimpmyglpi'), field_options|merge({
+                        rows: 8,
+                        helper: __('Added after all the GLPI styles, on every page of the entities using this profile (and on the login page for the profile of the root entity).', 'pimpmyglpi'),
+                        input_addclass: 'font-monospace',
+                    })) }}
+
+                    {% if css_presets is not empty %}
+                        <div class="form-field row col-12 glpi-full-width mb-2">
+                            <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-presets-label">{{ __('Ready-made CSS', 'pimpmyglpi') }}</span>
+                            <div class="col-xxl-7 field-container">
+                                <div class="d-flex flex-wrap gap-2" role="group" aria-labelledby="pimpmyglpi-presets-label">
+                                    {% for preset in css_presets %}
+                                        <button type="button" class="btn btn-outline-secondary"
+                                                data-pimpmyglpi-preset="{{ preset.key }}"
+                                                data-pimpmyglpi-preset-label="{{ preset.label }}"
+                                                data-pimpmyglpi-preset-marker="{{ preset.marker }}"
+                                                title="{{ preset.description }}">
+                                            <i class="ti {{ preset.icon }}" aria-hidden="true"></i>
+                                            <span>{{ preset.label }}</span>
+                                        </button>
+                                        <template id="pimpmyglpi-preset-{{ preset.key }}">{{ preset.css }}</template>
+                                    {% endfor %}
+                                </div>
+                                <div class="form-text">{{ __('Replaces the content of the CSS rules with a ready-made theme. Nothing is applied until you save.', 'pimpmyglpi') }}</div>
+                                <div class="small mt-1 text-success d-none" data-pimpmyglpi-preset-status role="status" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {{ pmg.saveFooter(upload_limit) }}
+        </div>
+    </form>
+</div>
+{% endblock %}

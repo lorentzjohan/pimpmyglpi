@@ -43,11 +43,12 @@ use function Safe\simplexml_load_string;
 use function Safe\unpack;
 
 /**
- * Validation and storage of the uploaded images.
+ * Validation and storage of the uploaded images (and fonts).
  *
- * Files are kept outside of the GLPI web root (GLPI_PLUGIN_DOC_DIR) under a name built
- * from the slot only, and are served by {@see Controller\AssetController}: GLPI core
- * files are never modified, so GLPI updates do not undo the customization.
+ * Files are kept outside of the GLPI web root (GLPI_PLUGIN_DOC_DIR), in one directory per
+ * scope (`global`, `profile-<id>`), under a name built from the slot only, and are served by
+ * {@see Controller\AssetController}: GLPI core files are never modified, so GLPI updates do
+ * not undo the customization.
  */
 final class ImageStore
 {
@@ -58,6 +59,10 @@ final class ImageStore
         'webp' => 'image/webp',
         'svg'  => 'image/svg+xml',
         'ico'  => 'image/x-icon',
+        'woff2' => 'font/woff2',
+        'woff'  => 'font/woff',
+        'ttf'   => 'font/ttf',
+        'otf'   => 'font/otf',
     ];
 
     public static function getDirectory(): string
@@ -65,13 +70,22 @@ final class ImageStore
         return GLPI_PLUGIN_DOC_DIR . '/pimpmyglpi/images';
     }
 
-    public static function getPath(string $slot, string $ext): string
+    public static function getScopeDirectory(string $scope): string
     {
-        if (!ImageSlots::isValidSlot($slot) || !isset(self::MIME_TYPES[$ext])) {
+        if (!ImageSlots::isValidScope($scope)) {
+            throw new RuntimeException('Invalid image scope.');
+        }
+
+        return self::getDirectory() . '/' . $scope;
+    }
+
+    public static function getPath(string $scope, string $slot, string $ext): string
+    {
+        if (!ImageSlots::isValidSlot($slot, $scope) || !isset(self::MIME_TYPES[$ext])) {
             throw new RuntimeException('Invalid image slot or extension.');
         }
 
-        return self::getDirectory() . '/' . $slot . '.' . $ext;
+        return self::getScopeDirectory($scope) . '/' . $slot . '.' . $ext;
     }
 
     /**
@@ -113,6 +127,10 @@ final class ImageStore
             ));
         }
 
+        if (ImageSlots::isFont($slot)) {
+            return ['ext' => $ext, 'width' => 0, 'height' => 0];
+        }
+
         [$width, $height] = self::getDimensions($path, $ext);
         if ($ext !== 'svg' && ($width < 1 || $height < 1)) {
             throw new ImageValidationException(__('The image could not be read.', 'pimpmyglpi'));
@@ -135,15 +153,15 @@ final class ImageStore
      *
      * @return array{ext: string, mime: string, hash: string, width: int, height: int, tone: string}
      */
-    public static function store(string $slot, string $source, array $validated): array
+    public static function store(string $scope, string $slot, string $source, array $validated): array
     {
-        $target = self::getPath($slot, $validated['ext']);
+        $target = self::getPath($scope, $slot, $validated['ext']);
         Filesystem::copy($source, $target);
 
         // A slot holds a single file: remove a previous one stored with another extension.
         foreach (array_keys(self::MIME_TYPES) as $ext) {
             if ($ext !== $validated['ext']) {
-                Filesystem::remove(self::getPath($slot, $ext));
+                Filesystem::remove(self::getPath($scope, $slot, $ext));
             }
         }
 
@@ -196,23 +214,86 @@ final class ImageStore
         return $count === 0 ? '' : ($sum / $count > 0.6 ? 'light' : 'dark');
     }
 
-    public static function delete(string $slot): void
+    public static function delete(string $scope, string $slot): void
     {
         foreach (array_keys(self::MIME_TYPES) as $ext) {
-            Filesystem::remove(self::getPath($slot, $ext));
+            Filesystem::remove(self::getPath($scope, $slot, $ext));
         }
     }
 
+    /**
+     * Removes every file of a scope (a deleted profile).
+     */
+    public static function deleteScope(string $scope): void
+    {
+        Filesystem::removeDirectory(self::getScopeDirectory($scope));
+    }
+
+    /**
+     * Removes every stored file, of every scope.
+     */
     public static function deleteAll(): void
     {
-        if (!is_dir(self::getDirectory())) {
+        $directory = self::getDirectory();
+        if (!is_dir($directory)) {
             return;
         }
 
-        foreach (glob(self::getDirectory() . '/*') as $file) {
-            if (is_string($file)) {
-                Filesystem::remove($file);
+        foreach (glob($directory . '/*') as $entry) {
+            if (!is_string($entry)) {
+                continue;
             }
+
+            if (is_dir($entry)) {
+                Filesystem::removeDirectory($entry);
+            } else {
+                Filesystem::remove($entry);
+            }
+        }
+    }
+
+    /**
+     * Copies the stored files of a profile to another one (duplicated profile).
+     *
+     * @param array<string, array{ext: string, mime: string, hash: string, width: int, height: int, tone: string}> $images
+     */
+    public static function copyScope(string $from, string $to, array $images): void
+    {
+        foreach ($images as $slot => $image) {
+            $source = self::getPath($from, $slot, $image['ext']);
+            if (is_file($source)) {
+                Filesystem::copy($source, self::getPath($to, $slot, $image['ext']));
+            }
+        }
+    }
+
+    /**
+     * Version 1.1 and older stored every image directly in the images directory. They are
+     * moved into the directory of their scope: the login page images are global, the other
+     * ones belong to the "Default" profile. Run by the web server user (see {@see Runtime}).
+     */
+    public static function migrateLegacyFiles(int $default_profile_id): void
+    {
+        $directory = self::getDirectory();
+        if (!is_dir($directory)) {
+            return;
+        }
+
+        foreach (glob($directory . '/*.*') as $file) {
+            if (!is_string($file) || !is_file($file)) {
+                continue;
+            }
+
+            $name = basename($file);
+            $dot  = strrpos($name, '.');
+            $slot = $dot === false ? '' : substr($name, 0, $dot);
+            $ext  = $dot === false ? '' : substr($name, $dot + 1);
+            if (!ImageSlots::isValidSlot($slot) || !isset(self::MIME_TYPES[$ext])) {
+                continue;
+            }
+
+            $scope = ImageSlots::isGlobalSlot($slot) ? ImageSlots::SCOPE_GLOBAL : ImageSlots::profileScope($default_profile_id);
+            Filesystem::move($file, self::getPath($scope, $slot, $ext));
         }
     }
 
@@ -270,6 +351,17 @@ final class ImageStore
     {
         $head = Filesystem::read($path, 16);
 
+        $font = match (substr($head, 0, 4)) {
+            'wOF2'                      => 'woff2',
+            'wOFF'                      => 'woff',
+            "\x00\x01\x00\x00", 'true' => 'ttf',
+            'OTTO'                      => 'otf',
+            default                     => null,
+        };
+        if ($font !== null) {
+            return $font;
+        }
+
         try {
             $raster = getimagesize($path);
         } catch (Throwable) {
@@ -313,7 +405,7 @@ final class ImageStore
      */
     private static function getDimensions(string $path, string $ext): array
     {
-        if ($ext === 'svg') {
+        if (in_array($ext, ['svg', 'woff2', 'woff', 'ttf', 'otf'], true)) {
             return [0, 0];
         }
 

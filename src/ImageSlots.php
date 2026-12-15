@@ -33,12 +33,15 @@ use InvalidArgumentException;
 use function Safe\preg_match;
 
 /**
- * Image "slots": every image the plugin can replace, with its constraints.
+ * Image "slots": every image (and the font) the plugin can replace, with its constraints.
  *
- * Palette-specific logos use the slot name "palette.<palette key>.<logo slot>".
+ * Slots belong to a scope: the global settings (login page, shown to everyone) or a visual
+ * identity profile. Palette-specific logos use the slot name "palette.<palette key>.<logo slot>".
  */
 final class ImageSlots
 {
+    public const SCOPE_GLOBAL = 'global';
+
     public const FAVICON           = 'favicon';
 
     /** Main menu logo for dark menus (light logo): GLPI menus are dark, this is the default one. */
@@ -59,8 +62,30 @@ final class ImageSlots
 
     public const LOGIN_BACKGROUND        = 'login_background';
 
-    /** Logos that can be replaced for a single palette. */
-    public const PALETTE_LOGOS = [self::LOGO_MENU, self::LOGO_MENU_REDUCED, self::LOGO_LOGIN];
+    /** Background image of the search banner of the helpdesk home page. */
+    public const HELPDESK_BACKGROUND     = 'helpdesk_background';
+
+    /** Font file of a profile. */
+    public const FONT                    = 'font_file';
+
+    /** Logos that can be replaced for a single palette, by scope. */
+    public const PALETTE_LOGOS = [
+        self::SCOPE_GLOBAL => [self::LOGO_LOGIN],
+        'profile'          => [self::LOGO_MENU, self::LOGO_MENU_REDUCED],
+    ];
+
+    /** Every logo that can be replaced for a single palette. */
+    public const ALL_PALETTE_LOGOS = [self::LOGO_MENU, self::LOGO_MENU_REDUCED, self::LOGO_LOGIN];
+
+    public const GLOBAL_SLOTS = [self::LOGO_LOGIN, self::LOGO_LOGIN_DARK, self::LOGIN_BACKGROUND];
+
+    public const PROFILE_SLOTS = [
+        self::FAVICON,
+        self::LOGO_MENU, self::LOGO_MENU_LIGHT,
+        self::LOGO_MENU_REDUCED, self::LOGO_MENU_REDUCED_LIGHT,
+        self::HELPDESK_BACKGROUND,
+        self::FONT,
+    ];
 
     private const LOGO_DEFINITION = [
         'types'    => ['png', 'webp', 'svg', 'jpg'],
@@ -68,24 +93,50 @@ final class ImageSlots
         'max_px'   => 4096,
     ];
 
+    private const BACKGROUND_DEFINITION = ['types' => ['jpg', 'png', 'webp'], 'max_size' => 8 * 1024 * 1024, 'max_px' => 10000];
+
     /** @var array<string, array{types: list<string>, max_size: int, max_px: int}> */
     private const DEFINITIONS = [
-        self::FAVICON           => ['types' => ['ico', 'png', 'svg'], 'max_size' => 512 * 1024, 'max_px' => 1024],
+        self::FAVICON                 => ['types' => ['ico', 'png', 'svg'], 'max_size' => 512 * 1024, 'max_px' => 1024],
         self::LOGO_MENU               => self::LOGO_DEFINITION,
         self::LOGO_MENU_LIGHT         => self::LOGO_DEFINITION,
         self::LOGO_MENU_REDUCED       => self::LOGO_DEFINITION,
         self::LOGO_MENU_REDUCED_LIGHT => self::LOGO_DEFINITION,
         self::LOGO_LOGIN              => self::LOGO_DEFINITION,
         self::LOGO_LOGIN_DARK         => self::LOGO_DEFINITION,
-        self::LOGIN_BACKGROUND        => ['types' => ['jpg', 'png', 'webp'], 'max_size' => 8 * 1024 * 1024, 'max_px' => 10000],
+        self::LOGIN_BACKGROUND        => self::BACKGROUND_DEFINITION,
+        self::HELPDESK_BACKGROUND     => self::BACKGROUND_DEFINITION,
+        self::FONT                    => ['types' => ['woff2', 'woff', 'ttf', 'otf'], 'max_size' => 2 * 1024 * 1024, 'max_px' => 0],
     ];
 
+    public static function profileScope(int $profile_id): string
+    {
+        return 'profile-' . $profile_id;
+    }
+
+    public static function isValidScope(string $scope): bool
+    {
+        return $scope === self::SCOPE_GLOBAL || preg_match('/^profile-[1-9]\d{0,9}$/', $scope) === 1;
+    }
+
     /**
+     * Slots of a scope, without the palette logos.
+     *
      * @return list<string>
      */
-    public static function getGlobalSlots(): array
+    public static function getScopeSlots(string $scope): array
     {
-        return array_keys(self::DEFINITIONS);
+        return $scope === self::SCOPE_GLOBAL ? self::GLOBAL_SLOTS : self::PROFILE_SLOTS;
+    }
+
+    /**
+     * Logos that can be replaced for a single palette in a scope.
+     *
+     * @return list<string>
+     */
+    public static function getPaletteLogos(string $scope): array
+    {
+        return $scope === self::SCOPE_GLOBAL ? self::PALETTE_LOGOS[self::SCOPE_GLOBAL] : self::PALETTE_LOGOS['profile'];
     }
 
     public static function paletteSlot(string $palette, string $logo): string
@@ -105,7 +156,7 @@ final class ImageSlots
         if (
             preg_match('/^palette\.([a-z0-9_-]{1,64})\.([a-z_]+)$/', $slot, $matches) === 1
             && isset($matches[1], $matches[2])
-            && in_array($matches[2], self::PALETTE_LOGOS, true)
+            && in_array($matches[2], self::ALL_PALETTE_LOGOS, true)
         ) {
             return ['base' => $matches[2], 'palette' => $matches[1]];
         }
@@ -113,14 +164,42 @@ final class ImageSlots
         return null;
     }
 
-    public static function isValidSlot(string $slot): bool
+    /**
+     * Whether the slot exists, and belongs to the given scope when one is given.
+     */
+    public static function isValidSlot(string $slot, ?string $scope = null): bool
     {
-        return self::parse($slot) !== null;
+        $parsed = self::parse($slot);
+        if ($parsed === null) {
+            return false;
+        }
+
+        if ($scope === null) {
+            return true;
+        }
+
+        return $parsed['palette'] === null
+            ? in_array($parsed['base'], self::getScopeSlots($scope), true)
+            : in_array($parsed['base'], self::getPaletteLogos($scope), true);
+    }
+
+    /**
+     * Scope of a slot stored by version 1.1 and older: the login page images are global,
+     * the others go to the "Default" profile.
+     */
+    public static function isGlobalSlot(string $slot): bool
+    {
+        return self::isValidSlot($slot, self::SCOPE_GLOBAL);
     }
 
     public static function isValidPaletteKey(string $key): bool
     {
         return preg_match('/^[a-z0-9_-]{1,64}$/', $key) === 1;
+    }
+
+    public static function isFont(string $slot): bool
+    {
+        return $slot === self::FONT;
     }
 
     /**

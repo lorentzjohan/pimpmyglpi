@@ -84,6 +84,19 @@ final class Filesystem
         });
     }
 
+    /**
+     * Moves a file, replacing the target if it exists.
+     */
+    public static function move(string $source, string $target): void
+    {
+        self::ensureDirectory(dirname($target));
+        try {
+            rename($source, $target);
+        } catch (Throwable $throwable) {
+            throw new RuntimeException(sprintf('Unable to move "%s".', $source), 0, $throwable);
+        }
+    }
+
     public static function read(string $path, int $length = -1): string
     {
         return $length >= 0

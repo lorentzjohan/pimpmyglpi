@@ -29,8 +29,10 @@
 namespace GlpiPlugin\Pimpmyglpi\Tests\Integration;
 
 use Glpi\Tests\DbTestCase;
-use GlpiPlugin\Pimpmyglpi\Filesystem;
+use GlpiPlugin\Pimpmyglpi\ImageSlots;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
+use GlpiPlugin\Pimpmyglpi\Profile;
+use GlpiPlugin\Pimpmyglpi\ProfileRepository;
 use GlpiPlugin\Pimpmyglpi\Runtime;
 use GlpiPlugin\Pimpmyglpi\Settings;
 use GlpiPlugin\Pimpmyglpi\ThemeCompiler;
@@ -49,31 +51,51 @@ abstract class IntegrationTestCase extends DbTestCase
     {
         // Files are not rolled back with the database.
         ImageStore::deleteAll();
-        Filesystem::remove(ThemeCompiler::getCssPath());
-        Filesystem::remove(ThemeCompiler::getRuntimePath());
+        ThemeCompiler::clear();
         Runtime::reset();
 
         parent::tearDown();
     }
 
     /**
-     * Validates and stores example images, as the configuration page does.
+     * Validates and stores example images, as the configuration pages do: login page images
+     * in the global settings, the other ones in the given profile ("Default" by default).
      *
      * @param array<string, string> $files Slot => example file name
      *
      * @return array<string, array{ext: string, mime: string, hash: string, width: int, height: int, tone: string}>
      */
-    protected function storeExampleImages(array $files): array
+    protected function storeExampleImages(array $files, ?Profile $profile = null): array
     {
-        $images = Settings::load()->getImages();
+        $profile ??= ProfileRepository::getDefault();
+        $global    = Settings::load()->getImages();
+        $own       = $profile->getImages();
+        $stored    = [];
         foreach ($files as $slot => $file) {
-            $path          = self::EXAMPLES . $file;
-            $images[$slot] = ImageStore::store($slot, $path, ImageStore::validateFile($slot, $path));
+            $path  = self::EXAMPLES . $file;
+            $info  = ImageStore::validateFile($slot, $path);
+            if (ImageSlots::isGlobalSlot($slot)) {
+                $global[$slot] = $stored[$slot] = ImageStore::store(ImageSlots::SCOPE_GLOBAL, $slot, $path, $info);
+            } else {
+                $own[$slot] = $stored[$slot] = ImageStore::store($profile->getScope(), $slot, $path, $info);
+            }
         }
 
-        Settings::save([Settings::IMAGES => json_encode($images)]);
+        Settings::save([Settings::IMAGES => json_encode($global)]);
+        ProfileRepository::save($profile->with([Profile::IMAGES => json_encode($own)]));
 
-        return Settings::load()->getImages();
+        return $stored;
+    }
+
+    /**
+     * @param array<string, string> $values
+     */
+    protected function updateDefaultProfile(array $values): Profile
+    {
+        $profile = ProfileRepository::getDefault()->with($values);
+        ProfileRepository::save($profile);
+
+        return $profile;
     }
 
     protected static function permissions(string $path): int

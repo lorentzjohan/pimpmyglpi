@@ -1,0 +1,97 @@
+/*!
+ * -------------------------------------------------------------------------
+ * PimpMyGLPI plugin for GLPI
+ * -------------------------------------------------------------------------
+ *
+ * This file is part of PimpMyGLPI.
+ *
+ * PimpMyGLPI is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * PimpMyGLPI is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with PimpMyGLPI. If not, see <https://www.gnu.org/licenses/>.
+ * -------------------------------------------------------------------------
+ * @copyright Copyright (C) 2026 LORENTZ Johan
+ * @license   GPL-3.0-or-later https://www.gnu.org/licenses/gpl-3.0.html
+ * @link      https://github.com/lorentzjohan
+ * -------------------------------------------------------------------------
+ */
+
+/* Pages of GLPI: footer of the pages and resizable list columns (loaded only when used). */
+
+.pimpmyglpi-footer {
+    padding: 0.6rem 1rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--tblr-secondary);
+    border-top: 1px solid var(--tblr-border-color);
+}
+
+table.search-results.pimpmyglpi-fixed {
+    table-layout: fixed;
+    max-width: none;
+}
+
+table.search-results.pimpmyglpi-fixed > thead > tr > th,
+table.search-results.pimpmyglpi-fixed > tbody > tr > td {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+
+.table-responsive-lg:has(> table.search-results.pimpmyglpi-fixed) {
+    overflow-x: auto;
+}
+
+table.search-results > thead > tr > th:has(> .pimpmyglpi-col-handle) {
+    position: relative;
+}
+
+.pimpmyglpi-col-handle {
+    position: absolute;
+    top: 0;
+    inset-inline-end: -4px;
+    z-index: 2;
+    width: 9px;
+    height: 100%;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.pimpmyglpi-col-handle::after {
+    content: "";
+    position: absolute;
+    top: 20%;
+    bottom: 20%;
+    inset-inline-start: 4px;
+    width: 2px;
+    border-radius: 1px;
+    background-color: var(--tblr-border-color);
+    transition: background-color 0.15s;
+}
+
+.pimpmyglpi-col-handle:hover::after,
+table.pimpmyglpi-resizing .pimpmyglpi-col-handle::after {
+    top: 0;
+    bottom: 0;
+    background-color: var(--tblr-primary);
+}
+
+table.pimpmyglpi-resizing {
+    cursor: col-resize;
+    user-select: none;
+}
+
+@media print {
+    .pimpmyglpi-footer,
+    .pimpmyglpi-col-handle {
+        display: none;
+    }
+}

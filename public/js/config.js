@@ -86,14 +86,115 @@
                 }
 
                 cssField.value = template.content.textContent.trim();
-                // Lets GLPI know that the form has unsaved changes.
-                cssField.dispatchEvent(new Event('input', { bubbles: true }));
-                cssField.dispatchEvent(new Event('change', { bubbles: true }));
+                changed(cssField);
                 cssField.scrollTop = 0;
 
                 presetStatus.textContent = (root.getAttribute('data-msg-preset-added') || '')
                     .replace('%s', button.getAttribute('data-pimpmyglpi-preset-label') || '');
                 presetStatus.classList.remove('d-none');
+            });
+        });
+
+        // Color swatches (a style attribute in the template would need an inline style).
+        root.querySelectorAll('[data-pimpmyglpi-swatch]').forEach(function (swatch) {
+            var color = swatch.getAttribute('data-pimpmyglpi-swatch') || '';
+            if (/^#[0-9a-f]{6}$/i.test(color)) {
+                swatch.style.backgroundColor = color;
+            }
+        });
+
+        function changed(field) {
+            // Lets GLPI know that the form has unsaved changes.
+            field.dispatchEvent(new Event('input', { bubbles: true }));
+            field.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+
+        function setColor(name, value) {
+            var input = root.querySelector('input[type="color"][name="' + name + '"]');
+            var toggle = root.querySelector('input[type="checkbox"][name="' + name + '_enabled"]');
+            if (!input || !toggle) {
+                return;
+            }
+            toggle.checked = value !== '';
+            if (value !== '') {
+                input.value = value;
+                changed(input);
+            }
+            changed(toggle);
+        }
+
+        // Picking a color switches its field on.
+        root.querySelectorAll('input[type="color"][data-pimpmyglpi-color]').forEach(function (input) {
+            input.addEventListener('input', function () {
+                var toggle = root.querySelector('input[type="checkbox"][name="' + input.getAttribute('data-pimpmyglpi-color') + '_enabled"]');
+                if (toggle && !toggle.checked) {
+                    toggle.checked = true;
+                    changed(toggle);
+                }
+            });
+        });
+
+        // Ready-made colors: fill the color fields, without saving.
+        var colorsStatus = root.querySelector('[data-pimpmyglpi-colors-status]');
+        root.querySelectorAll('[data-pimpmyglpi-colors]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var colors = {};
+                try {
+                    colors = JSON.parse(button.getAttribute('data-pimpmyglpi-colors') || '{}');
+                } catch (e) {
+                    return;
+                }
+                Object.keys(colors).forEach(function (name) {
+                    var value = String(colors[name] || '');
+                    if (value === '' || /^#[0-9a-f]{6}$/i.test(value)) {
+                        setColor(name, value);
+                    }
+                });
+                if (colorsStatus) {
+                    colorsStatus.textContent = (root.getAttribute('data-msg-colors-added') || '')
+                        .replace('%s', button.getAttribute('data-pimpmyglpi-colors-label') || '');
+                    colorsStatus.classList.remove('d-none');
+                }
+            });
+        });
+
+        // Sliders show their value.
+        root.querySelectorAll('input.pimpmyglpi-range').forEach(function (range) {
+            var output = range.parentElement.querySelector('.pimpmyglpi-range-value');
+            var update = function () {
+                if (output) {
+                    output.textContent = range.value + ' ' + (range.getAttribute('data-pimpmyglpi-unit') || '');
+                }
+            };
+            range.addEventListener('input', update);
+            update();
+        });
+
+        // "Frosted glass look": translucent box with a blur.
+        var glass = root.querySelector('[data-pimpmyglpi-glass]');
+        if (glass) {
+            glass.addEventListener('click', function () {
+                [['login_box_opacity', '80'], ['login_box_blur', '14']].forEach(function (pair) {
+                    var range = root.querySelector('input[name="' + pair[0] + '"]');
+                    if (range) {
+                        range.value = pair[1];
+                        range.dispatchEvent(new Event('input', { bubbles: true }));
+                        changed(range);
+                    }
+                });
+            });
+        }
+
+        // Name of the chosen position of the login box.
+        var positionName = root.querySelector('[data-pimpmyglpi-position-name]');
+        root.querySelectorAll('input[name="login_position"]').forEach(function (radio) {
+            radio.addEventListener('change', function () {
+                if (!positionName || !radio.checked) {
+                    return;
+                }
+                var label = radio.closest('label');
+                var hidden = label ? label.querySelector('.visually-hidden, .form-check-label') : null;
+                positionName.textContent = hidden ? hidden.textContent.trim() : '';
             });
         });
 
@@ -158,14 +259,16 @@
                     showError(problem);
                     return;
                 }
-                objectUrl = URL.createObjectURL(file);
-                if (!objectUrl.startsWith('blob:')) {
-                    return;
+                if (zone.getAttribute('data-font') !== '1') {
+                    objectUrl = URL.createObjectURL(file);
+                    if (!objectUrl.startsWith('blob:')) {
+                        return;
+                    }
+                    var image = document.createElement('img');
+                    image.alt = '';
+                    image.src = objectUrl;
+                    preview.replaceChildren(image);
                 }
-                var image = document.createElement('img');
-                image.alt = '';
-                image.src = objectUrl;
-                preview.replaceChildren(image);
                 name.textContent = file.name + ' (' + formatSize(file.size) + ')';
                 selection.classList.remove('d-none');
                 zone.classList.add('has-file');

@@ -5,10 +5,10 @@
    <logo>https://raw.githubusercontent.com/lorentzjohan/pimpmyglpi/main/logo.png</logo>
    <description>
       <short>
-         <en>Give GLPI your own look: name, favicon, logos (also per palette), colors, login page and custom CSS.</en>
+         <en>Give GLPI your own look, per entity if you like: name, favicon, logos, colors, font, login page, helpdesk home page, footer, custom CSS and resizable list columns.</en>
       </short>
       <long>
-         <en>Customize what users see in GLPI without modifying any GLPI file: application name in the browser tab, favicon, main menu, collapsed menu and login page logos with a variant for dark and for light backgrounds picked automatically, logos for a single palette, drag and drop upload, main and menu colors, corners, font, login page background and frosted glass login box, a palette forced for everyone and custom CSS, with ready-made seasonal themes (Christmas, Halloween, Easter). Example logos in the GLPI formats are included.</en>
+         <en>Customize what users see in GLPI without modifying any GLPI file, and without touching the notification e-mails. Visual identity profiles chosen by each entity (inherited by the sub-entities): application name in the browser tab, favicon, main menu and collapsed menu logos with a variant for dark and for light backgrounds picked automatically, logos for a single palette, 12 ready-made color sets or your own colors (main, secondary, links, menu, header), corners, a font loaded from your server, a footer on every page, the helpdesk home page (background, title and search bar) and custom CSS with ready-made seasonal themes. The login page and the other access screens: logo and its size, background image and fit, login box in nine positions or in a full-height side panel, three widths, color, opacity and frosted glass, title, message and footer, also on medium screens and phones. Resizable list columns, saved for each user. Compatible with the News plugin. Example logos in the GLPI formats are included.</en>
       </long>
    </description>
    <homepage>https://github.com/lorentzjohan/pimpmyglpi</homepage>
@@ -19,6 +19,11 @@
       <author>LORENTZ Johan</author>
    </authors>
    <versions>
+      <version>
+         <num>1.2.0</num>
+         <compatibility>~11.0</compatibility>
+         <compatibility>~12.0</compatibility>
+      </version>
       <version>
          <num>1.1.4</num>
          <compatibility>~11.0</compatibility>
@@ -58,6 +63,8 @@
    <tags>
       <en>
          <tag>Branding</tag>
+         <tag>Entities</tag>
+         <tag>Login page</tag>
          <tag>Customization</tag>
          <tag>Logo</tag>
          <tag>Theme</tag>

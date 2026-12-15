@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.2.0] - 2026-12-15
+
+### Added
+- Visual identity profiles: tab title, favicon, logos, colors, font, footer, helpdesk home page and custom CSS grouped in profiles. Each entity chooses its profile in **Administration > Entities > UI customization**; an entity without a choice inherits the profile of its parent entity, and the root entity uses the "Default" profile. Profiles can be added from another one, duplicated, renamed and deleted.
+- Colors: secondary color, links color, main menu text color and header bar background, and 12 ready-made color sets that fill the color fields.
+- Font loaded from your server: upload a WOFF2, WOFF, TTF or OTF file (checked by its content), no external font service.
+- Footer at the bottom of every page once logged in, with your text.
+- Helpdesk home page: hide the illustrations, background image and color of the banner, title color, text and colors of the search bar.
+- Login page: logo size, background image fit (cover, whole image, original size, tiled, stretched), login box in nine positions or in a full-height side panel (left or right), three widths, box color, opacity and frosted glass blur, title and text colors, title and message of the box, footer text above the GLPI copyright notice.
+- The same look on the other access screens: password forgotten, session expired, login error and maintenance page (the plugin inlines its stylesheet there, as GLPI answers every other request with the maintenance page).
+- Medium screens and phones: the login page fits without scrolling.
+- Resizable list columns: a button in the bar of every GLPI list turns the adjustment on, drag the border of a column or double-click it to fit the content; the widths are saved for each user and each list (can be turned off in the settings).
+- News plugin: in a narrow login box or in the side panel, its alerts go under the login form.
+- Image and stylesheet URLs of 1.1 keep working.
+
+### Changed
+- The configuration has two tabs: **Login page and features** (for everyone) and **Visual identity profiles**.
+- The application name no longer changes the footer of the notification e-mails by default: it is applied to the pages only, and existing e-mail templates are never touched. A setting restores the previous behavior.
+- The "Frosted glass" login box style is now a pair of settings (opacity and blur), with a "Frosted glass look" button.
+
+### Update
+- From 1.1.x: nothing changes on screen. The previous settings become the "Default" profile, the login page settings become global settings, and the images are moved on the first page after the update.
+
 ## [1.1.4] - 2026-12-12
 
 ### Added

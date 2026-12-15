@@ -28,35 +28,38 @@
 
 use GlpiPlugin\Pimpmyglpi\Filesystem;
 use GlpiPlugin\Pimpmyglpi\ImageStore;
+use GlpiPlugin\Pimpmyglpi\Install;
 use GlpiPlugin\Pimpmyglpi\Runtime;
-use GlpiPlugin\Pimpmyglpi\Settings;
 use GlpiPlugin\Pimpmyglpi\ThemeCompiler;
 
 /**
  * Plugin install process
  *
- * Only adds the missing settings: existing settings and images are kept on update.
+ * Only adds what is missing: existing settings, profiles and images are kept on update. From
+ * version 1.1 and older, the previous settings become the "Default" profile.
  */
 function plugin_pimpmyglpi_install(): bool
 {
-    Settings::install();
+    Install::install();
 
     // The theme is compiled again on the next page, by the web server user: the console may run
     // as another user (root), whose files the web server could not read with private permissions.
-    Filesystem::remove(ThemeCompiler::getCssPath());
-    Filesystem::remove(ThemeCompiler::getRuntimePath());
+    ThemeCompiler::clear();
     Runtime::reset();
 
     return true;
 }
 
 /**
- * Plugin uninstall process: settings, images and compiled files are removed.
+ * Plugin uninstall process: settings, profiles, column widths, images and compiled files are
+ * removed.
  */
 function plugin_pimpmyglpi_uninstall(): bool
 {
-    Settings::uninstall();
+    Install::uninstall();
+    ImageStore::deleteAll();
     Filesystem::removeDirectory(ImageStore::getDirectory());
+    ThemeCompiler::clear();
     Filesystem::removeDirectory(ThemeCompiler::getDirectory());
     Runtime::reset();
 
