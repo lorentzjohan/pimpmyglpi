@@ -82,6 +82,9 @@ final readonly class Profile
 
     public const NAME_MAX_LENGTH   = 100;
 
+    /** Name of the "Default" profile as stored: shown in the language of the user. */
+    public const DEFAULT_NAME      = 'Default';
+
     /** @var array<string, string> */
     public const DEFAULTS = [
         self::APP_NAME                    => '',
@@ -167,6 +170,17 @@ final readonly class Profile
         }
 
         return $values;
+    }
+
+    /**
+     * Name shown on the pages: the stored name, except the untouched name of the "Default"
+     * profile, which is translated.
+     */
+    public function getDisplayName(): string
+    {
+        return $this->is_default && $this->name === self::DEFAULT_NAME
+            ? __('Default', 'pimpmyglpi')
+            : $this->name;
     }
 
     public function get(string $name): string

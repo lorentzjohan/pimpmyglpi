@@ -95,6 +95,24 @@
             });
         });
 
+        // Collapsible sections: expand or collapse all of them; a field the browser refuses
+        // to submit opens its section, so that the error can be seen.
+        var sections = root.querySelectorAll('details.pimpmyglpi-section, details.pimpmyglpi-section-card');
+        root.querySelectorAll('[data-pimpmyglpi-sections]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                var open = button.getAttribute('data-pimpmyglpi-sections') === 'open';
+                sections.forEach(function (section) {
+                    section.open = open;
+                });
+            });
+        });
+        root.addEventListener('invalid', function (event) {
+            var section = event.target.closest ? event.target.closest('details') : null;
+            if (section) {
+                section.open = true;
+            }
+        }, true);
+
         // Color swatches (a style attribute in the template would need an inline style).
         root.querySelectorAll('[data-pimpmyglpi-swatch]').forEach(function (swatch) {
             var color = swatch.getAttribute('data-pimpmyglpi-swatch') || '';

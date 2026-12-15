@@ -62,11 +62,11 @@ final class LifecycleTest extends IntegrationTestCase
         $this->assertSame('Service desk', $settings->get(Settings::LOGIN_TITLE));
         $this->assertSame('panel-left', $settings->get(Settings::LOGIN_POSITION));
 
-        $id      = ProfileRepository::create('Customer B', [Profile::APP_NAME => 'Helpdesk B', Profile::RADIUS => 'square']);
+        $id      = ProfileRepository::create('PMG Helpdesk', [Profile::APP_NAME => 'PMG Helpdesk B', Profile::RADIUS => 'square']);
         $profile = ProfileRepository::find($id);
         $this->assertNotNull($profile);
-        $this->assertSame('Customer B', $profile->name);
-        $this->assertSame('Helpdesk B', $profile->get(Profile::APP_NAME));
+        $this->assertSame('PMG Helpdesk', $profile->name);
+        $this->assertSame('PMG Helpdesk B', $profile->get(Profile::APP_NAME));
         $this->assertSame('square', $profile->get(Profile::RADIUS));
         $this->assertFalse($profile->is_default);
         $this->assertTrue(ProfileRepository::getDefault()->is_default);

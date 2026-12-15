@@ -83,20 +83,24 @@ find /var/lib/glpi/_plugins/pimpmyglpi -type d -exec chmod 0750 {} +
 
 ## Configuration
 
-<summary><strong>Screenshot of the configuration page</strong></summary>
-
-<p align="center"><img src="docs/screenshots/configuration.png" alt="PimpMyGLPI configuration page" width="800"></p>
+<p align="center"><img src="docs/screenshots/configuration.png" alt="PimpMyGLPI configuration page: a visual identity profile with its Identity and Colors sections expanded" width="800"></p>
 
 Open **Setup > Plugins > PimpMyGLPI > Configure** (URL: `/plugins/pimpmyglpi/config`). The pages require the update right on the general setup. On GLPI 12, they also require a recent re-authentication, like the other setup pages. They have two tabs:
 
 - **Login page and features**: what is the same for everyone. The login page and the other access screens are shown before any entity is known. This tab also holds the forced palette, the resizable list columns, the application name in the notifications and the tools.
 - **Visual identity profiles**: the list of the profiles. **Add** creates a profile from another one (or from the GLPI appearance); a profile can be duplicated and deleted, except the "Default" one.
 
+The settings are grouped in sections, collapsed by default to keep the pages short: click the title of a section to expand it, or use **Expand all** / **Collapse all**. A required field left empty opens its section when saving.
+
+<p align="center"><img src="docs/screenshots/profiles.png" alt="List of the visual identity profiles, with their preview and the entities that chose them" width="800"></p>
+
 ### Profiles and entities
 
 In **Administration > Entities**, the **UI customization** tab of each entity ends with a **Visual identity (PimpMyGLPI)** section: choose the profile of the entity, or let it inherit the profile of its parent entity (the section shows which profile is in use). The root entity uses the "Default" profile unless you choose another one; its profile is also the one of the login page (favicon, tab title, colors, font).
 
 Logged-in users see the profile of their active entity: switching entity switches the look. Deleting a profile sends its entities back to the inheritance.
+
+<p align="center"><img src="docs/screenshots/helpdesk-home.png" alt="Helpdesk home page of an entity using a profile: custom menu colors, banner background image, illustrations hidden, white title and custom search bar text" width="800"></p>
 
 ### Login page
 
@@ -113,7 +117,9 @@ The same look applies to the password forgotten, session expired, login error an
 
 ### Resizable list columns
 
-When the feature is on (default), every GLPI list has a button in its bar. It turns the adjustment on for the user: drag the border of a column to resize it, double-click it to fit the content. The reset button next to it restores the GLPI widths of the list. Widths are saved for each user and each list, and kept between sessions; sorting the list, changing page or filters keeps them.
+When the feature is on (default), every GLPI list has a button in its bar. It turns the adjustment on for the user: drag the border of a column to resize it, double-click it to fit the content. The reset button next to it restores the GLPI widths of the list. Widths are saved for each user and each list, and kept between sessions; sorting the list, changing page or filters keeps them. A list wider than the page scrolls horizontally.
+
+<p align="center"><img src="docs/screenshots/list-columns.png" alt="List of computers with the column adjustment on: the borders of the columns can be dragged" width="800"></p>
 
 ### Images
 

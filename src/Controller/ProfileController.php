@@ -74,7 +74,7 @@ final class ProfileController extends AbstractConfigController
             $images  = $profile->getImages();
             $rows[] = [
                 'id'         => $profile->id,
-                'name'       => $profile->name,
+                'name'       => $profile->getDisplayName(),
                 'is_default' => $profile->is_default,
                 'is_root'    => $profile->id === $root,
                 'entities'   => $entities[$profile->id] ?? [],
@@ -139,7 +139,7 @@ final class ProfileController extends AbstractConfigController
         $profile = $this->getProfile($id);
 
         try {
-            $copy_id = $this->copy($profile, sprintf(__('%s (copy)', 'pimpmyglpi'), $profile->name));
+            $copy_id = $this->copy($profile, sprintf(__('%s (copy)', 'pimpmyglpi'), $profile->getDisplayName()));
             $this->compile();
             Session::addMessageAfterRedirect(__s('Profile duplicated.', 'pimpmyglpi'));
 
@@ -203,7 +203,7 @@ final class ProfileController extends AbstractConfigController
             'active_tab'      => 'profiles',
             'base_url'        => $this->getBaseUrl($request),
             'form_url'        => $this->getBaseUrl($request) . '/profiles/' . $profile->id,
-            'profile'         => ['id' => $profile->id, 'name' => $profile->name, 'is_default' => $profile->is_default],
+            'profile'         => ['id' => $profile->id, 'name' => $profile->getDisplayName(), 'is_default' => $profile->is_default],
             'entities'        => $entities,
             'settings'        => $profile->toArray(),
             'choices'         => $this->getChoiceLabels(),
@@ -243,6 +243,11 @@ final class ProfileController extends AbstractConfigController
         $name = Profile::normalizeName($this->string($input, 'name'));
         if ($name === '') {
             $errors[] = __('The profile name is required.', 'pimpmyglpi');
+        }
+
+        if ($profile->is_default && $name === __('Default', 'pimpmyglpi')) {
+            // Keeps the name that is shown in the language of each user.
+            $name = Profile::DEFAULT_NAME;
         }
 
         $values = [
@@ -343,7 +348,7 @@ final class ProfileController extends AbstractConfigController
     {
         $options = [];
         foreach ($profiles as $profile) {
-            $options[$profile->id] = sprintf(__('Copy of "%s"', 'pimpmyglpi'), $profile->name);
+            $options[$profile->id] = sprintf(__('Copy of "%s"', 'pimpmyglpi'), $profile->getDisplayName());
         }
 
         $options['empty'] = __('Empty (GLPI appearance)', 'pimpmyglpi');

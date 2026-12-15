@@ -86,11 +86,13 @@ final class EntityTab
         $parent   = $id === 0 ? null : Scalar::toInt($entity->fields['entities_id'] ?? 0);
 
         $inherited_id   = $parent === null ? $default->id : ($resolved[$parent] ?? $default->id);
-        $inherited_name = ($profiles[$inherited_id] ?? $default)->name;
+        $inherited_name = ($profiles[$inherited_id] ?? $default)->getDisplayName();
 
         $options = [
             self::INHERIT => $id === 0
-                ? sprintf(__('"Default" profile (%s)', 'pimpmyglpi'), $default->name)
+                ? ($default->getDisplayName() === __('Default', 'pimpmyglpi')
+                    ? __('"Default" profile', 'pimpmyglpi')
+                    : sprintf(__('"Default" profile (%s)', 'pimpmyglpi'), $default->getDisplayName()))
                 : sprintf(__('Inherit from the parent entity (currently: %s)', 'pimpmyglpi'), $inherited_name),
         ];
         foreach ($profiles as $profile) {
@@ -98,7 +100,7 @@ final class EntityTab
                 continue;
             }
 
-            $options[(string) $profile->id] = $profile->name;
+            $options[(string) $profile->id] = $profile->getDisplayName();
         }
 
         /** @var array<string, mixed> $CFG_GLPI */
@@ -110,7 +112,7 @@ final class EntityTab
             'profiles_url' => $root . '/plugins/pimpmyglpi/config/profiles',
             'options'      => $options,
             'selected'     => $chosen !== null && isset($profiles[$chosen]) ? (string) $chosen : self::INHERIT,
-            'in_use'       => ($profiles[$resolved[$id] ?? $default->id] ?? $default)->name,
+            'in_use'       => ($profiles[$resolved[$id] ?? $default->id] ?? $default)->getDisplayName(),
             'csrf_token'   => GlpiCompat::getCsrfToken(),
         ]);
     }

@@ -279,3 +279,103 @@
 .pimpmyglpi-range-value {
     min-width: 56px;
 }
+
+/* Collapsible settings sections */
+
+.pimpmyglpi-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pimpmyglpi-section {
+    border: 1px solid var(--tblr-border-color);
+    border-radius: var(--tblr-border-radius-lg, 8px);
+    background: var(--tblr-bg-surface);
+}
+
+.pimpmyglpi-section-summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.pimpmyglpi-section-summary::-webkit-details-marker {
+    display: none;
+}
+
+.pimpmyglpi-section-summary::marker {
+    content: "";
+}
+
+.pimpmyglpi-section-summary:hover {
+    background: var(--glpi-hover-bg, rgba(0, 0, 0, 0.03));
+}
+
+.pimpmyglpi-section-summary:focus-visible {
+    outline: 2px solid var(--tblr-primary);
+    outline-offset: -2px;
+}
+
+.pimpmyglpi-section-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    color: var(--tblr-primary-fg, #fff);
+    background: var(--tblr-primary);
+    font-size: 1.15rem;
+}
+
+.pimpmyglpi-section-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.pimpmyglpi-section-title {
+    font-weight: 600;
+}
+
+.pimpmyglpi-section-description {
+    font-size: 0.8rem;
+    color: var(--tblr-secondary);
+}
+
+.pimpmyglpi-section-chevron {
+    margin-inline-start: auto;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.pimpmyglpi-section-chevron .pimpmyglpi-when-open,
+details[open] > .pimpmyglpi-section-summary .pimpmyglpi-when-closed {
+    display: none;
+}
+
+details[open] > .pimpmyglpi-section-summary .pimpmyglpi-when-open {
+    display: inline;
+}
+
+details[open] > .pimpmyglpi-section-summary {
+    border-bottom: 1px solid var(--tblr-border-color);
+}
+
+.pimpmyglpi-section-body {
+    padding: 1rem;
+}
+
+.pimpmyglpi-section-card > .pimpmyglpi-section-summary {
+    border-bottom: 0;
+}
+
+.pimpmyglpi-section-card[open] > .pimpmyglpi-section-summary {
+    border-bottom: 1px solid var(--tblr-border-color);
+}

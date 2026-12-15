@@ -50,19 +50,22 @@
                     <i class="ti ti-info-circle me-1" aria-hidden="true"></i>
                     {{ __('This page applies to everyone: the login page and the other access screens (password forgotten, session expired, login error, maintenance) are shown before any entity is known. The rest of the appearance is set in the visual identity profiles, chosen by each entity.', 'pimpmyglpi') }}
                 </div>
-                <div class="row">
-                    {{ fields.smallTitle(__('Login page images', 'pimpmyglpi'), 'ti ti-photo') }}
+                {{ pmg.sectionsToolbar() }}
+                <div class="pimpmyglpi-sections">
+                    {{ pmg.sectionStart('login-images', 'ti ti-photo', __('Login page images', 'pimpmyglpi'), __('Logo for light and dark backgrounds, background image, logo size', 'pimpmyglpi')) }}
                     {{ pmg.imageGroups(image_groups, base_path, {'login': {'type': 'info', 'text': login_info}}) }}
 
                     {{ pmg.numberSetting('login_logo_width', settings.login_logo_width, __('Logo width (px)', 'pimpmyglpi'), 40, 600, '200',
                         __('Empty: GLPI size (200 × 110 px). With only one dimension, the other one keeps the proportions of the logo.', 'pimpmyglpi')) }}
                     {{ pmg.numberSetting('login_logo_height', settings.login_logo_height, __('Logo height (px)', 'pimpmyglpi'), 20, 400, '110') }}
 
-                    {{ fields.smallTitle(__('Login page background', 'pimpmyglpi'), 'ti ti-background') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('login-background', 'ti ti-background', __('Login page background', 'pimpmyglpi'), __('Background color and image fit', 'pimpmyglpi')) }}
                     {{ pmg.colorSetting('login_background_color', settings.login_background_color, '#1e1b4b', __('Background color', 'pimpmyglpi'), __('Used without a background image, around it, or while it loads.', 'pimpmyglpi')) }}
                     {{ fields.dropdownArrayField('login_background_fit', settings.login_background_fit, choices.login_background_fit, __('Background image fit', 'pimpmyglpi'), field_options) }}
 
-                    {{ fields.smallTitle(__('Login box', 'pimpmyglpi'), 'ti ti-layout-board') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('login-box', 'ti ti-layout-board', __('Login box', 'pimpmyglpi'), __('Position, width, colors, opacity and frosted glass', 'pimpmyglpi')) }}
                     <div class="form-field row col-12 glpi-full-width mb-3">
                         <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-position-label">{{ __('Position on the screen', 'pimpmyglpi') }}</span>
                         <div class="col-xxl-7 field-container">
@@ -129,7 +132,8 @@
                     {{ pmg.colorSetting('login_title_color', settings.login_title_color, '#1e293b', __('Title color', 'pimpmyglpi')) }}
                     {{ pmg.colorSetting('login_text_color', settings.login_text_color, '#334155', __('Texts and labels color', 'pimpmyglpi')) }}
 
-                    {{ fields.smallTitle(__('Texts of the login page', 'pimpmyglpi'), 'ti ti-typography') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('login-texts', 'ti ti-typography', __('Texts of the login page', 'pimpmyglpi'), __('Title, message and footer of the login page', 'pimpmyglpi')) }}
                     {{ fields.textField('login_title', settings.login_title, __('Title of the box', 'pimpmyglpi'), field_options|merge({
                         placeholder: __('Login to your account'),
                         helper: __('Replaces "Login to your account". Leave empty to keep it.', 'pimpmyglpi'),
@@ -142,33 +146,42 @@
                         helper: __('For example the phone number of the IT support. Shown above the GLPI copyright notice, which stays.', 'pimpmyglpi'),
                     })) }}
 
-                    {{ fields.smallTitle(__('Login page logo by palette', 'pimpmyglpi'), 'ti ti-palette') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('login-palette', 'ti ti-palette', __('Login page logo by palette', 'pimpmyglpi'), __('A login page logo for a single palette', 'pimpmyglpi')) }}
                     {{ pmg.paletteLogos(palette_options, palette_logos, logo_labels, palette_images, logo_accept, logo_formats, logo_max_size,
                         __('Replace the login page logo for one palette only. It takes priority over the logos above.', 'pimpmyglpi')) }}
 
-                    {{ fields.smallTitle(__('Palette', 'pimpmyglpi'), 'ti ti-color-swatch') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('palette', 'ti ti-color-swatch', __('Palette', 'pimpmyglpi'), __('Force a palette for everyone', 'pimpmyglpi')) }}
                     {% set forced_options = {'': __('No, users choose their palette', 'pimpmyglpi')}|merge(palette_options) %}
                     {{ fields.dropdownArrayField('forced_palette', settings.forced_palette, forced_options, __('Force a palette for everyone', 'pimpmyglpi'), field_options|merge({
                         helper: __('Applies to every user and to the login page. The palette chosen in personal preferences is ignored.', 'pimpmyglpi'),
                     })) }}
 
-                    {{ fields.smallTitle(__('Features', 'pimpmyglpi'), 'ti ti-adjustments') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('features', 'ti ti-adjustments', __('Features', 'pimpmyglpi'), __('Resizable list columns, application name in the notifications', 'pimpmyglpi')) }}
                     {{ fields.sliderField('column_resize', settings.column_resize, __('Resizable list columns', 'pimpmyglpi'), field_options|merge({
                         helper: __('A button in the bar of every list turns the adjustment on: drag the border of a column, double-click it to fit the content. The widths are saved for each user.', 'pimpmyglpi'),
                     })) }}
                     {{ fields.sliderField('notification_app_name', settings.notification_app_name, __('Application name in the notifications', 'pimpmyglpi'), field_options|merge({
                         helper: __('Off (recommended): e-mails are never changed by the plugin, they keep "Automatically generated by GLPI". On: the application name of the "Default" profile replaces "GLPI" in this footer.', 'pimpmyglpi'),
                     })) }}
+                    {{ pmg.sectionEnd() }}
                 </div>
             </div>
             {{ pmg.saveFooter(upload_limit) }}
         </div>
     </form>
 
-    <div class="card mb-3">
-        <div class="card-header">
-            <h3 class="card-title"><i class="ti ti-photo me-2" aria-hidden="true"></i>{{ __('Example images', 'pimpmyglpi') }}</h3>
-        </div>
+    <details class="card mb-3 pimpmyglpi-section-card">
+        <summary class="card-header pimpmyglpi-section-summary">
+            <span class="pimpmyglpi-section-icon"><i class="ti ti-photo" aria-hidden="true"></i></span>
+            <span class="pimpmyglpi-section-text">
+                <span class="pimpmyglpi-section-title">{{ __('Example images and tools', 'pimpmyglpi') }}</span>
+                <span class="pimpmyglpi-section-description">{{ __('Example images in the GLPI formats, restore the GLPI appearance', 'pimpmyglpi') }}</span>
+            </span>
+            <span class="pimpmyglpi-section-chevron" aria-hidden="true"><i class="ti ti-chevron-down pimpmyglpi-when-closed"></i><i class="ti ti-chevron-up pimpmyglpi-when-open"></i></span>
+        </summary>
         <div class="card-body">
             <p>{{ __('Ready-made images in the GLPI formats, to try the plugin or to use as templates (SVG sources included in the plugin).', 'pimpmyglpi') }}</p>
             <div class="d-flex flex-wrap gap-3 pimpmyglpi-examples mb-3">
@@ -197,6 +210,6 @@
             </div>
             <div class="form-text mt-2">{{ __('The example images go to the login page and to the "Default" profile.', 'pimpmyglpi') }}</div>
         </div>
-    </div>
+    </details>
 </div>
 {% endblock %}

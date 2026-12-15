@@ -16,9 +16,12 @@
 - Image and stylesheet URLs of 1.1 keep working.
 
 ### Changed
-- The configuration has two tabs: **Login page and features** (for everyone) and **Visual identity profiles**.
+- The configuration has two tabs: **Login page and features** (for everyone) and **Visual identity profiles**. Their settings are grouped in sections collapsed by default, with **Expand all** / **Collapse all**.
 - The application name no longer changes the footer of the notification e-mails by default: it is applied to the pages only, and existing e-mail templates are never touched. A setting restores the previous behavior.
 - The "Frosted glass" login box style is now a pair of settings (opacity and blur), with a "Frosted glass look" button.
+
+### Fixed
+- Uploads: a file that is not an image is refused without a PHP notice from the image library (short or truncated files).
 
 ### Update
 - From 1.1.x: nothing changes on screen. The previous settings become the "Default" profile, the login page settings become global settings, and the images are moved on the first page after the update.

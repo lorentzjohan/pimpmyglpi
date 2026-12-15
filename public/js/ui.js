@@ -201,11 +201,18 @@
             total += Number.parseFloat(th.style.width) || th.getBoundingClientRect().width;
         });
         table.style.width = Math.max(Math.round(total), 0) + 'px';
+        var wrapper = table.parentElement;
+        if (wrapper) {
+            wrapper.classList.toggle('pimpmyglpi-col-scroll', total > wrapper.clientWidth + 1);
+        }
     }
 
     function unfreeze(table) {
         table.classList.remove('pimpmyglpi-fixed');
         table.style.width = '';
+        if (table.parentElement) {
+            table.parentElement.classList.remove('pimpmyglpi-col-scroll');
+        }
         table.querySelectorAll('thead > tr > th').forEach(function (th) {
             if (th.hasAttribute('data-searchopt-id')) {
                 th.style.width = '';
@@ -274,6 +281,9 @@
         columns(table).forEach(function (th) {
             if (th.querySelector('.pimpmyglpi-col-handle')) {
                 return;
+            }
+            if (window.getComputedStyle(th).position === 'static') {
+                th.classList.add('pimpmyglpi-col-static');
             }
             var handle = document.createElement('span');
             handle.className = 'pimpmyglpi-col-handle';

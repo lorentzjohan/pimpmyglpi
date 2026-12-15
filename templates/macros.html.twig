@@ -48,6 +48,40 @@
     </ul>
 {% endmacro %}
 
+{% macro sectionsToolbar() %}
+    <div class="d-flex justify-content-end gap-2 mb-2 pimpmyglpi-sections-toolbar">
+        <button type="button" class="btn btn-sm btn-ghost-secondary" data-pimpmyglpi-sections="open">
+            <i class="ti ti-arrows-maximize" aria-hidden="true"></i>
+            <span>{{ __('Expand all', 'pimpmyglpi') }}</span>
+        </button>
+        <button type="button" class="btn btn-sm btn-ghost-secondary" data-pimpmyglpi-sections="close">
+            <i class="ti ti-arrows-minimize" aria-hidden="true"></i>
+            <span>{{ __('Collapse all', 'pimpmyglpi') }}</span>
+        </button>
+    </div>
+{% endmacro %}
+
+{# A settings section, collapsed by default: a click on its title expands it. #}
+{% macro sectionStart(key, icon, title, description) %}
+    <details class="pimpmyglpi-section" data-pimpmyglpi-section="{{ key }}">
+        <summary class="pimpmyglpi-section-summary">
+            <span class="pimpmyglpi-section-icon"><i class="{{ icon }}" aria-hidden="true"></i></span>
+            <span class="pimpmyglpi-section-text">
+                <span class="pimpmyglpi-section-title">{{ title }}</span>
+                <span class="pimpmyglpi-section-description">{{ description }}</span>
+            </span>
+            <span class="pimpmyglpi-section-chevron" aria-hidden="true"><i class="ti ti-chevron-down pimpmyglpi-when-closed"></i><i class="ti ti-chevron-up pimpmyglpi-when-open"></i></span>
+        </summary>
+        <div class="pimpmyglpi-section-body">
+            <div class="row">
+{% endmacro %}
+
+{% macro sectionEnd() %}
+            </div>
+        </div>
+    </details>
+{% endmacro %}
+
 {% macro preview(image, dark, remove_value) %}
     {% if image is not null %}
         <div class="d-flex align-items-center gap-3 mb-2">

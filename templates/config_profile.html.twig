@@ -65,26 +65,30 @@
                     </span>
                 </div>
 
-                <div class="row">
-                    {{ fields.smallTitle(__('Identity', 'pimpmyglpi'), 'ti ti-id') }}
+                {{ pmg.sectionsToolbar() }}
+                <div class="pimpmyglpi-sections">
+                    {{ pmg.sectionStart('identity', 'ti ti-id', __('Identity', 'pimpmyglpi'), __('Profile name and application name', 'pimpmyglpi')) }}
                     {{ fields.textField('name', profile.name, __('Profile name', 'pimpmyglpi'), field_options|merge({required: true})) }}
                     {{ fields.textField('app_name', settings.app_name, __('Application name', 'pimpmyglpi'), field_options|merge({
                         placeholder: 'GLPI',
                         helper: __('Replaces "GLPI" in the browser tab title and in the label of the two-factor authentication app. E-mails are not changed. Leave empty to keep GLPI.', 'pimpmyglpi'),
                     })) }}
 
-                    {{ fields.smallTitle(__('Images', 'pimpmyglpi'), 'ti ti-photo') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('images', 'ti ti-photo', __('Images', 'pimpmyglpi'), __('Favicon, main menu and collapsed menu logos', 'pimpmyglpi')) }}
                     {% set menu_messages = {} %}
                     {% if messages.menu is defined %}
                         {% set menu_messages = {'menu': {'type': 'warning', 'text': messages.menu}, 'menu_reduced': {'type': 'warning', 'text': messages.menu}} %}
                     {% endif %}
                     {{ pmg.imageGroups(image_groups, base_path, menu_messages) }}
 
-                    {{ fields.smallTitle(__('Logos by palette', 'pimpmyglpi'), 'ti ti-palette') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('palette-logos', 'ti ti-palette', __('Logos by palette', 'pimpmyglpi'), __('Menu logos for a single palette', 'pimpmyglpi')) }}
                     {{ pmg.paletteLogos(palette_options, palette_logos, logo_labels, palette_images, logo_accept, logo_formats, logo_max_size,
                         __('Replace the logos for one palette only, for example a dark logo for a palette with a light menu. Palette logos take priority over the logos above.', 'pimpmyglpi')) }}
 
-                    {{ fields.smallTitle(__('Colors', 'pimpmyglpi'), 'ti ti-color-swatch') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('colors', 'ti ti-color-swatch', __('Colors', 'pimpmyglpi'), __('Ready-made colors, main, secondary, links, menu and header bar colors', 'pimpmyglpi')) }}
                     <div class="form-field row col-12 glpi-full-width mb-3">
                         <span class="col-form-label col-xxl-5 text-xxl-end" id="pimpmyglpi-colors-label">{{ __('Ready-made colors', 'pimpmyglpi') }}</span>
                         <div class="col-xxl-7 field-container">
@@ -114,7 +118,8 @@
                     {{ pmg.colorSetting('header_color', settings.header_color, '#ffffff', __('Header bar background', 'pimpmyglpi'), __('Top bar of the pages (vertical menu layout). The text color adapts automatically.', 'pimpmyglpi')) }}
                     {{ fields.sliderField('colors_on_dark_palettes', settings.colors_on_dark_palettes, __('Apply these colors to dark palettes too', 'pimpmyglpi'), field_options) }}
 
-                    {{ fields.smallTitle(__('Style', 'pimpmyglpi'), 'ti ti-brush') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('style', 'ti ti-brush', __('Style', 'pimpmyglpi'), __('Corners and font', 'pimpmyglpi')) }}
                     {{ fields.dropdownArrayField('radius', settings.radius, choices.radius, __('Corners', 'pimpmyglpi'), field_options) }}
                     {{ fields.dropdownArrayField('font', settings.font, choices.font, __('Font', 'pimpmyglpi'), field_options) }}
                     <div class="form-field row col-12 glpi-full-width mb-2">
@@ -126,13 +131,15 @@
                         </div>
                     </div>
 
-                    {{ fields.smallTitle(__('Footer of the pages', 'pimpmyglpi'), 'ti ti-layout-bottombar') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('footer', 'ti ti-layout-bottombar', __('Footer of the pages', 'pimpmyglpi'), __('Text at the bottom of every page', 'pimpmyglpi')) }}
                     {{ fields.dropdownArrayField('footer_mode', settings.footer_mode, choices.footer_mode, __('Footer', 'pimpmyglpi'), field_options) }}
                     {{ fields.textField('footer_text', settings.footer_text, __('Footer text', 'pimpmyglpi'), field_options|merge({
                         helper: __('Shown at the bottom of every page once logged in, for example "IT service desk · ext. 2020".', 'pimpmyglpi'),
                     })) }}
 
-                    {{ fields.smallTitle(__('Helpdesk home page', 'pimpmyglpi'), 'ti ti-home') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('helpdesk', 'ti ti-home', __('Helpdesk home page', 'pimpmyglpi'), __('Illustrations, banner, title and search bar', 'pimpmyglpi')) }}
                     <div class="col-12 mb-2 text-muted small">
                         {{ __('The title of the page and its illustrations are chosen in GLPI (Administration > Entities > Helpdesk home). The settings below change the banner around them.', 'pimpmyglpi') }}
                     </div>
@@ -147,7 +154,8 @@
                     {{ pmg.colorSetting('helpdesk_search_background', settings.helpdesk_search_background, '#ffffff', __('Search bar background', 'pimpmyglpi')) }}
                     {{ pmg.colorSetting('helpdesk_search_text_color', settings.helpdesk_search_text_color, '#1e293b', __('Search bar text color', 'pimpmyglpi')) }}
 
-                    {{ fields.smallTitle(__('Custom CSS', 'pimpmyglpi'), 'ti ti-code') }}
+                    {{ pmg.sectionEnd() }}
+                    {{ pmg.sectionStart('custom-css', 'ti ti-code', __('Custom CSS', 'pimpmyglpi'), __('CSS rules and ready-made themes', 'pimpmyglpi')) }}
                     {{ fields.textareaField('custom_css', settings.custom_css, __('CSS rules', 'pimpmyglpi'), field_options|merge({
                         rows: 8,
                         helper: __('Added after all the GLPI styles, on every page of the entities using this profile (and on the login page for the profile of the root entity).', 'pimpmyglpi'),
@@ -176,6 +184,7 @@
                             </div>
                         </div>
                     {% endif %}
+                    {{ pmg.sectionEnd() }}
                 </div>
             </div>
             {{ pmg.saveFooter(upload_limit) }}

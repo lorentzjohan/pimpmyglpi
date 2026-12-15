@@ -93,7 +93,7 @@ final class ProfileRepository
             return self::fromRow($row);
         }
 
-        $id      = self::create(__('Default', 'pimpmyglpi'), [], true);
+        $id      = self::create(Profile::DEFAULT_NAME, [], true);
         $profile = self::find($id);
         if (!$profile instanceof Profile) {
             throw new RuntimeException('Unable to create the default profile.');

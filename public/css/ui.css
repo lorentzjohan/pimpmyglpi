@@ -46,11 +46,18 @@ table.search-results.pimpmyglpi-fixed > tbody > tr > td {
     overflow-wrap: anywhere;
 }
 
-.table-responsive-lg:has(> table.search-results.pimpmyglpi-fixed) {
+/* Wider than the page: the list scrolls horizontally. Its headers then stick to the top of
+   the list itself, so the offset GLPI uses for the page header no longer applies. */
+.pimpmyglpi-col-scroll {
     overflow-x: auto;
 }
 
-table.search-results > thead > tr > th:has(> .pimpmyglpi-col-handle) {
+.pimpmyglpi-col-scroll > table.search-results > thead > tr > th {
+    top: 0;
+}
+
+/* GLPI headers are sticky (already a containing block for the handle); "relative" only when not. */
+table.search-results > thead > tr > th.pimpmyglpi-col-static {
     position: relative;
 }
 

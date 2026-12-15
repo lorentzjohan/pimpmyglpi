@@ -84,7 +84,7 @@ final class ThemeTest extends IntegrationTestCase
     public function testEachEntityUsesItsProfile(): void
     {
         $default = ProfileRepository::getDefault();
-        $other   = ProfileRepository::create('Customer A', [Profile::PRIMARY_COLOR => '#0d9488', Profile::APP_NAME => 'Customer A']);
+        $other   = ProfileRepository::create('PMG Support', [Profile::PRIMARY_COLOR => '#0d9488', Profile::APP_NAME => 'PMG Support']);
 
         $parent = $this->createEntity('PimpMyGLPI parent');
         $child  = $this->createEntity('PimpMyGLPI child', $parent);
