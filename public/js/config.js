@@ -226,7 +226,8 @@
             var originalPreview = Array.prototype.map.call(preview.childNodes, function (node) {
                 return node.cloneNode(true);
             });
-            var objectUrl = null;
+            // Number of the current selection: a preview read for a previous file is dropped.
+            var selectionId = 0;
 
             var formats = (zone.getAttribute('data-formats') || '').toLowerCase().split(',').map(function (format) {
                 return format.trim();
@@ -237,15 +238,28 @@
             var maxSize = Number.parseInt(zone.getAttribute('data-max-size'), 10) || 0;
 
             function reset() {
-                if (objectUrl) {
-                    URL.revokeObjectURL(objectUrl);
-                    objectUrl = null;
-                }
+                selectionId++;
                 preview.replaceChildren.apply(preview, originalPreview.map(function (node) {
                     return node.cloneNode(true);
                 }));
                 selection.classList.add('d-none');
                 zone.classList.remove('has-file');
+            }
+
+            // Preview of the chosen image, read as a data: URL (an <img> never runs a script, SVG included).
+            function showPreview(file) {
+                var id = selectionId;
+                var reader = new FileReader();
+                reader.addEventListener('load', function () {
+                    if (id !== selectionId || typeof reader.result !== 'string' || !reader.result.startsWith('data:')) {
+                        return;
+                    }
+                    var image = document.createElement('img');
+                    image.alt = '';
+                    image.src = reader.result;
+                    preview.replaceChildren(image);
+                });
+                reader.readAsDataURL(file);
             }
 
             function showError(text) {
@@ -278,14 +292,7 @@
                     return;
                 }
                 if (zone.getAttribute('data-font') !== '1') {
-                    objectUrl = URL.createObjectURL(file);
-                    if (!objectUrl.startsWith('blob:')) {
-                        return;
-                    }
-                    var image = document.createElement('img');
-                    image.alt = '';
-                    image.src = objectUrl;
-                    preview.replaceChildren(image);
+                    showPreview(file);
                 }
                 name.textContent = file.name + ' (' + formatSize(file.size) + ')';
                 selection.classList.remove('d-none');
